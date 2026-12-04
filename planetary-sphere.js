@@ -12,7 +12,7 @@
   const ns = 'http://www.w3.org/2000/svg';
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const radius = 210, cx = 300, cy = 300;
-  const rad = Math.PI / 180;
+  const rad = Math.PI / 180, tilt = 0.18;
   const paths = [];
 
   function element(name, attrs, parent = svg) {
@@ -21,19 +21,37 @@
     parent.appendChild(node);
     return node;
   }
-  const oceanColor = '#D7E2E5', landColor = '#F5F3EA';
+  const oceanColor = 'url(#earth-water)', landColor = 'url(#earth-continent)';
+  // The latitude ticks intersect the limb of this tilted orthographic view.
+  const latitudeScale = element('g', { class: 'planet-latitude-scale' });
+  for (let latitude = -70; latitude <= 70; latitude += 5) {
+    const y = -Math.sin(latitude * rad) / Math.cos(tilt);
+    const x = Math.sqrt(1 - y * y);
+    const major = latitude % 30 === 0;
+    const length = major ? 8 : (latitude % 10 === 0 ? 5 : 2.5);
+    const tickRadius = radius + 5;
+    element('line', { x1: cx + x * tickRadius, y1: cy + y * tickRadius,
+      x2: cx + x * (tickRadius + length), y2: cy + y * (tickRadius + length),
+      stroke: major ? '#506e86' : '#9ab0c1', 'stroke-width': major ? 1 : 0.8 }, latitudeScale);
+    if (latitude === -30 || latitude === 0 || latitude === 30) {
+      const node = element('text', { x: cx + x * (tickRadius + length + 4),
+        y: cy + y * (tickRadius + length + 4) + 3, class: 'planet-latitude' }, latitudeScale);
+      node.textContent = Math.abs(latitude) + '°' + (latitude < 0 ? 'S' : latitude > 0 ? 'N' : '');
+    }
+  }
   element('circle', { cx, cy, r: radius, fill: oceanColor });
   const coastLayer = element('g', {
-    class: 'planet-coast', stroke: '#52676D', 'stroke-width': 0.8,
+    class: 'planet-coast', stroke: '#526d82', 'stroke-width': 0.65,
     'stroke-linecap': 'round', 'stroke-linejoin': 'round'
   });
   const geometryLayer = element('g', { class: 'planet-geometry', fill: 'none' });
+  element('circle', { cx, cy, r: radius, fill: 'url(#earth-limb-light)' }, geometryLayer);
   const lifeLayer = element('g', { class: 'planet-life' });
   function samples(fn, count = 100) {
     return Array.from({ length: count + 1 }, (_, i) => fn(i / count));
   }
   function project(lon, lat, rotation) {
-    const a = (lon + rotation) * rad, b = lat * rad, tilt = 0.18;
+    const a = (lon + rotation) * rad, b = lat * rad;
     const x = Math.cos(b) * Math.sin(a), y = Math.sin(b), z = Math.cos(b) * Math.cos(a);
     return [cx + radius * x, cy - radius * (y * Math.cos(tilt) - z * Math.sin(tilt)),
       y * Math.sin(tilt) + z * Math.cos(tilt)];
@@ -268,7 +286,7 @@
     const water = inlandWater.has(name);
     const node = element('path', {
       'data-feature': name, fill: water ? oceanColor : landColor,
-      'stroke-width': water ? 0.44 : 0.8, 'vector-effect': 'non-scaling-stroke'
+      'stroke-width': water ? 0.38 : 0.66, 'vector-effect': 'non-scaling-stroke'
     }, coastLayer);
     return { points, node };
   });
@@ -334,8 +352,8 @@
   // The graticule lies on the visible surface; its equator has a distinct weight.
   function gridLine(points, equator = false) {
     const node = element('path', {
-      stroke: equator ? '#758B91' : '#84989C', 'stroke-opacity': equator ? 0.76 : 0.48,
-      'stroke-width': equator ? 0.78 : 0.58, 'vector-effect': 'non-scaling-stroke'
+      stroke: equator ? '#3d607b' : '#526f88', 'stroke-opacity': equator ? 0.64 : 0.39,
+      'stroke-width': equator ? 0.85 : 0.62, 'vector-effect': 'non-scaling-stroke'
     }, geometryLayer);
     paths.push({ node, points });
   }
@@ -343,8 +361,8 @@
     gridLine(samples(t => [lon, -90 + 180 * t]));
   for (let lat = -60; lat <= 60; lat += 30)
     gridLine(samples(t => [-180 + 360 * t, lat], 180), lat === 0);
-  element('circle', { cx, cy, r: radius, fill: 'none', stroke: '#627880',
-    'stroke-width': 1.05, 'vector-effect': 'non-scaling-stroke' }, geometryLayer);
+  element('circle', { cx, cy, r: radius, fill: 'none', stroke: 'url(#earth-rim)',
+    'stroke-width': 1.2, 'vector-effect': 'non-scaling-stroke' }, geometryLayer);
   // Tracks and satellites share the same tilted orbital plane and depth.
   const defs = element('defs', {});
   const orbitMask = element('mask', { id: 'planet-orbit-clearance', maskUnits: 'userSpaceOnUse',
@@ -369,26 +387,31 @@
     for (const back of [true, false]) {
       const points = samples(t => orbitPoint((back ? Math.PI : 0) + t * Math.PI, orbit), 120);
       const d = points.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(2)} ${y.toFixed(2)}`).join('');
-      const attrs = { d, fill: 'none', stroke: back ? '#809297' : '#5A737C',
-        'stroke-width': back ? 0.65 : 0.78, 'stroke-dasharray': back ? '1.2 4.2' : '4.5 4',
-        'stroke-opacity': back ? 0.65 : 0.78, 'stroke-linecap': 'round',
+      const attrs = { d, fill: 'none', stroke: back ? '#8299ac' : '#344f67',
+        'stroke-width': back ? 0.8 : 1, 'stroke-dasharray': back ? '1.6 4.2' : 'none',
+        'stroke-opacity': back ? 0.75 : 0.77, 'stroke-linecap': 'round',
         'vector-effect': 'non-scaling-stroke' };
       if (back) attrs.mask = 'url(#planet-orbit-clearance)';
+      else element('path', { ...attrs, stroke: '#edf5fa', 'stroke-width': 2.1, 'stroke-opacity': 0.51 }, orbitalLayer);
       element('path', attrs, orbitalLayer);
     }
     const carrier = element('g', {}, orbitalLayer);
-    const node = element('g', { 'data-satellite': index + 1, stroke: '#344A52',
+    const node = element('g', { 'data-satellite': index + 1, stroke: '#233d55',
       'stroke-width': 0.55, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, carrier);
     element('path', { d: 'M-2 0H2M0-1.6V-3.4', fill: 'none' }, node);
-    const wing = index === 0 ? 7.5 : 5.5;
-    element('path', { d: `M-2 -1.4H-${wing}v2.8H-2ZM2 -1.4H${wing}v2.8H2Z`,
-      fill: '#5A757F' }, node);
-    element('path', { d: `M-${(wing + 2) / 2} -1.2v2.4M${(wing + 2) / 2} -1.2v2.4`,
-      stroke: '#E2E7E5', 'stroke-width': 0.45 }, node);
+    const wing = index === 0 ? 8.4 : 6.4;
+    for (const side of [-1, 1]) {
+      const panel = element('g', { transform: `scale(${side} 1)` }, node);
+      element('path', { d: `M2.4 -2.05H${wing}v4.1H2.4Z`, fill: '#315978' }, panel);
+      const cell = (wing - 2.4) / 3;
+      element('path', { d: `M${2.4 + cell} -1.8v3.6m${cell} -3.6v3.6M2.4 0H${wing}`,
+        stroke: '#c5d9e8', 'stroke-width': 0.33 }, panel);
+    }
     element('path', { d: index === 0
       ? 'M-1.45-1.8H1.45V1.8H-1.45ZM-1.5-3.6Q0-2.1 1.5-3.6'
       : 'M-1.5-1.3 0-2.1 1.5-1.3 1.5 1.7 0 2.3 -1.5 1.7ZM-1-3.1H1',
-    fill: '#F5F3EA' }, node);
+    fill: '#e9f0f4' }, node);
+    element('path', { d: 'M-.8 1.6 .9 1.6 .9 2.65 -.8 2.65Z', fill: '#9d7845', 'stroke-width': .36 }, node);
     return { ...orbit, carrier, node };
   });
   // Short closed routes stay in ocean basins; ship outlines are projected too.
@@ -407,9 +430,10 @@
     return [boat.lon + 4 * Math.cos(angle), boat.lat + 2 * Math.sin(angle)];
   }
   // Original conceptual fluid atlas; these are visual periods, not model data.
-  const sectionInk = '#51656D';
-  const leaderInk = '#88969A';
-  const flowInk = { air: '#465762', ocean: '#365C70', exchange: '#304B59' };
+  const sectionInk = '#4b667c';
+  const leaderInk = '#8097a8';
+  const flowInk = { air: '#405e72', ocean: '#285775' };
+  const exchangeInk = { momentum: '#253e58', heat: '#98522d', moisture: '#246b85' };
   function path(d, attrs, parent) {
     return element('path', { d, fill: 'none', stroke: sectionInk, 'stroke-width': 1,
       'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...attrs }, parent);
@@ -481,7 +505,7 @@
   function flow(id, shape, parent, system, layer, period, seed, options = {}) {
     const group = element('g', { class: 'atlas-flow', 'data-flow': id,
       'data-system': system, 'data-layer': layer, 'data-period': period }, parent);
-    const ink = flowInk[system];
+    const ink = system === 'exchange' ? exchangeInk[options.channel] : flowInk[system];
     const base = path('', { stroke: ink, 'stroke-opacity': options.opacity ?? 0.55,
       'stroke-width': options.width ?? 1.05, ...options.attrs }, group);
     const trail = path('', { class: 'flow-trail', stroke: ink,
@@ -522,9 +546,9 @@
     })
   ];
   element('path', { d: trace(oceanEnvelope) + 'Z', fill: '#fff' }, oceanClip);
-  path(trace(oceanEnvelope) + 'Z', { fill: '#DFE8E9', stroke: sectionInk,
+  path(trace(oceanEnvelope) + 'Z', { fill: 'url(#ocean-column)', stroke: sectionInk,
     'stroke-width': 1.4 }, oceanOutline);
-  path(trace(oceanRim) + 'Z', { fill: '#EFF3F1', 'stroke-width': 1.15 }, oceanOutline);
+  path(trace(oceanRim) + 'Z', { fill: 'url(#ocean-surface)', 'stroke-width': 1.15 }, oceanOutline);
   // Two curved section lines suggest depth without obscuring the currents.
   [34, 78].forEach((depth, i) => {
     const section = depth / 131.9;
@@ -534,7 +558,7 @@
       return oceanPoint([4.5 * section + r * Math.cos(a), 30 * Math.sin(a),
         depth + (3 + i) * Math.sin(a) * Math.sin(a * 2 + i * 0.6)]);
     });
-    path(trace(points), { stroke: '#91A6AC', 'stroke-width': 0.75 }, oceanInterior);
+    path(trace(points), { stroke: '#69869c', 'stroke-width': 0.85 }, oceanInterior);
   });
   label('Ocean', 8, 18, oceanDetail, 'atlas-system-name');
   guide('Surface', 49, 'H 88 L 108 51', oceanDetail);
@@ -591,8 +615,8 @@
   path(trace(airArch(18)), { stroke: '#86969B', 'stroke-width': 0.85,
     'stroke-dasharray': '2.5 3.5' }, airOutline);
   path(trace([...airArch(0), ...airBase(1)]) + 'Z',
-    { fill: '#EAF0EE', 'stroke-width': 1.3 }, airOutline);
-  path(trace(airBase(0)), { stroke: '#91A0A4', 'stroke-width': 0.8 }, airOutline);
+    { fill: 'url(#air-column)', 'stroke-width': 1.3 }, airOutline);
+  path(trace(airBase(0)), { stroke: '#71899d', 'stroke-width': 0.85 }, airOutline);
   label('Atmosphere', 8, 18, airDetail, 'atlas-system-name');
   guide('Upper layer', 52, 'H 137 L 186 40', airDetail);
   guide('Middle layer', 101, 'H 124 L 155 92', airDetail);
@@ -638,7 +662,7 @@
   }
   const heatDashes = '5 4', moistureDots = '0.5 4';
   function exchangeKey(text, y, parent, dash = 'none') {
-    path(`M8 ${y - 4}h18`, { stroke: flowInk.exchange, 'stroke-width': 1.5,
+    path(`M8 ${y - 4}h18`, { stroke: exchangeInk[parent.dataset.channel], 'stroke-width': 1.9,
       'stroke-dasharray': dash }, parent);
     label(text, 33, y, parent, 'atlas-exchange-label');
   }
@@ -792,8 +816,9 @@
     clearTimeout(hoverTimer);
     if (targetOpen) { suppressHover = hovering; close(); } else open();
   });
-  hero.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !event.defaultPrevented && targetOpen
+        && (hovering || hero.contains(document.activeElement))) {
       event.preventDefault();
       suppressHover = hovering;
       close();

@@ -1,0 +1,50 @@
+/* Light atlas plate. Scale the existing reversible stage from its own column. */
+.home-page .planetary-hero {
+  --stage-size: clamp(375px, 32vw, 510px);
+}
+.home-page .planet-toggle {
+  width: min(91%, calc(var(--stage-size) + 4.1rem));
+  left: calc(50% - 24.5% * var(--earth-progress));
+  transform: translate(-50%, -50%) scale(calc(1 - .32 * var(--earth-progress)));
+}
+.planet-latitude-scale { opacity: calc(1 - .56 * var(--earth-progress, 0)); }
+.planet-latitude {
+  fill: #49647c;
+  font: 13px var(--x-mono);
+  paint-order: stroke;
+  stroke: var(--x-bg);
+  stroke-width: 2.4px;
+  stroke-linejoin: round;
+}
+.home-page .planet-life { opacity: calc(1 - .12 * var(--earth-progress, 0)); }
+.home-page .planetary-hero :is(.fluid-layer-label, .atlas-exchange-label) {
+  fill: #334f66;
+  font-size: 13px;
+}
+.home-page .planetary-hero .atlas-system-name {
+  fill: #203b50;
+  font-size: 20px;
+  font-weight: 650;
+}
+.home-page .planetary-hero .atlas-flight { stroke: #617b90; }
+.home-page .gull-quills { stroke: #a6bac9; }
+.home-page .gull-trailing { --flight-x: 40%; --flight-y: 91%; --span: 25px; }
+.home-page .gull-inner { --flight-x: 48%; --flight-y: 20%; --span: 33px; }
+.home-page .gull-outer { --flight-x: 72%; --flight-y: 2%; --span: 23px; }
+.home-page .gull-leading { --flight-x: 95%; --flight-y: 10%; --span: 54px; --rise: -2.25rem; }
+@media (max-width: 900px) {
+  .home-page .planetary-hero { --stage-size: clamp(340px, 51vw, 440px); }
+  .home-page .gull-trailing { --flight-x: 9%; --flight-y: 78%; }
+  .home-page .gull-inner { --flight-x: 11%; --flight-y: 28%; }
+  .home-page .gull-outer { --flight-x: 70%; --flight-y: 5%; }
+  .home-page .gull-leading { --flight-x: 91%; --flight-y: 1%; --rise: -3px; }
+}
+@media (max-width: 650px) {
+  .home-page .planet-toggle {
+    left: auto;
+    width: min(100%, 390px);
+    transform: scale(calc(1 - .26 * var(--earth-progress)));
+  }
+  .home-page .gull-leading { --span: 42px; --flight-y: 2%; }
+  .home-page .gull-inner { --span: 25px; }
+}

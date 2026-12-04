@@ -18,11 +18,16 @@
     const atPageEnd = window.scrollY >= maxScroll - 2;
     const requested = document.getElementById(window.location.hash.slice(1));
     if (requested) {
+      // A short page may not scroll its linked title all the way to the header.
+      const bounds = requested.getBoundingClientRect();
+      if (requested.matches("h1") && bounds.bottom > headerBottom && bounds.top < window.innerHeight) {
+        return requested.id;
+      }
       // Two columns can share a top edge. Near the page end, several anchors
       // may also share the last possible scroll position. Honor a direct link.
       const margin = parseFloat(getComputedStyle(requested).scrollMarginTop) || 0;
       const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-      const start = window.scrollY + requested.getBoundingClientRect().top - margin - padding;
+      const start = window.scrollY + bounds.top - margin - padding;
       const landing = Math.min(maxScroll, Math.max(0, start));
       if (Math.abs(landing - window.scrollY) <= 2) return requested.id;
     }

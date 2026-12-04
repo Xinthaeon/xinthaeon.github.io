@@ -65,6 +65,9 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../_includes/navigation.css">
+<link rel="stylesheet" href="../_includes/planet-visual.css">
+<link rel="stylesheet" href="../_includes/research-platform.css">
+<link rel="stylesheet" href="../_includes/exploration-about.css">
 </head>
 
 <body class="pfea-page fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">跳至主要内容</a>
@@ -100,9 +103,11 @@ ul.task-list li input[type="checkbox"] {
   <div class="pfea-intro">
     <h1 id="pfea-title">PFEA</h1>
     <p class="pfea-subtitle">行星流体能量学分析</p>
-    <p class="pfea-manifesto">以统一框架理解行星流体系统中的能量守恒、熵平衡与不可逆过程。</p>
+    <p class="pfea-discipline">科学计算 × 行星物理</p>
+    <p class="pfea-manifesto">多少能量穿过流体边界，熵又在哪里产生？PFEA 从这两个问题出发，将热力学、观测和科学计算联系起来。</p>
+    <nav class="pfea-hero-links" aria-label="平台章节"><a href="#scientific-software">Python 与 MATLAB</a><a href="#interactive-laboratory">交互实验室</a></nav>
   </div>
-  <img class="pfea-diagram" src="../pfea-framework.svg#zh" width="360" height="306" alt="热力学基础为能量与熵诊断提供依据，这些诊断可进一步用于研究地球和木星的流体系统。">
+  <img class="pfea-diagram" src="../pfea-framework.svg#zh" width="472" height="330" alt="分层控制体示意图将热力学物性、能量与熵收支、收支闭合与路径可识别性联系起来，指向行星流体应用。">
 </header>
 <div class="pfea-body">
 <nav class="pfea-index" aria-label="本页目录">
@@ -145,7 +150,11 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div id="two-layer-case" class="pfea-case">
 <p><strong>已验证的本地算例</strong></p>
-<p>理想化的封闭双层热交换系统具有解析解。本地原型的测试将解析解与独立数值积分的结果进行比较，并分别核查各层及整个系统的能量收支与熵收支。</p>
+<p>两层流体仅在彼此之间交换热量，与外界没有热量或功的交换。两层内能的变化相加为零，不可逆热传递则可使系统总熵增加。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>U</mi><mn>1</mn></msub><mo>+</mo><mi mathvariant="normal">Δ</mi><msub><mi>U</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><mi mathvariant="normal">Δ</mi><msub><mi>S</mi><mn>1</mn></msub><mo>+</mo><mi mathvariant="normal">Δ</mi><msub><mi>S</mi><mn>2</mn></msub><mo>≥</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Delta U_1 + \Delta U_2 = 0, \qquad \Delta S_1 + \Delta S_2 \geq 0.
+</annotation></semantics></math></p>
+<p>其中，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> 为内能，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> 为熵。本地 Python 原型将解析解与独立数值积分的结果相比较，并校核各层及整体的能量收支和熵收支。</p>
 </div>
 <p><strong>开放问题：能量路径的可识别性</strong>。不同的能量传递过程可能引起相同的储能净变化。哪些路径可以通过观测区分？即使收支闭合，哪些路径仍难以判别？</p>
 </section>
@@ -235,7 +244,21 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="scientific-software" class="level2">
 <h2 class="anchored" data-anchor-id="scientific-software"><span class="pfea-number">04</span> 科学软件</h2>
-<p><a href="#two-layer-case">双层热交换算例</a>已有本地实现。软件包、API、可运行示例和源码仓库的公开发布状态尚待核实。规划中的软件文档将涵盖以下六项内容。</p>
+<section id="scientific-libraries" class="level3">
+<h3 class="anchored" data-anchor-id="scientific-libraries">同一物理框架，两套科学计算库</h3>
+<p>两套库计划采用同一组数学定义，统一物理单位、符号、通量正方向和控制体边界，并通过相同的解析解与验证基准核查两种语言的实现。</p>
+<div class="pfea-library-plan">
+<p><strong>Python</strong> — 已有本地原型。<a href="#two-layer-case">双层热交换算例</a>提供了第一个解析基准。</p>
+<p><strong>MATLAB</strong> — 等价实现列入后续计划。首项基准将以同一双层解析解为参照，核对各层能量、熵变化与收支残差。</p>
+</div>
+</section>
+<section id="interactive-laboratory" class="level3">
+<h3 class="anchored" data-anchor-id="interactive-laboratory">PFEA 交互实验室</h3>
+<p>实验室计划首先接入<a href="#two-layer-case">双层热交换解析算例</a>，让读者对照一层失去的能量、另一层获得的能量，以及整个系统的熵变化。</p>
+</section>
+<section id="software-documentation" class="level3">
+<h3 class="anchored" data-anchor-id="software-documentation">规划中的软件文档</h3>
+<p>文档按以下六个主题组织。</p>
 <div class="pfea-docs">
 <dl>
 <dt>入门指南</dt>
@@ -264,6 +287,7 @@ ul.task-list li input[type="checkbox"] {
 </dd>
 </dl>
 </div>
+</section>
 </section>
 <section id="research-development" class="level2">
 <h2 class="anchored" data-anchor-id="research-development"><span class="pfea-number">05</span> 研究与开发</h2>

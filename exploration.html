@@ -65,6 +65,9 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="_includes/navigation.css">
+<link rel="stylesheet" href="_includes/planet-visual.css">
+<link rel="stylesheet" href="_includes/research-platform.css">
+<link rel="stylesheet" href="_includes/exploration-about.css">
 </head>
 
 <body class="exploration-page fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -103,18 +106,18 @@ ul.task-list li input[type="checkbox"] {
     <p class="exploration-meta"><span>Sources checked 4 December 2026</span><a href="#timeline">Mission timeline</a></p>
   </div>
   <figure class="exploration-plate figure">
-    <img src="exploration-jupiter.svg" width="508" height="242" alt="Line drawing of Jupiter and three of its icy moons, Europa, Ganymede and Callisto." class="figure-img">
-    <figcaption>Jupiter and three icy moons. Sizes and distances are schematic.</figcaption>
+    <img src="exploration-jupiter.svg" width="608" height="308" alt="Line drawing of Jupiter and three of its icy moons, Europa, Ganymede and Callisto." class="figure-img">
+    <figcaption><a href="#jupiter">Jupiter system</a><span>Cloud bands and icy moons. Sizes and distances are schematic.</span></figcaption>
   </figure>
 </header>
 
 <nav class="system-index" aria-label="Planetary systems">
   <span>Planetary systems</span>
-  <a href="#earth">Earth</a>
-  <a href="#jupiter">Jupiter</a>
-  <a href="#saturn">Saturn</a>
-  <a href="#mars">Mars</a>
-  <a href="#venus">Venus</a>
+  <a href="#earth"><strong>Earth</strong><small>Surface waters</small></a>
+  <a href="#venus"><strong>Venus</strong><small>Dense atmosphere</small></a>
+  <a href="#mars"><strong>Mars</strong><small>Ancient lakes</small></a>
+  <a href="#jupiter"><strong>Jupiter</strong><small>Deep jets and ice</small></a>
+  <a href="#saturn"><strong>Saturn</strong><small>Lakes and plumes</small></a>
 </nav>
 <section id="earth" class="level2 system-section">
 <h2 class="system-section anchored" data-anchor-id="earth">Earth system</h2>
@@ -124,18 +127,78 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="mission-list" data-system="earth">
 <section class="mission-record" id="swot"><details>
-<summary><h3 class="anchored"><span class="mission-name">SWOT</span><span class="mission-status"><span class="visually-hidden">Status · </span>Active</span></h3></summary>
+<summary><h3 class="anchored"><span class="mission-name">SWOT</span><span class="mission-status" data-status="active"><span class="visually-hidden">Status · </span>Active</span></h3></summary>
 <div class="mission-entry">
   <dl class="mission-facts"><div><dt>Space agency</dt><dd>NASA / CNES</dd></div><div><dt>Target</dt><dd>Earth’s oceans, rivers and lakes</dd></div><div><dt>Mission type</dt><dd>Radar altimetry satellite</dd></div><div><dt>Launch date</dt><dd>16 December 2022</dd></div><div><dt>Arrival / expected arrival</dt><dd>Entered Earth orbit on launch day</dd></div></dl>
   <dl class="mission-science"><dt>Scientific objectives</dt><dd>Map sea-surface height across a wide swath and measure how the level and extent of inland waters change.</dd><dt>PFEA relevance</dt><dd>Away from the equator, sea-surface slopes can be used to estimate geostrophic currents and their surface kinetic energy.</dd></dl>
   <div class="mission-citation"><span>Official sources · <a href="https://science.nasa.gov/mission/swot/">NASA</a> · <a href="https://www.jpl.nasa.gov/news/nasa-launches-international-mission-to-survey-earths-water/">NASA / JPL</a></span><span>Last verified <time datetime="2026-12-04">2026-12-04</time></span></div>
 </div></details></section>
 <section class="mission-record" id="pace"><details>
-<summary><h3 class="anchored"><span class="mission-name">PACE</span><span class="mission-status"><span class="visually-hidden">Status · </span>Active</span></h3></summary>
+<summary><h3 class="anchored"><span class="mission-name">PACE</span><span class="mission-status" data-status="active"><span class="visually-hidden">Status · </span>Active</span></h3></summary>
 <div class="mission-entry">
   <dl class="mission-facts"><div><dt>Space agency</dt><dd>NASA</dd></div><div><dt>Target</dt><dd>Earth’s ocean surface and atmosphere</dd></div><div><dt>Mission type</dt><dd>Earth observation satellite</dd></div><div><dt>Launch date</dt><dd>8 February 2024</dd></div><div><dt>Arrival / expected arrival</dt><dd>Entered Earth orbit on launch day</dd></div></dl>
   <dl class="mission-science"><dt>Scientific objectives</dt><dd>Observe ocean colour to distinguish phytoplankton communities, and measure properties of aerosols and clouds in the atmosphere.</dd><dt>PFEA relevance</dt><dd>Aerosol and cloud properties help explain how much sunlight reaches the sea. Ocean colour helps estimate how that light is absorbed in the upper ocean.</dd></dl>
   <div class="mission-citation"><span>Official sources · <a href="https://science.nasa.gov/mission/pace/">NASA</a> · <a href="https://science.nasa.gov/blogs/pace/2024/02/08/signal-acquired-nasas-pace-spacecraft-begins-its-science-mission/">NASA Science</a></span><span>Last verified <time datetime="2026-12-04">2026-12-04</time></span></div>
+</div></details></section>
+</div>
+</section>
+<section id="venus" class="level2 system-section">
+<h2 class="system-section anchored" data-anchor-id="venus">Venus</h2>
+<div class="system-intro">
+<p><strong>A thick atmosphere over rock</strong></p>
+<p>Atmospheric profiles and radar maps probe how a dense atmosphere, a rocky surface and the interior evolved together.</p>
+</div>
+<div class="mission-list" data-system="venus">
+<section class="mission-record" id="davinci"><details>
+<summary><h3 class="anchored"><span class="mission-name">DAVINCI</span><span class="mission-status" data-status="development"><span class="visually-hidden">Status · </span>In development</span></h3></summary>
+<div class="mission-entry">
+  <dl class="mission-facts"><div><dt>Space agency</dt><dd>NASA</dd></div><div><dt>Target</dt><dd>Venus’s atmosphere above Alpha Regio</dd></div><div><dt>Mission type</dt><dd>Flyby spacecraft and atmospheric descent probe</dd></div><div><dt>Launch date</dt><dd>Late 2031 in the team’s 2026 engineering plan</dd></div><div><dt>Arrival / expected arrival</dt><dd>First flyby date unconfirmed. Probe descent targeted for mid-2034.</dd></div></dl>
+  <dl class="mission-science"><dt>Scientific objectives</dt><dd>Measure gases, temperature and pressure during descent and image the highlands below to investigate the history of water and the atmosphere.</dd><dt>PFEA relevance</dt><dd>A temperature and pressure profile through the deep atmosphere would show how stratification changes beneath the clouds and help constrain models of vertical heat transfer.</dd></dl>
+  <div class="mission-citation"><span>Official sources · <a href="https://science.nasa.gov/mission/davinci/">NASA</a> · <a href="https://ntrs.nasa.gov/citations/20260004755">NASA · NTRS (2026)</a></span><span>Last verified <time datetime="2026-12-04">2026-12-04</time></span></div>
+</div></details></section>
+<section class="mission-record" id="veritas"><details>
+<summary><h3 class="anchored"><span class="mission-name">VERITAS</span><span class="mission-status" data-status="development"><span class="visually-hidden">Status · </span>In development</span></h3></summary>
+<div class="mission-entry">
+  <dl class="mission-facts"><div><dt>Space agency</dt><dd>NASA</dd></div><div><dt>Target</dt><dd>Venus’s surface and interior</dd></div><div><dt>Mission type</dt><dd>Radar and infrared mapping orbiter</dd></div><div><dt>Launch date</dt><dd>No earlier than 2031</dd></div><div><dt>Arrival / expected arrival</dt><dd>About six months after launch under the planned trajectory</dd></div></dl>
+  <dl class="mission-science"><dt>Scientific objectives</dt><dd>Map surface elevations and emissivity, look for ground deformation and use gravity measurements to probe the planet’s interior.</dd><dt>PFEA relevance</dt><dd>Changes in ground height can reveal where the crust is active. Together with gravity and topography, they would help investigate how Venus releases internal heat.</dd></dl>
+  <div class="mission-citation"><span>Official sources · <a href="https://science.nasa.gov/mission/veritas/overview/">NASA</a></span><span>Last verified <time datetime="2026-12-04">2026-12-04</time></span></div>
+</div></details></section>
+<section class="mission-record" id="envision"><details>
+<summary><h3 class="anchored"><span class="mission-name">EnVision</span><span class="mission-status" data-status="development"><span class="visually-hidden">Status · </span>In development</span></h3></summary>
+<div class="mission-entry">
+  <dl class="mission-facts"><div><dt>Space agency</dt><dd>ESA / NASA</dd></div><div><dt>Target</dt><dd>Venus’s interior, surface and atmosphere</dd></div><div><dt>Mission type</dt><dd>Radar and spectroscopy orbiter</dd></div><div><dt>Launch date</dt><dd>November 2031 target</dd></div><div><dt>Arrival / expected arrival</dt><dd>About 15 months after launch, followed by about 11 months of aerobraking to reach the science orbit</dd></div></dl>
+  <dl class="mission-science"><dt>Scientific objectives</dt><dd>Survey the surface and subsurface with radar, map trace gases and measure gravity to investigate how the interior and atmosphere interact.</dd><dt>PFEA relevance</dt><dd>Comparing possible volcanic sources with the distribution of atmospheric gases could clarify how the interior supplies material to Venus’s greenhouse atmosphere.</dd></dl>
+  <div class="mission-citation"><span>Official sources · <a href="https://www.esa.int/missions/about-us/directorates/science/envision">ESA</a> · <a href="https://www.esa.int/articles/about-us/directorates/science/envision-factsheet">ESA · EnVision</a></span><span>Last verified <time datetime="2026-12-04">2026-12-04</time></span></div>
+</div></details></section>
+</div>
+</section>
+<section id="mars" class="level2 system-section">
+<h2 class="system-section anchored" data-anchor-id="mars">Mars</h2>
+<div class="system-intro">
+<p><strong>Water in the rock record</strong></p>
+<p>Lake sediments preserve evidence of ancient water. Trace gases and atmospheric water provide a separate record of processes operating today.</p>
+</div>
+<div class="mission-list" data-system="mars">
+<section class="mission-record" id="perseverance"><details>
+<summary><h3 class="anchored"><span class="mission-name">Perseverance</span><span class="mission-status" data-status="active"><span class="visually-hidden">Status · </span>Active</span></h3></summary>
+<div class="mission-entry">
+  <dl class="mission-facts"><div><dt>Space agency</dt><dd>NASA</dd></div><div><dt>Target</dt><dd>Jezero crater, Mars</dd></div><div><dt>Mission type</dt><dd>Surface rover</dd></div><div><dt>Launch date</dt><dd>30 July 2020</dd></div><div><dt>Arrival / expected arrival</dt><dd>Landed on 18 February 2021</dd></div></dl>
+  <dl class="mission-science"><dt>Scientific objectives</dt><dd>Read the rock record of an ancient lake and river delta, search for signs of past microbial life and collect rock cores.</dd><dt>PFEA relevance</dt><dd>The rover’s MEDA sensors record temperature, wind and radiation. Their daily cycles offer a local test of how the Martian surface heats the air above it.</dd></dl>
+  <div class="mission-citation"><span>Official sources · <a href="https://science.nasa.gov/mission/mars-2020-perseverance/">NASA</a> · <a href="https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/">NASA · MEDA</a></span><span>Last verified <time datetime="2026-12-04">2026-12-04</time></span></div>
+</div></details></section>
+<section class="mission-record" id="trace-gas-orbiter"><details>
+<summary><h3 class="anchored"><span class="mission-name">ExoMars Trace Gas Orbiter</span><span class="mission-status" data-status="active"><span class="visually-hidden">Status · </span>Active</span></h3></summary>
+<div class="mission-entry">
+  <dl class="mission-facts"><div><dt>Space agency</dt><dd>ESA / Roscosmos</dd></div><div><dt>Target</dt><dd>Mars’s atmosphere and shallow subsurface</dd></div><div><dt>Mission type</dt><dd>Atmospheric survey orbiter</dd></div><div><dt>Launch date</dt><dd>14 March 2016</dd></div><div><dt>Arrival / expected arrival</dt><dd>Entered Mars orbit on 19 October 2016</dd></div></dl>
+  <dl class="mission-science"><dt>Scientific objectives</dt><dd>Measure trace gases, water vapour and aerosols in the atmosphere. Map near-surface hydrogen to locate candidate water-ice deposits.</dd><dt>PFEA relevance</dt><dd>How does dust alter the height reached by water vapour? Comparing aerosol, temperature and humidity profiles can help distinguish heating from vertical transport.</dd></dl>
+  <div class="mission-citation"><span>Official sources · <a href="https://www.esa.int/missions/about-us/directorates/human-and-robotic-exploration/mars/exomars/trace-gas-orbiter">ESA</a> · <a href="https://explorationscience.esa.int/project/exomars-trace-gas-orbiter-tgo/">ESA · TGO</a></span><span>Last verified <time datetime="2026-12-04">2026-12-04</time></span></div>
+</div></details></section>
+<section class="mission-record" id="rosalind-franklin"><details>
+<summary><h3 class="anchored"><span class="mission-name">Rosalind Franklin Rover</span><span class="mission-status" data-status="development"><span class="visually-hidden">Status · </span>In development</span></h3></summary>
+<div class="mission-entry">
+  <dl class="mission-facts"><div><dt>Space agency</dt><dd>ESA / NASA</dd></div><div><dt>Target</dt><dd>Oxia Planum, Mars</dd></div><div><dt>Mission type</dt><dd>Rover with a subsurface drill</dd></div><div><dt>Launch date</dt><dd>Planned for 2028</dd></div><div><dt>Arrival / expected arrival</dt><dd>Landing planned for 2030</dd></div></dl>
+  <dl class="mission-science"><dt>Scientific objectives</dt><dd>Drill up to two metres into clay-bearing terrain and analyse shielded samples for signs of past or present life.</dd><dt>PFEA relevance</dt><dd>Minerals formed in water can constrain the temperatures and chemical conditions under which water interacted with rock on ancient Mars.</dd></dl>
+  <div class="mission-citation"><span>Official sources · <a href="https://www.esa.int/missions/about-us/directorates/human-and-robotic-exploration/mars/exomars/rosalind-franklin-rover">ESA</a> · <a href="https://science.nasa.gov/mission/rosalind-franklin/">NASA</a></span><span>Last verified <time datetime="2026-12-04">2026-12-04</time></span></div>
 </div></details></section>
 </div>
 </section>
@@ -147,21 +210,21 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="mission-list" data-system="jupiter">
 <section class="mission-record" id="juno"><details>
-<summary><h3 class="anchored"><span class="mission-name">Juno</span><span class="mission-status"><span class="visually-hidden">Status · </span>Active</span></h3></summary>
+<summary><h3 class="anchored"><span class="mission-name">Juno</span><span class="mission-status" data-status="active"><span class="visually-hidden">Status · </span>Active</span></h3></summary>
 <div class="mission-entry">
   <dl class="mission-facts"><div><dt>Space agency</dt><dd>NASA</dd></div><div><dt>Target</dt><dd>Jupiter’s atmosphere and interior</dd></div><div><dt>Mission type</dt><dd>Jupiter polar orbiter</dd></div><div><dt>Launch date</dt><dd>5 August 2011</dd></div><div><dt>Arrival / expected arrival</dt><dd>Entered Jupiter orbit in July 2016</dd></div></dl>
   <dl class="mission-science"><dt>Scientific objectives</dt><dd>Probe below the cloud tops with microwaves and map Jupiter’s gravity and magnetic fields to investigate its deep atmosphere and interior.</dd><dt>PFEA relevance</dt><dd>Gravity measurements constrain how deep the zonal winds extend. This depth helps define how much of the atmosphere to include when estimating the jets’ kinetic energy.</dd></dl>
   <div class="mission-citation"><span>Official sources · <a href="https://science.nasa.gov/mission/juno/">NASA</a></span><span>Last verified <time datetime="2026-12-04">2026-12-04</time></span></div>
 </div></details></section>
 <section class="mission-record" id="europa-clipper"><details>
-<summary><h3 class="anchored"><span class="mission-name">Europa Clipper</span><span class="mission-status"><span class="visually-hidden">Status · </span>Active · Cruise</span></h3></summary>
+<summary><h3 class="anchored"><span class="mission-name">Europa Clipper</span><span class="mission-status" data-status="cruise"><span class="visually-hidden">Status · </span>Active · Cruise</span></h3></summary>
 <div class="mission-entry">
   <dl class="mission-facts"><div><dt>Space agency</dt><dd>NASA</dd></div><div><dt>Target</dt><dd>Europa, a moon of Jupiter</dd></div><div><dt>Mission type</dt><dd>Jupiter orbiter with repeated Europa flybys</dd></div><div><dt>Launch date</dt><dd>14 October 2024</dd></div><div><dt>Arrival / expected arrival</dt><dd>April 2030 at Jupiter (expected)</dd></div></dl>
   <dl class="mission-science"><dt>Scientific objectives</dt><dd>Investigate Europa’s ice shell, the evidence for a subsurface ocean and the moon’s composition and geology to assess whether it has environments suitable for life.</dd><dt>PFEA relevance</dt><dd>Ice thickness and tidal deformation could narrow estimates of how heat travels from the interior through the ice shell.</dd></dl>
   <div class="mission-citation"><span>Official sources · <a href="https://science.nasa.gov/mission/europa-clipper/">NASA</a></span><span>Last verified <time datetime="2026-12-04">2026-12-04</time></span></div>
 </div></details></section>
 <section class="mission-record" id="juice"><details>
-<summary><h3 class="anchored"><span class="mission-name">Juice</span><span class="mission-status"><span class="visually-hidden">Status · </span>Active · Cruise</span></h3></summary>
+<summary><h3 class="anchored"><span class="mission-name">Juice</span><span class="mission-status" data-status="cruise"><span class="visually-hidden">Status · </span>Active · Cruise</span></h3></summary>
 <div class="mission-entry">
   <dl class="mission-facts"><div><dt>Space agency</dt><dd>ESA</dd></div><div><dt>Target</dt><dd>Jupiter, Europa, Ganymede and Callisto</dd></div><div><dt>Mission type</dt><dd>Jupiter system explorer and future Ganymede orbiter</dd></div><div><dt>Launch date</dt><dd>14 April 2023</dd></div><div><dt>Arrival / expected arrival</dt><dd>July 2031 at Jupiter (expected)</dd></div></dl>
   <dl class="mission-science"><dt>Scientific objectives</dt><dd>Survey Jupiter’s environment and compare the surfaces and interiors of three icy moons, followed by a dedicated orbital study of Ganymede.</dd><dt>PFEA relevance</dt><dd>Comparing the moons’ ice layers and their response to Jupiter’s tides could help explain why their interiors retain or lose heat at different rates.</dd></dl>
@@ -177,78 +240,18 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="mission-list" data-system="saturn">
 <section class="mission-record" id="cassini-huygens"><details>
-<summary><h3 class="anchored"><span class="mission-name">Cassini–Huygens</span><span class="mission-status"><span class="visually-hidden">Status · </span>Completed</span></h3></summary>
+<summary><h3 class="anchored"><span class="mission-name">Cassini–Huygens</span><span class="mission-status" data-status="completed"><span class="visually-hidden">Status · </span>Completed</span></h3></summary>
 <div class="mission-entry">
   <dl class="mission-facts"><div><dt>Space agency</dt><dd>NASA / ESA / ASI</dd></div><div><dt>Target</dt><dd>Saturn and its moons, including Titan and Enceladus</dd></div><div><dt>Mission type</dt><dd>Saturn orbiter and Titan atmospheric probe/lander</dd></div><div><dt>Launch date</dt><dd>15 October 1997</dd></div><div><dt>Arrival / expected arrival</dt><dd>Saturn orbit on 1 July 2004 (UTC). Huygens landed on Titan on 14 January 2005.</dd></div></dl>
   <dl class="mission-science"><dt>Scientific objectives</dt><dd>Cassini studied Saturn, its rings and moons. It mapped hydrocarbon lakes on Titan and sampled Enceladus’s icy plumes. Huygens measured Titan’s atmosphere during descent.</dd><dt>PFEA relevance</dt><dd>Titan’s lake maps trace where liquid hydrocarbons collect. At Enceladus, plume material links a subsurface ocean to the escape of water and ice into space.</dd></dl>
   <div class="mission-citation"><span>Official sources · <a href="https://science.nasa.gov/mission/cassini/">NASA</a> · <a href="https://science.nasa.gov/mission/cassini/quick-facts/">NASA Science</a></span><span>Last verified <time datetime="2026-12-04">2026-12-04</time></span></div>
 </div></details></section>
 <section class="mission-record" id="dragonfly"><details>
-<summary><h3 class="anchored"><span class="mission-name">Dragonfly</span><span class="mission-status"><span class="visually-hidden">Status · </span>In development</span></h3></summary>
+<summary><h3 class="anchored"><span class="mission-name">Dragonfly</span><span class="mission-status" data-status="development"><span class="visually-hidden">Status · </span>In development</span></h3></summary>
 <div class="mission-entry">
   <dl class="mission-facts"><div><dt>Space agency</dt><dd>NASA</dd></div><div><dt>Target</dt><dd>Titan, a moon of Saturn</dd></div><div><dt>Mission type</dt><dd>Rotorcraft lander</dd></div><div><dt>Launch date</dt><dd>No earlier than July 2028</dd></div><div><dt>Arrival / expected arrival</dt><dd>Late 2034 at Titan (expected)</dd></div></dl>
   <dl class="mission-science"><dt>Scientific objectives</dt><dd>Fly between solid-surface sites on Titan to sample organic materials, investigate prebiotic chemistry and measure local weather.</dd><dt>PFEA relevance</dt><dd>Near-surface temperature and wind observations could constrain how the lower atmosphere exchanges heat and momentum with Titan’s land surface.</dd></dl>
   <div class="mission-citation"><span>Official sources · <a href="https://science.nasa.gov/mission/dragonfly/">NASA</a> · <a href="https://science.nasa.gov/missions/dragonfly/nasas-titan-bound-dragonfly-rotorcraft-gets-its-eyes/">NASA Science</a></span><span>Last verified <time datetime="2026-12-04">2026-12-04</time></span></div>
-</div></details></section>
-</div>
-</section>
-<section id="mars" class="level2 system-section">
-<h2 class="system-section anchored" data-anchor-id="mars">Mars</h2>
-<div class="system-intro">
-<p><strong>Water in the rock record</strong></p>
-<p>Lake sediments preserve evidence of ancient water. Trace gases and atmospheric water provide a separate record of processes operating today.</p>
-</div>
-<div class="mission-list" data-system="mars">
-<section class="mission-record" id="perseverance"><details>
-<summary><h3 class="anchored"><span class="mission-name">Perseverance</span><span class="mission-status"><span class="visually-hidden">Status · </span>Active</span></h3></summary>
-<div class="mission-entry">
-  <dl class="mission-facts"><div><dt>Space agency</dt><dd>NASA</dd></div><div><dt>Target</dt><dd>Jezero crater, Mars</dd></div><div><dt>Mission type</dt><dd>Surface rover</dd></div><div><dt>Launch date</dt><dd>30 July 2020</dd></div><div><dt>Arrival / expected arrival</dt><dd>Landed on 18 February 2021</dd></div></dl>
-  <dl class="mission-science"><dt>Scientific objectives</dt><dd>Read the rock record of an ancient lake and river delta, search for signs of past microbial life and collect rock cores.</dd><dt>PFEA relevance</dt><dd>The rover’s MEDA sensors record temperature, wind and radiation. Their daily cycles offer a local test of how the Martian surface heats the air above it.</dd></dl>
-  <div class="mission-citation"><span>Official sources · <a href="https://science.nasa.gov/mission/mars-2020-perseverance/">NASA</a> · <a href="https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/">NASA · MEDA</a></span><span>Last verified <time datetime="2026-12-04">2026-12-04</time></span></div>
-</div></details></section>
-<section class="mission-record" id="trace-gas-orbiter"><details>
-<summary><h3 class="anchored"><span class="mission-name">ExoMars Trace Gas Orbiter</span><span class="mission-status"><span class="visually-hidden">Status · </span>Active</span></h3></summary>
-<div class="mission-entry">
-  <dl class="mission-facts"><div><dt>Space agency</dt><dd>ESA / Roscosmos</dd></div><div><dt>Target</dt><dd>Mars’s atmosphere and shallow subsurface</dd></div><div><dt>Mission type</dt><dd>Atmospheric survey orbiter</dd></div><div><dt>Launch date</dt><dd>14 March 2016</dd></div><div><dt>Arrival / expected arrival</dt><dd>Entered Mars orbit on 19 October 2016</dd></div></dl>
-  <dl class="mission-science"><dt>Scientific objectives</dt><dd>Measure trace gases, water vapour and aerosols in the atmosphere. Map near-surface hydrogen to locate candidate water-ice deposits.</dd><dt>PFEA relevance</dt><dd>How does dust alter the height reached by water vapour? Comparing aerosol, temperature and humidity profiles can help distinguish heating from vertical transport.</dd></dl>
-  <div class="mission-citation"><span>Official sources · <a href="https://www.esa.int/missions/about-us/directorates/human-and-robotic-exploration/mars/exomars/trace-gas-orbiter">ESA</a> · <a href="https://explorationscience.esa.int/project/exomars-trace-gas-orbiter-tgo/">ESA · TGO</a></span><span>Last verified <time datetime="2026-12-04">2026-12-04</time></span></div>
-</div></details></section>
-<section class="mission-record" id="rosalind-franklin"><details>
-<summary><h3 class="anchored"><span class="mission-name">Rosalind Franklin Rover</span><span class="mission-status"><span class="visually-hidden">Status · </span>In development</span></h3></summary>
-<div class="mission-entry">
-  <dl class="mission-facts"><div><dt>Space agency</dt><dd>ESA / NASA</dd></div><div><dt>Target</dt><dd>Oxia Planum, Mars</dd></div><div><dt>Mission type</dt><dd>Rover with a subsurface drill</dd></div><div><dt>Launch date</dt><dd>Planned for 2028</dd></div><div><dt>Arrival / expected arrival</dt><dd>Landing planned for 2030</dd></div></dl>
-  <dl class="mission-science"><dt>Scientific objectives</dt><dd>Drill up to two metres into clay-bearing terrain and analyse shielded samples for signs of past or present life.</dd><dt>PFEA relevance</dt><dd>Minerals formed in water can constrain the temperatures and chemical conditions under which water interacted with rock on ancient Mars.</dd></dl>
-  <div class="mission-citation"><span>Official sources · <a href="https://www.esa.int/missions/about-us/directorates/human-and-robotic-exploration/mars/exomars/rosalind-franklin-rover">ESA</a> · <a href="https://science.nasa.gov/mission/rosalind-franklin/">NASA</a></span><span>Last verified <time datetime="2026-12-04">2026-12-04</time></span></div>
-</div></details></section>
-</div>
-</section>
-<section id="venus" class="level2 system-section">
-<h2 class="system-section anchored" data-anchor-id="venus">Venus</h2>
-<div class="system-intro">
-<p><strong>A thick atmosphere over rock</strong></p>
-<p>Atmospheric profiles and radar maps probe how a dense atmosphere, a rocky surface and the interior evolved together.</p>
-</div>
-<div class="mission-list" data-system="venus">
-<section class="mission-record" id="davinci"><details>
-<summary><h3 class="anchored"><span class="mission-name">DAVINCI</span><span class="mission-status"><span class="visually-hidden">Status · </span>In development</span></h3></summary>
-<div class="mission-entry">
-  <dl class="mission-facts"><div><dt>Space agency</dt><dd>NASA</dd></div><div><dt>Target</dt><dd>Venus’s atmosphere above Alpha Regio</dd></div><div><dt>Mission type</dt><dd>Flyby spacecraft and atmospheric descent probe</dd></div><div><dt>Launch date</dt><dd>Late 2031 in the team’s 2026 engineering plan</dd></div><div><dt>Arrival / expected arrival</dt><dd>First flyby date unconfirmed. Probe descent targeted for mid-2034.</dd></div></dl>
-  <dl class="mission-science"><dt>Scientific objectives</dt><dd>Measure gases, temperature and pressure during descent and image the highlands below to investigate the history of water and the atmosphere.</dd><dt>PFEA relevance</dt><dd>A temperature and pressure profile through the deep atmosphere would show how stratification changes beneath the clouds and help constrain models of vertical heat transfer.</dd></dl>
-  <div class="mission-citation"><span>Official sources · <a href="https://science.nasa.gov/mission/davinci/">NASA</a> · <a href="https://ntrs.nasa.gov/citations/20260004755">NASA · NTRS (2026)</a></span><span>Last verified <time datetime="2026-12-04">2026-12-04</time></span></div>
-</div></details></section>
-<section class="mission-record" id="veritas"><details>
-<summary><h3 class="anchored"><span class="mission-name">VERITAS</span><span class="mission-status"><span class="visually-hidden">Status · </span>In development</span></h3></summary>
-<div class="mission-entry">
-  <dl class="mission-facts"><div><dt>Space agency</dt><dd>NASA</dd></div><div><dt>Target</dt><dd>Venus’s surface and interior</dd></div><div><dt>Mission type</dt><dd>Radar and infrared mapping orbiter</dd></div><div><dt>Launch date</dt><dd>No earlier than 2031</dd></div><div><dt>Arrival / expected arrival</dt><dd>About six months after launch under the planned trajectory</dd></div></dl>
-  <dl class="mission-science"><dt>Scientific objectives</dt><dd>Map surface elevations and emissivity, look for ground deformation and use gravity measurements to probe the planet’s interior.</dd><dt>PFEA relevance</dt><dd>Changes in ground height can reveal where the crust is active. Together with gravity and topography, they would help investigate how Venus releases internal heat.</dd></dl>
-  <div class="mission-citation"><span>Official sources · <a href="https://science.nasa.gov/mission/veritas/overview/">NASA</a></span><span>Last verified <time datetime="2026-12-04">2026-12-04</time></span></div>
-</div></details></section>
-<section class="mission-record" id="envision"><details>
-<summary><h3 class="anchored"><span class="mission-name">EnVision</span><span class="mission-status"><span class="visually-hidden">Status · </span>In development</span></h3></summary>
-<div class="mission-entry">
-  <dl class="mission-facts"><div><dt>Space agency</dt><dd>ESA / NASA</dd></div><div><dt>Target</dt><dd>Venus’s interior, surface and atmosphere</dd></div><div><dt>Mission type</dt><dd>Radar and spectroscopy orbiter</dd></div><div><dt>Launch date</dt><dd>November 2031 target</dd></div><div><dt>Arrival / expected arrival</dt><dd>About 15 months after launch, followed by about 11 months of aerobraking to reach the science orbit</dd></div></dl>
-  <dl class="mission-science"><dt>Scientific objectives</dt><dd>Survey the surface and subsurface with radar, map trace gases and measure gravity to investigate how the interior and atmosphere interact.</dd><dt>PFEA relevance</dt><dd>Comparing possible volcanic sources with the distribution of atmospheric gases could clarify how the interior supplies material to Venus’s greenhouse atmosphere.</dd></dl>
-  <div class="mission-citation"><span>Official sources · <a href="https://www.esa.int/missions/about-us/directorates/science/envision">ESA</a> · <a href="https://www.esa.int/articles/about-us/directorates/science/envision-factsheet">ESA · EnVision</a></span><span>Last verified <time datetime="2026-12-04">2026-12-04</time></span></div>
 </div></details></section>
 </div>
 </section>

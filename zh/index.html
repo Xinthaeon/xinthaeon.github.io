@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Xinthaeon 个人学术网站，介绍物理海洋学、海洋能量学与行星流体动力学研究，并以交互式地球展示海洋、大气及其交换。">
+<meta name="description" content="Xinthaeon 的个人研究网站。研究气候变化如何影响海洋层结、水团结构和机械能的重新分配，并探索海气耦合与行星流体能量学。">
 
 <title>Xinthaeon 首页 – Xinthaeon</title>
 <style>
@@ -65,6 +65,9 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../_includes/navigation.css">
+<link rel="stylesheet" href="../_includes/planet-visual.css">
+<link rel="stylesheet" href="../_includes/research-platform.css">
+<link rel="stylesheet" href="../_includes/exploration-about.css">
 </head>
 
 <body class="home-page fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">跳至主要内容</a>
@@ -91,7 +94,7 @@ ul.task-list li input[type="checkbox"] {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
 
 
 
@@ -99,20 +102,67 @@ ul.task-list li input[type="checkbox"] {
 <div class="home-hero">
 <div class="hero-copy">
 <header class="quarto-title-block">
-<h1 class="hero-title">Xinthaeon</h1>
+  <h1 class="hero-title" lang="en">Xinthaeon</h1>
+  <h2 class="hero-topic anchored">气候变化与海洋能量学</h2>
+  <p class="hero-position">从海洋动力学到行星流体能量学。</p>
 </header>
-<p><span class="hero-fields">物理海洋学 · 海洋能量学 · 地球流体动力学</span></p>
-<p>我是一名物理海洋学硕士研究生，关注海洋及其他行星流体系统中的能量与动力过程。</p>
-<p>我研究能量如何在不同的时间和空间尺度上储存、转换、输运，以及这些过程如何改变能量的分布。</p>
+<p>我的研究关注气候变化如何影响海洋层结、水团结构及机械能的重新分配。</p>
+<p>我致力于理解能量如何在海洋及海气耦合系统中储存、输运和转换，并进一步探索适用于行星流体系统的统一能量学框架。</p>
+<div class="home-actions">
+  <a class="research-link" href="research.html">研究概览</a>
+  <a class="framework-link" href="pfea.html">PFEA 研究框架</a>
 </div>
+</div>
+<div class="home-atlas">
 <div class="planetary-hero" data-state="RESTING">
   <button class="planet-toggle" type="button" aria-label="展开或收起大气与海洋示意图" aria-expanded="false" aria-controls="planetary-subsystems">
-    <svg id="planetary-sphere" viewbox="24 24 552 552" aria-hidden="true"></svg>
+    <svg id="planetary-sphere" viewbox="24 24 552 552" aria-hidden="true">
+      <defs>
+        <!-- A single light field is fixed to the view as shorelines rotate through it. -->
+        <radialgradient id="earth-water" gradientunits="userSpaceOnUse" cx="248" cy="219" r="354" fx="210" fy="188">
+          <stop stop-color="#d8e9f2"></stop><stop offset=".36" stop-color="#adcadd"></stop>
+          <stop offset=".63" stop-color="#83a9c3"></stop><stop offset=".84" stop-color="#557c9b"></stop>
+          <stop offset="1" stop-color="#34536d"></stop>
+        </radialgradient>
+        <radialgradient id="earth-land" gradientunits="userSpaceOnUse" cx="248" cy="219" r="354" fx="210" fy="188">
+          <stop stop-color="#fafdff"></stop><stop offset=".44" stop-color="#eaf0f3"></stop>
+          <stop offset=".72" stop-color="#c8d6df"></stop><stop offset="1" stop-color="#8da2b4"></stop>
+        </radialgradient>
+        <pattern id="earth-paper-grain" width="4.5" height="4.5" patternunits="userSpaceOnUse">
+          <circle cx="1.2" cy="1.2" r=".59" fill="#647e94" opacity=".38"></circle>
+        </pattern>
+        <pattern id="earth-continent" width="600" height="600" patternunits="userSpaceOnUse">
+          <rect width="600" height="600" fill="url(#earth-land)"></rect>
+          <rect width="600" height="600" fill="url(#earth-paper-grain)"></rect>
+        </pattern>
+        <radialgradient id="earth-limb-light" gradientunits="userSpaceOnUse" cx="300" cy="300" r="210">
+          <stop offset=".73" stop-color="#25405d" stop-opacity="0"></stop>
+          <stop offset=".95" stop-color="#243b54" stop-opacity=".09"></stop>
+          <stop offset=".992" stop-color="#294158" stop-opacity=".25"></stop>
+          <stop offset="1" stop-color="#cfdeea" stop-opacity=".38"></stop>
+        </radialgradient>
+        <lineargradient id="earth-rim" x2=".78" y2="1" gradientunits="objectBoundingBox">
+          <stop stop-color="#c0d8e9"></stop><stop offset=".48" stop-color="#829db1"></stop><stop offset="1" stop-color="#405a70"></stop>
+        </lineargradient>
+      </defs>
+    </svg>
   </button>
   <div id="planetary-subsystems" class="planet-subsystems" aria-hidden="true">
-    <svg id="atmosphere-system" class="subsystem-atmosphere" viewbox="0 0 360 210" role="img"></svg>
+    <svg id="atmosphere-system" class="subsystem-atmosphere" viewbox="0 0 360 210" role="img">
+      <defs><lineargradient id="air-column" x2="0" y2="1">
+        <stop stop-color="#d4e5f2" stop-opacity=".94"></stop><stop offset=".58" stop-color="#edf4f9"></stop>
+        <stop offset="1" stop-color="#c1d5e4"></stop>
+      </lineargradient></defs>
+    </svg>
     <svg id="energy-exchange" class="subsystem-exchange" viewbox="0 0 360 140" role="img"></svg>
-    <svg id="ocean-system" class="subsystem-ocean" viewbox="0 0 360 210" role="img"></svg>
+    <svg id="ocean-system" class="subsystem-ocean" viewbox="0 0 360 210" role="img">
+      <defs><lineargradient id="ocean-column" x2=".2" y2="1">
+        <stop stop-color="#d6e8f2"></stop><stop offset=".40" stop-color="#b7cfe0"></stop>
+        <stop offset="1" stop-color="#8baac1"></stop>
+      </lineargradient><lineargradient id="ocean-surface" x2="1" y2=".45">
+        <stop stop-color="#f0f7fa"></stop><stop offset="1" stop-color="#bad3e1"></stop>
+      </lineargradient></defs>
+    </svg>
   </div>
   <div class="atlas-flight" aria-hidden="true">
     <div class="gull-drift">
@@ -139,31 +189,39 @@ ul.task-list li input[type="checkbox"] {
     </div>
   </div>
 </div>
+<div class="atlas-caption"><span>地球系统</span><span>正射投影 · 概念示意</span></div>
+</div>
 </div>
 <script src="../planetary-sphere.js" defer=""></script>
-<div class="personal-motto" role="note" aria-label="个人格言">
-  <p lang="en"><span class="motto-line">Question what is known.</span>
-  <span class="motto-line">Reconstruct how we understand the world.</span></p>
-  <p class="motto-translation">质疑已知，重构我们理解世界的方式。</p>
-</div>
+<ul class="discipline-rail" aria-label="学科方向">
+  <li><svg viewbox="0 0 32 28" width="32" height="28" aria-hidden="true" focusable="false"><path d="M1 9q5-4 10 0t10 0 10 0M1 15q5-4 10 0t10 0 10 0M1 21q5-4 10 0t10 0 10 0"></path></svg>物理海洋学</li>
+  <li><svg viewbox="0 0 32 28" width="32" height="28" aria-hidden="true" focusable="false"><path d="M1 19c9 0 8-16 20-16 6 0 10 4 10 8 0 7-12 11-15 7-2-3 1-8 6-8m-21 14c11 0 13-6 16-10m6-8c4 0 5 3 4 5"></path></svg>地球流体动力学</li>
+  <li><svg viewbox="0 0 32 28" width="32" height="28" aria-hidden="true" focusable="false"><circle cx="16" cy="14" r="8"></circle><ellipse cx="16" cy="14" rx="16" ry="4" transform="rotate(-28 16 14)"></ellipse><path d="M12 7c5 3 7 8 7 14"></path></svg>行星流体能量学</li>
+</ul>
+<div class="home-research">
 <section id="research-interests" class="level2">
-<h2 class="anchored" data-anchor-id="research-interests">研究方向</h2>
+<h2 class="anchored" data-anchor-id="research-interests">研究兴趣</h2>
 <ul>
-<li>海洋能量学与能量收支</li>
-<li>能量路径与多尺度动力过程</li>
+<li>气候变化与海洋能量学</li>
+<li>海洋层结与水团转化</li>
+<li>能量储存、转换与输运</li>
 <li>海气相互作用</li>
 <li>地球流体动力学</li>
+<li>行星流体能量学</li>
 </ul>
 </section>
 <section id="current-research" class="level2">
 <h2 class="anchored" data-anchor-id="current-research">当前研究</h2>
-<p>我目前关注全球海洋能量储库及其长期变化，研究能量在海洋中通过哪些物理过程发生转换和输运。</p>
-<p>与此同时，我也在探索能否用统一的能量理论框架描述相互耦合的流体系统。</p>
-<hr>
-<p><span class="research-theme">理解我们这颗行星上的能量。</span></p>
-
-
+<p>我从地理坐标和密度坐标考察全球海洋机械能储库及其长期变化。在海洋表面，我也在探索如何用一致的界面能量交换定义衔接海洋与大气的收支。</p>
 </section>
+</div>
+<aside class="personal-motto" aria-label="个人格言">
+  <p lang="en"><span class="motto-line">Question what is known.</span>
+  <span class="motto-line">Reconstruct how we understand the world.</span></p>
+  <p class="motto-translation">质疑已知，重构我们理解世界的方式。</p>
+</aside>
+
+
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

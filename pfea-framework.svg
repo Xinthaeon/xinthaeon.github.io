@@ -1,74 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 306" role="img" aria-labelledby="plate-title plate-desc">
-  <title id="plate-title">PFEA scientific framework</title>
-  <desc id="plate-desc">Stacked thermodynamic surfaces lead to a diagram of fluxes crossing a boundary. The diagnostic framework branches into applications on Earth and Jupiter.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 330" role="img" aria-labelledby="plate-title plate-desc">
+  <title id="plate-title">Planetary Fluid Energetics Analysis</title>
+  <desc id="plate-desc">A layered control volume connects thermodynamic properties, energy and entropy balances, budget diagnostics and applications to different worlds.</desc>
+  <defs>
+    <linearGradient id="top" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fafcfe"/><stop offset="1" stop-color="#bbcedd"/>
+    </linearGradient>
+    <linearGradient id="wall" x2="1" y2=".7" gradientUnits="objectBoundingBox">
+      <stop stop-color="#d6e6f2"/><stop offset="1" stop-color="#7795af"/>
+    </linearGradient>
+    <pattern id="mesh" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(25)">
+      <path d="M0 0v9" fill="none" stroke="#65849c" stroke-width=".65"/>
+    </pattern>
+    <marker id="flux-head" viewBox="0 0 9 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1l6 3-6 3" fill="none" stroke="#294d69" stroke-width="1.2"/>
+    </marker>
+    <clipPath id="earth"><circle cx="58" cy="275" r="21"/></clipPath>
+    <clipPath id="giant"><ellipse cx="148" cy="275" rx="31" ry="28"/></clipPath>
+  </defs>
   <style>
     #zh { display: none; }
     #zh:target { display: inline; }
     #zh:target + #en { display: none; }
+    .label { font: 600 18px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #192b3b; }
+    .detail { font: 15px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #445e73; }
   </style>
-  <defs>
-    <path id="surface" d="M0 32C17 24 36 14 53 0C77 1 105 22 132 13C113 26 94 38 78 48C51 52 24 29 0 32Z"/>
-    <clipPath id="earth-disc"><circle cx="47" cy="262" r="20"/></clipPath>
-    <clipPath id="jupiter-disc"><ellipse cx="115" cy="262" rx="29" ry="27"/></clipPath>
-    <marker id="direction" viewBox="0 0 6 8" refX="5" refY="4" markerWidth="6" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="m1 1 4 3-4 3" fill="none" stroke="#415C6B" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-  </defs>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Layered state surfaces and two families of coordinate curves. -->
-    <g transform="translate(14 12)" fill="#FFFFFF">
-      <use href="#surface" y="24" stroke="#76838A"/>
-      <use href="#surface" y="12" stroke="#415C6B" stroke-opacity=".7"/>
-      <use href="#surface" stroke="#242B31" stroke-width="1.35"/>
-      <path d="M17 24C42 22 67 45 94 38M34 14C61 12 86 35 112 26
-               M21 34C38 25 57 14 74 4M49 43C68 32 85 19 102 12"
-            fill="none" stroke="#415C6B" stroke-opacity=".75" stroke-width=".9"/>
+    <!-- A generic control volume with layers of material and crossing fluxes. -->
+    <path d="M30 79l75-35 80 35v80l-75 38-80-39Z" stroke="#8fa6b9" stroke-dasharray="3 4"/>
+    <path d="M30 79l75-35 80 35-75 37Z" fill="url(#top)" stroke="#3e617a"/>
+    <path d="m30 79 80 37v81l-80-39Z" fill="url(#wall)" fill-opacity=".83" stroke="#486b85"/>
+    <path d="m110 116 75-37v80l-75 38Z" fill="#d4e3ed" fill-opacity=".86" stroke="#486b85"/>
+    <path d="m110 116 75-37v80l-75 38Z" fill="url(#mesh)" opacity=".38"/>
+    <g stroke="#7796ac" stroke-width=".9">
+      <path d="m44 72 80 37m-64-45 79 37m-64-44 80 36m-64-43 79 36"/>
+      <path d="m47 87 74-35m-59 43 75-36m-58 44 74-37m-58 44 74-37"/>
+      <path d="m30 104 80 36 75-36" />
+      <path d="m30 129 80 36 75-36"/>
     </g>
-    <g stroke="#415C6B" marker-end="url(#direction)">
-      <path d="M81 96v19"/>
-      <path d="M81 199v8c0 10-34 6-34 22v4"/>
-      <path d="M81 207c0 10 34 6 34 20"/>
+    <g stroke="#f8fcff" stroke-width="1.5">
+      <path d="M30 117c21 10 43 10 80 29 29-13 46-15 75-30"/>
+      <path d="M30 145c19 9 43 10 80 28 32-15 48-17 75-31"/>
     </g>
-
-    <!-- A control surface cuts across a bundle of directed fluxes. -->
-    <g stroke="#76838A">
-      <path d="M62 185 78 130 106 120 90 177Z" stroke-dasharray="2 4"/>
-      <path d="M17 169c26 9 43-24 65-24s38 18 60 2"/>
-      <path d="M18 176c27 10 44-24 66-24s37 19 57 4"/>
-      <path d="M22 183c27 8 42-24 65-23s36 19 52 7"/>
+    <path d="M12 118c26-7 48-5 81 11m32 14c22 7 50 2 77-21" stroke="#294d69" stroke-width="2.4" marker-end="url(#flux-head)"/>
+    <path d="M109 83V22" stroke="#294d69" stroke-width="2" marker-end="url(#flux-head)"/>
+    <path d="M106 128v46m-9-6 9 8 10-8" stroke="#466b88" stroke-width="1.4"/>
+    <!-- The common diagnostic framework branches to example environments. -->
+    <path d="M108 203v15H58v30m50-30h40v24" stroke="#58788f" stroke-width="1.5"/>
+    <g stroke="#67879e" stroke-width="1.05">
+      <circle cx="58" cy="275" r="21" fill="#d5e6f1"/>
+      <g clip-path="url(#earth)">
+        <path d="m39 263 6 1 8-6 6 2 1 5-4 4-3 1-3 7-6-3Zm12 16 7 1 7 4-2 4-3 7-5-4v-6ZM66 257l9 4 6 7-5 6-6-6-8 1 2-8Z" fill="#f7fbfe"/>
+        <path d="M31 278q23 7 54-5m-46 15q18 0 37-6"/>
+      </g>
+      <ellipse cx="148" cy="275" rx="31" ry="28" fill="url(#top)"/>
+      <g clip-path="url(#giant)">
+        <path d="M112 255q30 12 70 1m-70 3q35 12 70 1m-70 6q18 6 31 4t39-2m-70 8q22 5 37 2t33-3m-70 13q34 7 70-5m-70 11q36 5 70-5"/>
+        <ellipse cx="157" cy="283" rx="6" ry="2.1" transform="rotate(-10 157 283)"/>
+      </g>
     </g>
-    <g stroke="#415C6B" stroke-width="1.25" marker-end="url(#direction)">
-      <path d="M15 160c29 11 45-26 68-24s39 18 62 0"/>
-      <path d="M17 173c28 10 44-25 67-24s38 18 59 2"/>
-      <path d="M25 189c25 6 43-23 64-22s34 18 47 10"/>
+    <g stroke="#859db1" stroke-width="1">
+      <path d="M165 57h23l13-15h15M190 130h12l10-15h4M138 185h47l17 5h14M181 273h35"/>
+      <path d="M221 31v250" opacity=".45"/>
     </g>
-    <path d="M78 130 62 185" stroke="#242B31"/>
-
-    <!-- Planet outlines denote destinations in the proposed architecture. -->
-    <g clip-path="url(#earth-disc)" stroke="#415C6B" stroke-width="1.15">
-      <path d="m29 250 7 2 6-4 8 2-1 5-6 2-1 4-5 1 2 5-4 1-6-7Z
-               m11 17 7-2 6 4-2 5-4 2-3 6-2-4Z
-               m15-19 12 1 3 7-6 4-3-2-5 1-3-4Z"/>
-      <path d="M26 270q21 3 41-12" stroke="#76838A" stroke-width=".8"/>
-    </g>
-    <circle cx="47" cy="262" r="20" stroke="#242B31" stroke-width="1.2"/>
-    <g clip-path="url(#jupiter-disc)" transform="rotate(-9 115 262)" stroke="#415C6B">
-      <path d="M84 242q28 8 62 2m-62 3q31 9 62 2m-62 6q17 5 28 3t34 0
-               m-62 8q17 5 29 3t33 0m-62 8q32 5 62 1m-62 4q32 6 62 1" stroke-width="1.15"/>
-      <path d="M84 261q15 3 27 1t18 1q9 1 17-2" stroke="#76838A"/>
-      <ellipse cx="125" cy="269" rx="5.2" ry="2"/>
-    </g>
-    <ellipse cx="115" cy="262" rx="29" ry="27" transform="rotate(-9 115 262)" stroke="#242B31" stroke-width="1.2"/>
-    <path d="M152 51h13m-13 106h13m-13 105h13" stroke="#76838A"/>
+    <g fill="#486b85"><circle cx="221" cy="42" r="2.8"/><circle cx="221" cy="115" r="2.8"/><circle cx="221" cy="190" r="2.8"/><circle cx="221" cy="273" r="2.8"/></g>
   </g>
-  <g id="zh" lang="zh-CN" fill="#242B31" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18">
-    <text x="177" y="57">热力学基础</text>
-    <text x="177" y="163">能量与熵诊断</text>
-    <text x="177" y="268">行星应用</text>
+  <g id="zh" lang="zh-CN">
+    <text class="label" x="233" y="47">热力学基础</text><text class="detail" x="233" y="68">状态方程与物性</text>
+    <text class="label" x="233" y="120">总能量与熵收支</text><text class="detail" x="233" y="141">能量守恒与熵产生</text>
+    <text class="label" x="233" y="195">能量诊断</text><text class="detail" x="233" y="216">收支闭合与路径可识别性</text>
+    <text class="label" x="233" y="278">行星应用</text><text class="detail" x="233" y="299">大气、海洋与冰层</text>
   </g>
-  <g id="en" lang="en" fill="#242B31" font-family="Segoe UI, Helvetica Neue, sans-serif" font-size="18">
-    <text x="177" y="47">Thermodynamic<tspan x="177" dy="22">foundations</tspan></text>
-    <text x="177" y="153">Energy &amp; entropy<tspan x="177" dy="22">diagnostics</tspan></text>
-    <text x="177" y="258">Planetary<tspan x="177" dy="22">applications</tspan></text>
+  <g id="en" lang="en">
+    <text class="label" x="233" y="47">Thermodynamic foundations</text><text class="detail" x="233" y="68">State and material properties</text>
+    <text class="label" x="233" y="120">Energy &amp; entropy balances</text><text class="detail" x="233" y="141">Conservation and production</text>
+    <text class="label" x="233" y="195">Energy diagnostics</text><text class="detail" x="233" y="216">Closure and path identifiability</text>
+    <text class="label" x="233" y="278">Planetary applications</text><text class="detail" x="233" y="299">Atmospheres, oceans and ice</text>
   </g>
 </svg>

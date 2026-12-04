@@ -1,0 +1,144 @@
+/* The four sectional sketches are links to the research questions they illustrate. */
+.research-page main.content,
+.pfea-page main.content {
+  width: min(1160px, calc(100% - 2 * var(--x-gutter)));
+  padding-top: 0;
+}
+
+.research-page #title-block-header.research-hero {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, .92fr);
+  align-items: end;
+  gap: clamp(1rem, 5vw, 5rem);
+  margin: 0;
+  padding-block: clamp(3rem, 6vw, 5.7rem) clamp(1.8rem, 3.5vw, 3.3rem);
+  border: 0;
+}
+.research-hero h1 {
+  margin: 0;
+  font-size: clamp(3.4rem, 7vw, 6.7rem);
+  letter-spacing: -.065em;
+  line-height: .98;
+}
+:lang(zh-CN) .research-hero h1 { letter-spacing: -.035em; line-height: 1.15; }
+.research-focus {
+  margin: 1.15rem 0 0;
+  color: var(--x-accent);
+  font-size: clamp(1.08rem, 1.8vw, 1.55rem);
+  font-weight: 550;
+}
+.research-lead { max-width: 48ch; margin: 0; color: var(--x-muted); line-height: 1.62; }
+.research-page .research-path {
+  margin: 0 0 clamp(.5rem, 2vw, 2rem);
+  padding: 0;
+  background: linear-gradient(115deg, #edf4f9, #e1ebf2 64%, #eef4f8);
+  border-top: 1px solid #a5b9c8;
+  border-bottom: 1px solid #a5b9c8;
+}
+.research-page .research-path ol { gap: 0; }
+.research-page .research-path li { display: block; min-width: 0; }
+.research-page .research-path li + li { border-inline-start: 1px solid #c1d1dd; }
+.research-page .research-path a {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: .8rem;
+  height: 100%;
+  padding: clamp(.85rem, 1.7vw, 1.4rem);
+  color: var(--x-ink);
+}
+.research-page .research-path a:is(:focus-visible, :hover) { background: #f9fcff; }
+.research-glyph { display: block; width: min(100%, 195px); height: auto; color: #466b89; }
+.research-path-label { display: flex; align-items: baseline; gap: .65rem; font-size: .99rem; font-weight: 550; line-height: 1.4; }
+.research-page .research-path-number { color: #4c697d; font-size: .82rem; }
+.research-page main.content > section.level2 {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  grid-template-rows: auto 1fr;
+  gap: .6rem clamp(2rem, 7vw, 6rem);
+  margin: 0;
+  padding-block: clamp(2.1rem, 4vw, 3.8rem);
+}
+.research-page main.content > section.level2 + section { border-top: 1px solid var(--x-line); }
+.research-page section.level2 h2 {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: .4rem;
+  margin: 0;
+  font-size: clamp(1.65rem, 2.7vw, 2.65rem);
+  line-height: 1.14;
+  text-wrap: balance;
+}
+.research-page section.level2 h2 > .anchorjs-link { position: absolute; top: 1.3rem; left: 0; }
+.research-page section.level2 .research-number {
+  margin: .26em 0 0;
+  font: 500 .98rem/1.5 var(--x-mono);
+  color: #486b85;
+}
+.research-page section.level2 > p:has(.research-status) { grid-column: 1; margin: 0 0 0 2.4rem; }
+.research-page .research-status { color: #4e687b; font-size: .93rem; font-weight: 450; }
+.research-text { grid-column: 2; grid-row: 1 / span 2; min-width: 0; }
+.research-text p { margin: 0; }
+.research-text p + p { margin-top: .7rem; }
+
+/* The PFEA plate and the two library entries share an energy-budget reading order. */
+.pfea-page .pfea-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr); gap: clamp(2rem, 4vw, 4rem); }
+.pfea-page .pfea-hero h1 { font-size: clamp(4.9rem, 8.3vw, 8.1rem); letter-spacing: -.065em; }
+.pfea-page .pfea-subtitle { margin-top: .65rem; font-weight: 550; }
+.pfea-discipline { margin: .65rem 0 0; color: #48677e; font: 500 .88rem/1.5 var(--x-mono); }
+.pfea-page .pfea-manifesto { margin-top: 1.25rem; font-size: 1.02rem; }
+.pfea-hero-links { display: flex; flex-wrap: wrap; gap: .55rem 1.55rem; margin-top: 1.35rem; }
+.pfea-hero-links a { color: var(--x-accent); font-size: .95rem; font-weight: 550; text-underline-offset: .28em; }
+.pfea-page .pfea-diagram { width: min(100%, 555px); height: auto; }
+.pfea-page .pfea-index { padding-left: 1rem; border-inline-start: 2px solid #9bb4c7; }
+.pfea-page .pfea-index p { font-size: 1rem; }
+.pfea-page .pfea-body { grid-template-columns: minmax(11rem, .29fr) minmax(0, 1fr); }
+.pfea-page .pfea-chapters section.level2 > h2 { max-width: 30ch; font-size: clamp(1.6rem, 2.7vw, 2.45rem); }
+.pfea-page .pfea-chapters section.level2 > p,
+.pfea-page .pfea-terms { max-width: 77ch; }
+.pfea-page .pfea-modules code { background: #e1edf4; }
+.pfea-page .pfea-case {
+  border-inline-start: 3px solid #668aa4;
+  background: linear-gradient(105deg, #e2edf4, #eef4f8);
+  padding: clamp(1.05rem, 2vw, 1.65rem);
+}
+.pfea-page .pfea-case p:has(math[display="block"]) {
+  font-size: clamp(.94rem, 1.9vw, 1.23rem);
+  margin-block: 1rem;
+  padding-block: .6rem;
+  border-block: 1px solid #bacdd9;
+}
+.pfea-library-plan { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin: 1.2rem 0 1.8rem; }
+.pfea-library-plan p {
+  margin: 0;
+  padding: 1rem 1.2rem 1.15rem;
+  background: #e3edf4;
+  border-block: 1px solid #b2c5d3;
+}
+.pfea-library-plan p + p { border-inline-start: 1px solid #b2c5d3; background: #edf3f7; }
+.pfea-page .pfea-docs dt { color: var(--x-accent); }
+@media (max-width: 800px) {
+  .research-page #title-block-header.research-hero { grid-template-columns: 1fr; gap: .9rem; }
+  .research-lead { max-width: 69ch; }
+  .research-page .research-path a { padding: .85rem .68rem; }
+  .research-page main.content > section.level2 { column-gap: 1.75rem; }
+  .pfea-page .pfea-body { display: block; }
+}
+@media (max-width: 650px) {
+  .research-page .research-path ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .research-page .research-path li:nth-child(3) { border-inline-start: 0; }
+  .research-page .research-path li:nth-child(n+3) { border-top: 1px solid #c1d1dd; }
+  .research-page .research-path a { align-items: stretch; gap: .5rem; padding: .8rem; }
+  .research-glyph { max-height: 44px; }
+  .research-path-label { gap: .4rem; font-size: .89rem; }
+  .research-page main.content > section.level2 { display: block; }
+  .research-page section.level2 > p:has(.research-status) { margin: .35rem 0 .9rem 2.4rem; }
+  .pfea-page .pfea-hero { grid-template-columns: 1fr; gap: 1.25rem; }
+  .pfea-page .pfea-diagram { width: min(100%, 440px); }
+  .pfea-page .pfea-index { padding-left: 0; border-inline-start: 0; }
+}
+@media (max-width: 480px) {
+  .pfea-library-plan { grid-template-columns: 1fr; }
+  .pfea-library-plan p + p { border-inline-start: 0; border-top: 0; }
+}

@@ -65,6 +65,9 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="_includes/navigation.css">
+<link rel="stylesheet" href="_includes/planet-visual.css">
+<link rel="stylesheet" href="_includes/research-platform.css">
+<link rel="stylesheet" href="_includes/exploration-about.css">
 </head>
 
 <body class="pfea-page fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -100,9 +103,11 @@ ul.task-list li input[type="checkbox"] {
   <div class="pfea-intro">
     <h1 id="pfea-title">PFEA</h1>
     <p class="pfea-subtitle">Planetary Fluid Energetics Analysis</p>
-    <p class="pfea-manifesto">A unified framework for understanding energy conservation, entropy balance, and irreversible processes in planetary fluid systems.</p>
+    <p class="pfea-discipline">Scientific Computing × Planetary Physics</p>
+    <p class="pfea-manifesto">How much energy crosses a fluid boundary, and where is entropy produced? PFEA uses these questions to connect thermodynamics, observations, and scientific computation.</p>
+    <nav class="pfea-hero-links" aria-label="Platform sections"><a href="#scientific-software">Python &amp; MATLAB</a><a href="#interactive-laboratory">Interactive laboratory</a></nav>
   </div>
-  <img class="pfea-diagram" src="pfea-framework.svg" width="360" height="306" alt="Thermodynamic foundations lead to energy and entropy diagnostics, which inform applications on Earth and Jupiter.">
+  <img class="pfea-diagram" src="pfea-framework.svg" width="472" height="330" alt="A layered control volume links thermodynamic properties and energy and entropy balances to budget closure, pathway identifiability, and planetary applications.">
 </header>
 <div class="pfea-body">
 <nav class="pfea-index" aria-label="On this page">
@@ -145,7 +150,11 @@ Separate entropy carried by fluxes from entropy produced internally. Compare the
 </div>
 <div id="two-layer-case" class="pfea-case">
 <p><strong>Verified local case</strong></p>
-<p>An idealized, closed two-layer heat-exchange system has an analytic solution. Tests for the local prototype compare that solution with an independent numerical integration and check energy and entropy budgets for the layers and the combined system.</p>
+<p>Two layers exchange heat only with each other. With no external heat or work, their changes in internal energy sum to zero. Their combined entropy can increase through irreversible heat transfer.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>U</mi><mn>1</mn></msub><mo>+</mo><mi mathvariant="normal">Δ</mi><msub><mi>U</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><mi mathvariant="normal">Δ</mi><msub><mi>S</mi><mn>1</mn></msub><mo>+</mo><mi mathvariant="normal">Δ</mi><msub><mi>S</mi><mn>2</mn></msub><mo>≥</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Delta U_1 + \Delta U_2 = 0, \qquad \Delta S_1 + \Delta S_2 \geq 0.
+</annotation></semantics></math></p>
+<p>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> is internal energy and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> is entropy. The local Python prototype compares the analytic solution with independent numerical integration and checks the energy and entropy budgets of each layer and of the pair.</p>
 </div>
 <p><strong>Open question · Energy-pathway identifiability.</strong> Different transfers can produce the same net storage change. Which pathways can observations distinguish, and which remain ambiguous even when the budget closes?</p>
 </section>
@@ -235,7 +244,21 @@ Atmosphere–liquid coupling · Research concept
 </section>
 <section id="scientific-software" class="level2">
 <h2 class="anchored" data-anchor-id="scientific-software"><span class="pfea-number">04</span> Scientific Software</h2>
-<p>The <a href="#two-layer-case">two-layer example</a> is implemented locally. Public availability of a software package, API, runnable example, or source repository is unconfirmed. The planned documentation will cover six topics.</p>
+<section id="scientific-libraries" class="level3">
+<h3 class="anchored" data-anchor-id="scientific-libraries">One Physical Framework, Two Scientific Libraries</h3>
+<p>The two libraries are intended to implement the same mathematical definitions. Physical units, symbols, flux signs, and control-volume boundaries will be specified together. Both languages will use the same analytical solutions and verification benchmarks.</p>
+<div class="pfea-library-plan">
+<p><strong>Python</strong> — Local prototype. The existing <a href="#two-layer-case">two-layer heat-exchange case</a> provides the first analytical benchmark.</p>
+<p><strong>MATLAB</strong> — Planned equivalent implementation. Its first benchmark will compare layer energies, entropy changes, and budget residuals against the same two-layer solution.</p>
+</div>
+</section>
+<section id="interactive-laboratory" class="level3">
+<h3 class="anchored" data-anchor-id="interactive-laboratory">PFEA Interactive Laboratory</h3>
+<p>The first planned laboratory case is <a href="#two-layer-case">analytical heat exchange between two layers</a>. The proposed view would let a reader follow the energy lost by one layer, the gain in the other, and the change in their combined entropy.</p>
+</section>
+<section id="software-documentation" class="level3">
+<h3 class="anchored" data-anchor-id="software-documentation">Planned documentation</h3>
+<p>The documentation is organised around six topics.</p>
 <div class="pfea-docs">
 <dl>
 <dt>Getting Started</dt>
@@ -264,6 +287,7 @@ The public repository and its license once their details are confirmed.
 </dd>
 </dl>
 </div>
+</section>
 </section>
 <section id="research-development" class="level2">
 <h2 class="anchored" data-anchor-id="research-development"><span class="pfea-number">05</span> Research &amp; Development</h2>

@@ -2,16 +2,30 @@
   {
     "objectID": "zh/about.html",
     "href": "zh/about.html",
-    "title": "关于",
+    "title": "关于 Xinthaeon",
     "section": "",
-    "text": "我是一名物理海洋学硕士研究生，关注海洋与行星流体系统中的能量和动力过程。\nXinthaeon 是我的个人学术网站。这里记录了我的研究兴趣，也记录了推动我开展研究的问题：能量如何在海洋中储存、转换和输运？这些过程在不同尺度上如何相互联系？\n研究页面介绍了我目前开展的工作、正在探索的理论问题和长期研究方向。将它们区分开来，也体现了我看待研究的方式：对已有认识保持追问，明确哪些解释有证据支持，并在证据变化时修正自己的理解。"
+    "text": "我是一名物理海洋学硕士研究生，关注气候变化如何影响海洋的结构与能量过程。"
+  },
+  {
+    "objectID": "zh/about.html#research-perspective",
+    "href": "zh/about.html#research-perspective",
+    "title": "关于 Xinthaeon",
+    "section": "研究视角",
+    "text": "研究视角\n海洋层结的变化会怎样影响机械能的储存与输运？这个问题把我对水团的研究与海气之间的能量交换联系起来。\nXinthaeon 记录了我在不同尺度上对这些问题的探索，研究视野也从地球海洋延伸到其他行星流体。我在这里区分当前研究、仍在探索的理论问题和长期目标，并在获得新证据时重新审视已有假设。"
+  },
+  {
+    "objectID": "zh/about.html#on-this-site",
+    "href": "zh/about.html#on-this-site",
+    "title": "关于 Xinthaeon",
+    "section": "研究入口",
+    "text": "研究入口\n\n\n研究\n\n当前研究问题与长期方向。\n\nPFEA\n\n行星流体能量学的物理定义与科学验证。\n\n行星与卫星探测\n\n探测任务及其为研究提供的观测资料。"
   },
   {
     "objectID": "zh/pfea.html",
     "href": "zh/pfea.html",
     "title": "PFEA",
     "section": "",
-    "text": "行星流体能量学分析\n    以统一框架理解行星流体系统中的能量守恒、熵平衡与不可逆过程。"
+    "text": "行星流体能量学分析\n    科学计算 × 行星物理\n    多少能量穿过流体边界，熵又在哪里产生？PFEA 从这两个问题出发，将热力学、观测和科学计算联系起来。\n    Python 与 MATLAB交互实验室"
   },
   {
     "objectID": "zh/pfea.html#scientific-foundations",
@@ -25,7 +39,7 @@
     "href": "zh/pfea.html#energy-diagnostics",
     "title": "PFEA",
     "section": "02 能量诊断",
-    "text": "02 能量诊断\nPFEA 旨在追踪能量在给定控制体中的去向，并检验现有观测能够在多大程度上解释其能量收支。\n\n\n储存与输运\n\n在同一时段内，追踪控制体中的储能及穿过其边界的能量。\n\n转换与界面交换\n\n区分不同能量形式之间的转换和相邻流体之间的能量交换。在统一的符号约定下，同一界面通量应以相反的符号计入两侧的收支。\n\n熵产生与收支闭合\n\n区分随通量进出的熵和控制体内部产生的熵。将储量变化与已计入的各收支项进行比较，并保留残差。\n\n\n\n\n已验证的本地算例\n理想化的封闭双层热交换系统具有解析解。本地原型的测试将解析解与独立数值积分的结果进行比较，并分别核查各层及整个系统的能量收支与熵收支。\n\n开放问题：能量路径的可识别性。不同的能量传递过程可能引起相同的储能净变化。哪些路径可以通过观测区分？即使收支闭合，哪些路径仍难以判别？"
+    "text": "02 能量诊断\nPFEA 旨在追踪能量在给定控制体中的去向，并检验现有观测能够在多大程度上解释其能量收支。\n\n\n储存与输运\n\n在同一时段内，追踪控制体中的储能及穿过其边界的能量。\n\n转换与界面交换\n\n区分不同能量形式之间的转换和相邻流体之间的能量交换。在统一的符号约定下，同一界面通量应以相反的符号计入两侧的收支。\n\n熵产生与收支闭合\n\n区分随通量进出的熵和控制体内部产生的熵。将储量变化与已计入的各收支项进行比较，并保留残差。\n\n\n\n\n已验证的本地算例\n两层流体仅在彼此之间交换热量，与外界没有热量或功的交换。两层内能的变化相加为零，不可逆热传递则可使系统总熵增加。\nΔU1+ΔU2=0,ΔS1+ΔS2≥0.\n\\Delta U_1 + \\Delta U_2 = 0, \\qquad \\Delta S_1 + \\Delta S_2 \\geq 0.\n\n其中，UU 为内能，SS 为熵。本地 Python 原型将解析解与独立数值积分的结果相比较，并校核各层及整体的能量收支和熵收支。\n\n开放问题：能量路径的可识别性。不同的能量传递过程可能引起相同的储能净变化。哪些路径可以通过观测区分？即使收支闭合，哪些路径仍难以判别？"
   },
   {
     "objectID": "zh/pfea.html#planetary-modules",
@@ -39,7 +53,7 @@
     "href": "zh/pfea.html#scientific-software",
     "title": "PFEA",
     "section": "04 科学软件",
-    "text": "04 科学软件\n双层热交换算例已有本地实现。软件包、API、可运行示例和源码仓库的公开发布状态尚待核实。规划中的软件文档将涵盖以下六项内容。\n\n\n入门指南\n\n介绍所需输入和计算约定，并说明如何复现第一个收支算例。\n\nAPI 参考\n\n接口发布后，说明调用约定、单位和输出。\n\n数学定义\n\n给出能量储库、通量符号、参考态与残差的定义。\n\n验证算例\n\n记录各算例的假设，并提供独立对照。\n\n使用文档\n\n说明如何选取控制体、解读诊断结果。\n\n源代码\n\n源码仓库及其许可证信息经核实后，在此列出。"
+    "text": "04 科学软件\n\n同一物理框架，两套科学计算库\n两套库计划采用同一组数学定义，统一物理单位、符号、通量正方向和控制体边界，并通过相同的解析解与验证基准核查两种语言的实现。\n\nPython — 已有本地原型。双层热交换算例提供了第一个解析基准。\nMATLAB — 等价实现列入后续计划。首项基准将以同一双层解析解为参照，核对各层能量、熵变化与收支残差。\n\n\n\nPFEA 交互实验室\n实验室计划首先接入双层热交换解析算例，让读者对照一层失去的能量、另一层获得的能量，以及整个系统的熵变化。\n\n\n规划中的软件文档\n文档按以下六个主题组织。\n\n\n入门指南\n\n介绍所需输入和计算约定，并说明如何复现第一个收支算例。\n\nAPI 参考\n\n接口发布后，说明调用约定、单位和输出。\n\n数学定义\n\n给出能量储库、通量符号、参考态与残差的定义。\n\n验证算例\n\n记录各算例的假设，并提供独立对照。\n\n使用文档\n\n说明如何选取控制体、解读诊断结果。\n\n源代码\n\n源码仓库及其许可证信息经核实后，在此列出。"
   },
   {
     "objectID": "zh/pfea.html#research-development",
@@ -53,28 +67,28 @@
     "href": "zh/index.html",
     "title": "Xinthaeon",
     "section": "",
-    "text": "物理海洋学 · 海洋能量学 · 地球流体动力学\n我是一名物理海洋学硕士研究生，关注海洋及其他行星流体系统中的能量与动力过程。\n我研究能量如何在不同的时间和空间尺度上储存、转换、输运，以及这些过程如何改变能量的分布。"
+    "text": "从海洋动力学到行星流体能量学。\n\n我的研究关注气候变化如何影响海洋层结、水团结构及机械能的重新分配。\n我致力于理解能量如何在海洋及海气耦合系统中储存、输运和转换，并进一步探索适用于行星流体系统的统一能量学框架。\n\n  研究概览\n  PFEA 研究框架\n\n\n\n\n  \n    \n      \n        \n        \n          \n          \n          \n        \n        \n          \n          \n        \n        \n          \n        \n        \n          \n          \n        \n        \n          \n          \n          \n          \n        \n        \n          \n        \n      \n    \n  \n  \n    \n      \n        \n        \n      \n    \n    \n    \n      \n        \n        \n      \n        \n      \n    \n  \n  \n    \n      \n        \n          \n            \n            \n          \n          \n            \n            \n          \n        \n        \n      \n      \n      \n      \n    \n  \n\n地球系统正射投影 · 概念示意"
   },
   {
     "objectID": "zh/index.html#research-interests",
     "href": "zh/index.html#research-interests",
     "title": "Xinthaeon",
-    "section": "研究方向",
-    "text": "研究方向\n\n海洋能量学与能量收支\n能量路径与多尺度动力过程\n海气相互作用\n地球流体动力学"
+    "section": "研究兴趣",
+    "text": "研究兴趣\n\n气候变化与海洋能量学\n海洋层结与水团转化\n能量储存、转换与输运\n海气相互作用\n地球流体动力学\n行星流体能量学"
   },
   {
     "objectID": "zh/index.html#current-research",
     "href": "zh/index.html#current-research",
     "title": "Xinthaeon",
     "section": "当前研究",
-    "text": "当前研究\n我目前关注全球海洋能量储库及其长期变化，研究能量在海洋中通过哪些物理过程发生转换和输运。\n与此同时，我也在探索能否用统一的能量理论框架描述相互耦合的流体系统。\n\n理解我们这颗行星上的能量。"
+    "text": "当前研究\n我从地理坐标和密度坐标考察全球海洋机械能储库及其长期变化。在海洋表面，我也在探索如何用一致的界面能量交换定义衔接海洋与大气的收支。"
   },
   {
     "objectID": "exploration.html",
     "href": "exploration.html",
     "title": "Planetary Exploration",
     "section": "",
-    "text": "Exploring planetary fluids, oceans, atmospheres, and energy systems.\n    Sources checked 4 December 2026Mission timeline\n  \n  \n    \n    Jupiter and three icy moons. Sizes and distances are schematic."
+    "text": "Exploring planetary fluids, oceans, atmospheres, and energy systems.\n    Sources checked 4 December 2026Mission timeline\n  \n  \n    \n    Jupiter systemCloud bands and icy moons. Sizes and distances are schematic."
   },
   {
     "objectID": "exploration.html#earth",
@@ -82,6 +96,20 @@
     "title": "Planetary Exploration",
     "section": "Earth system",
     "text": "Earth system\n\nWater at the surface\nSea-surface slopes reveal currents. The colour of the ocean and the particles above it tell a different part of the energy story.\n\n\n\nSWOTStatus · Active\n\n  Space agencyNASA / CNESTargetEarth’s oceans, rivers and lakesMission typeRadar altimetry satelliteLaunch date16 December 2022Arrival / expected arrivalEntered Earth orbit on launch day\n  Scientific objectivesMap sea-surface height across a wide swath and measure how the level and extent of inland waters change.PFEA relevanceAway from the equator, sea-surface slopes can be used to estimate geostrophic currents and their surface kinetic energy.\n  Official sources · NASA · NASA / JPLLast verified 2026-12-04\n\n\nPACEStatus · Active\n\n  Space agencyNASATargetEarth’s ocean surface and atmosphereMission typeEarth observation satelliteLaunch date8 February 2024Arrival / expected arrivalEntered Earth orbit on launch day\n  Scientific objectivesObserve ocean colour to distinguish phytoplankton communities, and measure properties of aerosols and clouds in the atmosphere.PFEA relevanceAerosol and cloud properties help explain how much sunlight reaches the sea. Ocean colour helps estimate how that light is absorbed in the upper ocean.\n  Official sources · NASA · NASA ScienceLast verified 2026-12-04"
+  },
+  {
+    "objectID": "exploration.html#venus",
+    "href": "exploration.html#venus",
+    "title": "Planetary Exploration",
+    "section": "Venus",
+    "text": "Venus\n\nA thick atmosphere over rock\nAtmospheric profiles and radar maps probe how a dense atmosphere, a rocky surface and the interior evolved together.\n\n\n\nDAVINCIStatus · In development\n\n  Space agencyNASATargetVenus’s atmosphere above Alpha RegioMission typeFlyby spacecraft and atmospheric descent probeLaunch dateLate 2031 in the team’s 2026 engineering planArrival / expected arrivalFirst flyby date unconfirmed. Probe descent targeted for mid-2034.\n  Scientific objectivesMeasure gases, temperature and pressure during descent and image the highlands below to investigate the history of water and the atmosphere.PFEA relevanceA temperature and pressure profile through the deep atmosphere would show how stratification changes beneath the clouds and help constrain models of vertical heat transfer.\n  Official sources · NASA · NASA · NTRS (2026)Last verified 2026-12-04\n\n\nVERITASStatus · In development\n\n  Space agencyNASATargetVenus’s surface and interiorMission typeRadar and infrared mapping orbiterLaunch dateNo earlier than 2031Arrival / expected arrivalAbout six months after launch under the planned trajectory\n  Scientific objectivesMap surface elevations and emissivity, look for ground deformation and use gravity measurements to probe the planet’s interior.PFEA relevanceChanges in ground height can reveal where the crust is active. Together with gravity and topography, they would help investigate how Venus releases internal heat.\n  Official sources · NASALast verified 2026-12-04\n\n\nEnVisionStatus · In development\n\n  Space agencyESA / NASATargetVenus’s interior, surface and atmosphereMission typeRadar and spectroscopy orbiterLaunch dateNovember 2031 targetArrival / expected arrivalAbout 15 months after launch, followed by about 11 months of aerobraking to reach the science orbit\n  Scientific objectivesSurvey the surface and subsurface with radar, map trace gases and measure gravity to investigate how the interior and atmosphere interact.PFEA relevanceComparing possible volcanic sources with the distribution of atmospheric gases could clarify how the interior supplies material to Venus’s greenhouse atmosphere.\n  Official sources · ESA · ESA · EnVisionLast verified 2026-12-04"
+  },
+  {
+    "objectID": "exploration.html#mars",
+    "href": "exploration.html#mars",
+    "title": "Planetary Exploration",
+    "section": "Mars",
+    "text": "Mars\n\nWater in the rock record\nLake sediments preserve evidence of ancient water. Trace gases and atmospheric water provide a separate record of processes operating today.\n\n\n\nPerseveranceStatus · Active\n\n  Space agencyNASATargetJezero crater, MarsMission typeSurface roverLaunch date30 July 2020Arrival / expected arrivalLanded on 18 February 2021\n  Scientific objectivesRead the rock record of an ancient lake and river delta, search for signs of past microbial life and collect rock cores.PFEA relevanceThe rover’s MEDA sensors record temperature, wind and radiation. Their daily cycles offer a local test of how the Martian surface heats the air above it.\n  Official sources · NASA · NASA · MEDALast verified 2026-12-04\n\n\nExoMars Trace Gas OrbiterStatus · Active\n\n  Space agencyESA / RoscosmosTargetMars’s atmosphere and shallow subsurfaceMission typeAtmospheric survey orbiterLaunch date14 March 2016Arrival / expected arrivalEntered Mars orbit on 19 October 2016\n  Scientific objectivesMeasure trace gases, water vapour and aerosols in the atmosphere. Map near-surface hydrogen to locate candidate water-ice deposits.PFEA relevanceHow does dust alter the height reached by water vapour? Comparing aerosol, temperature and humidity profiles can help distinguish heating from vertical transport.\n  Official sources · ESA · ESA · TGOLast verified 2026-12-04\n\n\nRosalind Franklin RoverStatus · In development\n\n  Space agencyESA / NASATargetOxia Planum, MarsMission typeRover with a subsurface drillLaunch datePlanned for 2028Arrival / expected arrivalLanding planned for 2030\n  Scientific objectivesDrill up to two metres into clay-bearing terrain and analyse shielded samples for signs of past or present life.PFEA relevanceMinerals formed in water can constrain the temperatures and chemical conditions under which water interacted with rock on ancient Mars.\n  Official sources · ESA · NASALast verified 2026-12-04"
   },
   {
     "objectID": "exploration.html#jupiter",
@@ -96,20 +124,6 @@
     "title": "Planetary Exploration",
     "section": "Saturn system",
     "text": "Saturn system\n\nTwo moons, different liquids\nOn Titan, methane cycles between air and surface. On Enceladus, plumes carry material from a salty ocean through the ice and into space.\n\n\n\nCassini–HuygensStatus · Completed\n\n  Space agencyNASA / ESA / ASITargetSaturn and its moons, including Titan and EnceladusMission typeSaturn orbiter and Titan atmospheric probe/landerLaunch date15 October 1997Arrival / expected arrivalSaturn orbit on 1 July 2004 (UTC). Huygens landed on Titan on 14 January 2005.\n  Scientific objectivesCassini studied Saturn, its rings and moons. It mapped hydrocarbon lakes on Titan and sampled Enceladus’s icy plumes. Huygens measured Titan’s atmosphere during descent.PFEA relevanceTitan’s lake maps trace where liquid hydrocarbons collect. At Enceladus, plume material links a subsurface ocean to the escape of water and ice into space.\n  Official sources · NASA · NASA ScienceLast verified 2026-12-04\n\n\nDragonflyStatus · In development\n\n  Space agencyNASATargetTitan, a moon of SaturnMission typeRotorcraft landerLaunch dateNo earlier than July 2028Arrival / expected arrivalLate 2034 at Titan (expected)\n  Scientific objectivesFly between solid-surface sites on Titan to sample organic materials, investigate prebiotic chemistry and measure local weather.PFEA relevanceNear-surface temperature and wind observations could constrain how the lower atmosphere exchanges heat and momentum with Titan’s land surface.\n  Official sources · NASA · NASA ScienceLast verified 2026-12-04"
-  },
-  {
-    "objectID": "exploration.html#mars",
-    "href": "exploration.html#mars",
-    "title": "Planetary Exploration",
-    "section": "Mars",
-    "text": "Mars\n\nWater in the rock record\nLake sediments preserve evidence of ancient water. Trace gases and atmospheric water provide a separate record of processes operating today.\n\n\n\nPerseveranceStatus · Active\n\n  Space agencyNASATargetJezero crater, MarsMission typeSurface roverLaunch date30 July 2020Arrival / expected arrivalLanded on 18 February 2021\n  Scientific objectivesRead the rock record of an ancient lake and river delta, search for signs of past microbial life and collect rock cores.PFEA relevanceThe rover’s MEDA sensors record temperature, wind and radiation. Their daily cycles offer a local test of how the Martian surface heats the air above it.\n  Official sources · NASA · NASA · MEDALast verified 2026-12-04\n\n\nExoMars Trace Gas OrbiterStatus · Active\n\n  Space agencyESA / RoscosmosTargetMars’s atmosphere and shallow subsurfaceMission typeAtmospheric survey orbiterLaunch date14 March 2016Arrival / expected arrivalEntered Mars orbit on 19 October 2016\n  Scientific objectivesMeasure trace gases, water vapour and aerosols in the atmosphere. Map near-surface hydrogen to locate candidate water-ice deposits.PFEA relevanceHow does dust alter the height reached by water vapour? Comparing aerosol, temperature and humidity profiles can help distinguish heating from vertical transport.\n  Official sources · ESA · ESA · TGOLast verified 2026-12-04\n\n\nRosalind Franklin RoverStatus · In development\n\n  Space agencyESA / NASATargetOxia Planum, MarsMission typeRover with a subsurface drillLaunch datePlanned for 2028Arrival / expected arrivalLanding planned for 2030\n  Scientific objectivesDrill up to two metres into clay-bearing terrain and analyse shielded samples for signs of past or present life.PFEA relevanceMinerals formed in water can constrain the temperatures and chemical conditions under which water interacted with rock on ancient Mars.\n  Official sources · ESA · NASALast verified 2026-12-04"
-  },
-  {
-    "objectID": "exploration.html#venus",
-    "href": "exploration.html#venus",
-    "title": "Planetary Exploration",
-    "section": "Venus",
-    "text": "Venus\n\nA thick atmosphere over rock\nAtmospheric profiles and radar maps probe how a dense atmosphere, a rocky surface and the interior evolved together.\n\n\n\nDAVINCIStatus · In development\n\n  Space agencyNASATargetVenus’s atmosphere above Alpha RegioMission typeFlyby spacecraft and atmospheric descent probeLaunch dateLate 2031 in the team’s 2026 engineering planArrival / expected arrivalFirst flyby date unconfirmed. Probe descent targeted for mid-2034.\n  Scientific objectivesMeasure gases, temperature and pressure during descent and image the highlands below to investigate the history of water and the atmosphere.PFEA relevanceA temperature and pressure profile through the deep atmosphere would show how stratification changes beneath the clouds and help constrain models of vertical heat transfer.\n  Official sources · NASA · NASA · NTRS (2026)Last verified 2026-12-04\n\n\nVERITASStatus · In development\n\n  Space agencyNASATargetVenus’s surface and interiorMission typeRadar and infrared mapping orbiterLaunch dateNo earlier than 2031Arrival / expected arrivalAbout six months after launch under the planned trajectory\n  Scientific objectivesMap surface elevations and emissivity, look for ground deformation and use gravity measurements to probe the planet’s interior.PFEA relevanceChanges in ground height can reveal where the crust is active. Together with gravity and topography, they would help investigate how Venus releases internal heat.\n  Official sources · NASALast verified 2026-12-04\n\n\nEnVisionStatus · In development\n\n  Space agencyESA / NASATargetVenus’s interior, surface and atmosphereMission typeRadar and spectroscopy orbiterLaunch dateNovember 2031 targetArrival / expected arrivalAbout 15 months after launch, followed by about 11 months of aerobraking to reach the science orbit\n  Scientific objectivesSurvey the surface and subsurface with radar, map trace gases and measure gravity to investigate how the interior and atmosphere interact.PFEA relevanceComparing possible volcanic sources with the distribution of atmospheric gases could clarify how the interior supplies material to Venus’s greenhouse atmosphere.\n  Official sources · ESA · ESA · EnVisionLast verified 2026-12-04"
   },
   {
     "objectID": "exploration.html#timeline",
@@ -137,63 +151,63 @@
     "href": "research.html",
     "title": "Research",
     "section": "",
-    "text": "My research centers on how energy is stored, transformed, and transported in the ocean. The directions below connect my current work on ocean energy reservoirs and pathways with an emerging theoretical interest in coupled fluid systems and a longer-term planetary perspective."
+    "text": "01Climate & stratification\n    02Reservoirs & pathways\n    \n03Coupled systems\n    04Planetary fluids"
   },
   {
     "objectID": "research.html#ocean-energy-reservoir",
     "href": "research.html#ocean-energy-reservoir",
     "title": "Research",
-    "section": "01 Ocean Energy Reservoir",
-    "text": "01 Ocean Energy Reservoir\nCurrent core research\nMy current work examines the global upper-ocean mechanical energy reservoir and long-term changes in its kinetic and potential energy. I study the distribution of energy in geographic, density, and temperature–salinity coordinates, and how these distributions evolve over time.\nA central question is how these complementary views of the reservoir can provide a consistent account of ocean energy redistribution."
+    "section": "01 Climate Change & Ocean Energetics",
+    "text": "01 Climate Change & Ocean Energetics\nCurrent core research\n\nMy current work examines how changes in temperature, salinity, and stratification relate to the kinetic and potential energy stored in the global upper ocean. I study water-mass structure and transformation in geographic, density, and temperature–salinity coordinates.\nWhere does a change in stored energy reflect the movement of a water mass, and where does it reflect a change within the water mass itself?"
   },
   {
     "objectID": "research.html#energy-pathways",
     "href": "research.html#energy-pathways",
     "title": "Research",
-    "section": "02 Energy Pathways",
-    "text": "02 Energy Pathways\nCurrent research direction\nAlongside the study of energy reservoirs, I investigate the processes that connect them: energy generation, conversion, transport, and dissipation. My interests include exchanges between mean flows and eddies, barotropic and baroclinic processes, and ocean–atmosphere interactions.\nThe aim is to trace energy pathways across scales and understand how individual processes contribute to the ocean energy cycle."
+    "section": "02 Energy Reservoirs & Pathways",
+    "text": "02 Energy Reservoirs & Pathways\nCurrent research direction\n\nI study the generation, transport, conversion, and dissipation of ocean mechanical energy. The processes of interest include exchanges between mean flows and eddies, barotropic and baroclinic processes, and the work of surface forcing.\nEnergy budgets offer a way to distinguish redistribution between regions from conversion between energy reservoirs. I examine which pathways the available terms can resolve and how much of the budget remains unexplained."
   },
   {
     "objectID": "research.html#unified-energetic-framework",
     "href": "research.html#unified-energetic-framework",
     "title": "Research",
-    "section": "03 Unified Energetic Framework",
-    "text": "03 Unified Energetic Framework\nExploratory theoretical direction\nI am exploring how a consistent energetic description could connect ocean and atmospheric systems. The guiding questions concern energy conservation, budget closure, and the interpretation of energy reservoirs and pathways within a common framework.\nThis is a theoretical direction under exploration. The emphasis is on consistent definitions and physically interpretable budgets; a unified framework remains an objective of the work."
+    "section": "03 Coupled Atmosphere–Ocean Energetics",
+    "text": "03 Coupled Atmosphere–Ocean Energetics\nExploratory theory\n\nI am exploring a common accounting of energy conservation and entropy balance across the atmosphere–ocean interface. Wind, heat, and freshwater exchange connect the two systems, but identifying a pathway requires a consistent choice of boundaries, reference states, and flux signs.\nA central theoretical question is whether observations can distinguish the exchanges that produce a given change in storage. This guides the energy diagnostics in PFEA."
   },
   {
     "objectID": "research.html#planetary-fluid-energetics",
     "href": "research.html#planetary-fluid-energetics",
     "title": "Research",
     "section": "04 Planetary Fluid Energetics",
-    "text": "04 Planetary Fluid Energetics\nLong-term research vision\nMy long-term goal is to extend insights from ocean energetics to planetary fluid systems more broadly.\nThis perspective asks how planetary-scale dynamics and coupling between fluids shape the organization of energy in different physical environments. It is a direction for future investigation."
+    "text": "04 Planetary Fluid Energetics\nLong-term research goal\n\nMy long-term goal is to develop energy diagnostics that can be compared across planetary fluids. Earth’s ocean and atmosphere, the hydrocarbon lakes of Titan, and the oceans beneath icy moons each bring different materials, forcing, and boundary conditions.\nThe planetary fluid systems programme sets out these questions. Exploration connects them to mission observations."
   },
   {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Xinthaeon",
     "section": "",
-    "text": "Physical Oceanography · Ocean Energetics · Geophysical Fluid Dynamics\nI am a master’s student in physical oceanography, interested in understanding the energetics and dynamics of the ocean and planetary fluid systems.\nMy research explores how energy is stored, transformed, transported, and reorganized across different spatial and temporal scales."
+    "text": "From ocean dynamics to planetary fluid energetics.\n\nMy research explores how climate change influences ocean stratification, water-mass structure, and the redistribution of mechanical energy.\nI investigate how energy is stored, transported, and transformed across oceanic and coupled atmosphere–ocean systems, with a broader interest in developing a unified energetic framework for planetary fluids.\n\n  Research overview\n  PFEA framework\n\n\n\n\n  \n    \n      \n        \n        \n          \n          \n          \n        \n        \n          \n          \n        \n        \n          \n        \n        \n          \n          \n        \n        \n          \n          \n          \n          \n        \n        \n          \n        \n      \n    \n  \n  \n    \n      \n        \n        \n      \n    \n    \n    \n      \n        \n        \n      \n        \n      \n    \n  \n  \n    \n      \n        \n          \n            \n            \n          \n          \n            \n            \n          \n        \n        \n      \n      \n      \n      \n    \n  \n\nEarth systemOrthographic projection · Conceptual view"
   },
   {
     "objectID": "index.html#research-interests",
     "href": "index.html#research-interests",
     "title": "Xinthaeon",
     "section": "Research Interests",
-    "text": "Research Interests\n\nOcean Energetics and Energy Budgets\nEnergy Pathways and Multiscale Dynamics\nOcean–Atmosphere Interactions\nGeophysical Fluid Dynamics"
+    "text": "Research Interests\n\nClimate Change and Ocean Energetics\nOcean Stratification and Water-Mass Transformation\nEnergy Storage, Conversion and Transport\nOcean–Atmosphere Interactions\nGeophysical Fluid Dynamics\nPlanetary Fluid Energetics"
   },
   {
     "objectID": "index.html#current-research",
     "href": "index.html#current-research",
     "title": "Xinthaeon",
     "section": "Current Research",
-    "text": "Current Research\nMy current research focuses on the global ocean energy reservoir, its long-term changes, and the physical pathways governing energy transformation and transport.\nAlongside this work, I am exploring the possibility of a unified energetic framework for coupled fluid systems.\n\nUnderstanding the energy of our planet."
+    "text": "Current Research\nI follow the global ocean’s mechanical energy through geographic and density coordinates to study how its reservoirs change over time. At the ocean surface, I am exploring how a shared definition of energy exchange can connect the ocean and atmosphere budgets."
   },
   {
     "objectID": "pfea.html",
     "href": "pfea.html",
     "title": "PFEA",
     "section": "",
-    "text": "Planetary Fluid Energetics Analysis\n    A unified framework for understanding energy conservation, entropy balance, and irreversible processes in planetary fluid systems."
+    "text": "Planetary Fluid Energetics Analysis\n    Scientific Computing × Planetary Physics\n    How much energy crosses a fluid boundary, and where is entropy produced? PFEA uses these questions to connect thermodynamics, observations, and scientific computation.\n    Python & MATLABInteractive laboratory"
   },
   {
     "objectID": "pfea.html#scientific-foundations",
@@ -207,7 +221,7 @@
     "href": "pfea.html#energy-diagnostics",
     "title": "PFEA",
     "section": "02 Energy Diagnostics",
-    "text": "02 Energy Diagnostics\nThe programme aims to follow energy through a chosen volume and test how much of its budget the available observations can explain.\n\n\nStorage and transport\n\nTrack the energy held in a volume and the energy carried through its boundary over the same interval.\n\nConversion and interface exchange\n\nDistinguish transfers between energy forms from transfers between adjoining fluids. A shared interface flux must enter the two budgets with opposite signs under a common convention.\n\nEntropy production and budget closure\n\nSeparate entropy carried by fluxes from entropy produced internally. Compare the change in storage with the accounted terms and retain the residual.\n\n\n\n\nVerified local case\nAn idealized, closed two-layer heat-exchange system has an analytic solution. Tests for the local prototype compare that solution with an independent numerical integration and check energy and entropy budgets for the layers and the combined system.\n\nOpen question · Energy-pathway identifiability. Different transfers can produce the same net storage change. Which pathways can observations distinguish, and which remain ambiguous even when the budget closes?"
+    "text": "02 Energy Diagnostics\nThe programme aims to follow energy through a chosen volume and test how much of its budget the available observations can explain.\n\n\nStorage and transport\n\nTrack the energy held in a volume and the energy carried through its boundary over the same interval.\n\nConversion and interface exchange\n\nDistinguish transfers between energy forms from transfers between adjoining fluids. A shared interface flux must enter the two budgets with opposite signs under a common convention.\n\nEntropy production and budget closure\n\nSeparate entropy carried by fluxes from entropy produced internally. Compare the change in storage with the accounted terms and retain the residual.\n\n\n\n\nVerified local case\nTwo layers exchange heat only with each other. With no external heat or work, their changes in internal energy sum to zero. Their combined entropy can increase through irreversible heat transfer.\nΔU1+ΔU2=0,ΔS1+ΔS2≥0.\n\\Delta U_1 + \\Delta U_2 = 0, \\qquad \\Delta S_1 + \\Delta S_2 \\geq 0.\n\nHere UU is internal energy and SS is entropy. The local Python prototype compares the analytic solution with independent numerical integration and checks the energy and entropy budgets of each layer and of the pair.\n\nOpen question · Energy-pathway identifiability. Different transfers can produce the same net storage change. Which pathways can observations distinguish, and which remain ambiguous even when the budget closes?"
   },
   {
     "objectID": "pfea.html#planetary-modules",
@@ -221,7 +235,7 @@
     "href": "pfea.html#scientific-software",
     "title": "PFEA",
     "section": "04 Scientific Software",
-    "text": "04 Scientific Software\nThe two-layer example is implemented locally. Public availability of a software package, API, runnable example, or source repository is unconfirmed. The planned documentation will cover six topics.\n\n\nGetting Started\n\nInputs, conventions, and a first reproducible budget.\n\nAPI Reference\n\nCalling conventions, units, and outputs once interfaces are released.\n\nMathematical Definitions\n\nReservoirs, flux signs, reference states, and residuals.\n\nVerification Examples\n\nDocumented cases with assumptions and an independent comparison.\n\nDocumentation\n\nGuides to choosing a control volume and interpreting diagnostics.\n\nSource Code\n\nThe public repository and its license once their details are confirmed."
+    "text": "04 Scientific Software\n\nOne Physical Framework, Two Scientific Libraries\nThe two libraries are intended to implement the same mathematical definitions. Physical units, symbols, flux signs, and control-volume boundaries will be specified together. Both languages will use the same analytical solutions and verification benchmarks.\n\nPython — Local prototype. The existing two-layer heat-exchange case provides the first analytical benchmark.\nMATLAB — Planned equivalent implementation. Its first benchmark will compare layer energies, entropy changes, and budget residuals against the same two-layer solution.\n\n\n\nPFEA Interactive Laboratory\nThe first planned laboratory case is analytical heat exchange between two layers. The proposed view would let a reader follow the energy lost by one layer, the gain in the other, and the change in their combined entropy.\n\n\nPlanned documentation\nThe documentation is organised around six topics.\n\n\nGetting Started\n\nInputs, conventions, and a first reproducible budget.\n\nAPI Reference\n\nCalling conventions, units, and outputs once interfaces are released.\n\nMathematical Definitions\n\nReservoirs, flux signs, reference states, and residuals.\n\nVerification Examples\n\nDocumented cases with assumptions and an independent comparison.\n\nDocumentation\n\nGuides to choosing a control volume and interpreting diagnostics.\n\nSource Code\n\nThe public repository and its license once their details are confirmed."
   },
   {
     "objectID": "pfea.html#research-development",
@@ -233,51 +247,65 @@
   {
     "objectID": "about.html",
     "href": "about.html",
-    "title": "About",
+    "title": "About Xinthaeon",
     "section": "",
-    "text": "I am a master’s student in physical oceanography, interested in the energetics and dynamics of the ocean and planetary fluid systems.\nXinthaeon is my personal scientific space. It brings together my research interests and the questions that guide my work: how energy is stored, transformed, and transported, and how these processes connect across scales.\nThe Research page outlines my current work, theoretical directions under exploration, and long-term research vision. These distinctions reflect a scientific practice grounded in questioning, careful interpretation, and an openness to revising how we understand physical systems."
+    "text": "I am a master’s student in physical oceanography. I study how climate change affects the structure and energetics of the ocean."
+  },
+  {
+    "objectID": "about.html#research-perspective",
+    "href": "about.html#research-perspective",
+    "title": "About Xinthaeon",
+    "section": "Research perspective",
+    "text": "Research perspective\nHow does a change in ocean stratification affect where mechanical energy is stored and how it moves? That question links my work on water masses to a wider interest in the exchange of energy between the ocean and the atmosphere.\nXinthaeon is where I trace these questions across scales, from the Earth’s ocean to other planetary fluids. I distinguish current research, theoretical ideas under exploration and long-term goals. I return to the underlying assumptions as new evidence becomes available."
+  },
+  {
+    "objectID": "about.html#on-this-site",
+    "href": "about.html#on-this-site",
+    "title": "About Xinthaeon",
+    "section": "Explore the research",
+    "text": "Explore the research\n\n\nResearch\n\nQuestions guiding my current work and longer-term research.\n\nPFEA\n\nPhysical definitions and verification in planetary fluid energetics.\n\nPlanetary Exploration\n\nSpace missions and the observations they bring to these questions."
   },
   {
     "objectID": "zh/research.html",
     "href": "zh/research.html",
     "title": "研究",
     "section": "",
-    "text": "我研究能量在海洋中如何储存、转换和输运。目前的工作聚焦于海洋能量储库与能量路径，也由此引出两个更长远的问题：如何用一致的理论描述相互耦合的流体，以及这种描述能否推广到其他行星环境。"
+    "text": "01气候与层结\n    02能量储库与路径\n    \n03海气耦合系统\n    04行星流体"
   },
   {
     "objectID": "zh/research.html#ocean-energy-reservoir",
     "href": "zh/research.html#ocean-energy-reservoir",
     "title": "研究",
-    "section": "01 海洋能量储库",
-    "text": "01 海洋能量储库\n当前核心研究\n我目前研究全球上层海洋的机械能储库，关注其中动能和势能的长期变化。我从地理坐标、密度坐标和温盐坐标三个角度考察能量的分布及其随时间的演变。\n一个核心问题是，如何综合这些互补的视角，对海洋能量的再分配给出一致的解释。"
+    "section": "01 气候变化与海洋能量学",
+    "text": "01 气候变化与海洋能量学\n当前核心研究\n\n我关注温度、盐度和层结的变化如何关联全球上层海洋储存的动能和势能。我从地理坐标、密度坐标和温盐坐标三个角度研究水团结构及其转化。\n哪些区域的储能变化与水团移动有关，哪些区域的变化发生在水团内部？"
   },
   {
     "objectID": "zh/research.html#energy-pathways",
     "href": "zh/research.html#energy-pathways",
     "title": "研究",
-    "section": "02 能量路径",
-    "text": "02 能量路径\n当前研究方向\n在研究能量储库的同时，我也关注连接不同储库的过程，包括能量的生成、转换、输运与耗散。具体问题涉及平均流与涡旋之间的能量交换、正压与斜压过程，以及海气相互作用。\n这项研究旨在追踪跨尺度的能量路径，理解各个物理过程对海洋能量循环的贡献。"
+    "section": "02 能量储库与能量路径",
+    "text": "02 能量储库与能量路径\n当前研究方向\n\n我研究海洋机械能的生成、输运、转换与耗散，关注平均流与涡旋之间的能量交换、正压与斜压过程，以及表面强迫所做的功。\n能量收支有助于区分海区之间的再分配与不同储库之间的能量转换。我关注已知收支项能够辨别哪些路径，以及仍有多少变化无法解释。"
   },
   {
     "objectID": "zh/research.html#unified-energetic-framework",
     "href": "zh/research.html#unified-energetic-framework",
     "title": "研究",
-    "section": "03 统一能量理论框架",
-    "text": "03 统一能量理论框架\n探索中的理论方向\n我正在探索如何用一致的能量学描述连接海洋和大气系统。我关心能量守恒与收支闭合，也关心如何在同一框架内解释不同的能量储库和能量路径。\n目前的重点是厘清各物理量的定义，使能量收支具有明确的物理解释。建立统一框架仍是这一方向的研究目标。"
+    "section": "03 海气耦合系统能量学",
+    "text": "03 海气耦合系统能量学\n探索中的理论方向\n\n我正在探索如何用一致的能量守恒和熵平衡描述海气界面。风、热量与淡水交换连接着两个系统，要识别其中的能量路径，需要明确各自的边界、参考态和通量符号。\n当不同交换过程引起相同的储能变化，观测能在多大程度上区分这些过程？这一理论问题也构成 PFEA 能量诊断的出发点。"
   },
   {
     "objectID": "zh/research.html#planetary-fluid-energetics",
     "href": "zh/research.html#planetary-fluid-energetics",
     "title": "研究",
     "section": "04 行星流体能量学",
-    "text": "04 行星流体能量学\n长期研究愿景\n我的长期目标是将对海洋能量学的认识拓展到更广泛的行星流体系统。\n在不同的物理环境中，行星尺度的动力过程与流体之间的耦合如何共同影响能量的组织方式？这是未来希望研究的问题。"
+    "text": "04 行星流体能量学\n长期研究目标\n\n我的长期目标是发展可用于不同行星流体系统比较的能量诊断方法。地球的海洋与大气、土卫六的液态烃湖泊、冰卫星的冰下海洋，各自具有不同的物性、外部强迫和边界条件。\n行星流体系统研究分别说明了这些问题，行星探测则将它们与探测任务的观测联系起来。"
   },
   {
     "objectID": "zh/exploration.html",
     "href": "zh/exploration.html",
     "title": "行星与卫星探测",
     "section": "",
-    "text": "从探测任务理解行星流体、海洋、大气与能量系统。\n    资料核实于 2026 年 12 月 4 日任务时间线\n  \n  \n    \n    木星与三颗冰卫星。大小和间距为示意。"
+    "text": "从探测任务理解行星流体、海洋、大气与能量系统。\n    资料核实于 2026 年 12 月 4 日任务时间线\n  \n  \n    \n    木星系统云带与冰卫星，大小及间距为示意。"
   },
   {
     "objectID": "zh/exploration.html#earth",
@@ -285,6 +313,20 @@
     "title": "行星与卫星探测",
     "section": "地球系统",
     "text": "地球系统\n\n地表的水\n海面坡度留下海流的线索。海色、气溶胶与云则帮助研究光在海气系统中的传输。\n\n\n\nSWOT任务状态 · 执行中\n\n  航天机构NASA / CNES探测目标地球的海洋、河流与湖泊任务类型对地观测雷达测高卫星发射日期2022 年 12 月 16 日抵达日期／预计抵达发射当日进入地球轨道\n  科学目标宽幅测量海面高度，跟踪内陆水体的水位和水域面积变化。与 PFEA 的关联在远离赤道的海域，可由海面坡度估算表层地转流及其动能。\n  官方资料 · NASA · NASA / JPL最近核实 2026-12-04\n\n\nPACE任务状态 · 执行中\n\n  航天机构NASA探测目标地球海洋表层与大气任务类型对地观测卫星发射日期2024 年 2 月 8 日抵达日期／预计抵达发射当日进入地球轨道\n  科学目标通过海色识别浮游植物群落的差异，同时观测大气气溶胶和云的光学性质。与 PFEA 的关联气溶胶和云的性质有助于估算到达海面的太阳辐射。海色观测则为估算光在上层海洋中的吸收提供依据。\n  官方资料 · NASA · NASA Science最近核实 2026-12-04"
+  },
+  {
+    "objectID": "zh/exploration.html#venus",
+    "href": "zh/exploration.html#venus",
+    "title": "行星与卫星探测",
+    "section": "金星",
+    "text": "金星\n\n岩石表面与浓厚大气\n大气垂直剖面与雷达地形观测从不同角度探查金星的浓厚大气、岩石表面及内部如何共同演化。\n\n\n\nDAVINCI任务状态 · 研制中\n\n  航天机构NASA探测目标金星阿尔法高地上空的大气任务类型飞掠航天器与大气下降探测器发射日期工程团队 2026 年方案以 2031 年末发射为目标抵达日期／预计抵达首次飞掠日期待定。探测器计划于 2034 年中进入大气下降。\n  科学目标在下降途中测量气体成分、温度和气压，并拍摄下方高地，追溯金星大气与水的演化历史。与 PFEA 的关联深层大气的温压剖面有望揭示云层以下层结如何随高度变化，为研究垂向传热提供约束。\n  官方资料 · NASA · NASA · NTRS (2026)最近核实 2026-12-04\n\n\nVERITAS任务状态 · 研制中\n\n  航天机构NASA探测目标金星地表和内部任务类型雷达与红外测绘轨道器发射日期计划不早于 2031 年发射抵达日期／预计抵达按规划轨道，预计发射约六个月后抵达\n  科学目标绘制地形和地表发射率分布，寻找地表形变，并利用重力观测研究金星内部。与 PFEA 的关联地表高程的变化可揭示活动地壳的位置。结合重力场和地形资料，可进一步研究金星如何散失内部热量。\n  官方资料 · NASA最近核实 2026-12-04\n\n\nEnVision任务状态 · 研制中\n\n  航天机构ESA / NASA探测目标金星内部、地表和大气任务类型雷达与光谱观测轨道器发射日期发射目标为 2031 年 11 月抵达日期／预计抵达预计发射约 15 个月后抵达，再经约 11 个月气动制动进入科学观测轨道\n  科学目标用雷达探测地表与地下结构，绘制痕量气体分布并测量重力场，研究金星内部与大气如何相互影响。与 PFEA 的关联将可能的火山源区与大气气体分布对照，有望解释金星内部如何向具有强温室效应的大气输送物质。\n  官方资料 · ESA · ESA · EnVision最近核实 2026-12-04"
+  },
+  {
+    "objectID": "zh/exploration.html#mars",
+    "href": "zh/exploration.html#mars",
+    "title": "行星与卫星探测",
+    "section": "火星",
+    "text": "火星\n\n岩石中的水环境记录\n湖相沉积物保存着古代水环境的证据。大气中的痕量气体与水，则记录着今天仍在发生的过程。\n\n\n\nPerseverance任务状态 · 执行中\n\n  航天机构NASA探测目标火星杰泽罗陨石坑任务类型地表巡视器发射日期2020 年 7 月 30 日抵达日期／预计抵达2021 年 2 月 18 日着陆\n  科学目标从岩石中重建古湖泊和河流三角洲的历史，寻找古代微生物活动的痕迹，并采集岩芯。与 PFEA 的关联车载 MEDA 传感器记录温度、风和辐射。利用这些量的昼夜变化，可以研究着陆区地表如何加热近地面空气。\n  官方资料 · NASA · NASA · MEDA最近核实 2026-12-04\n\n\nExoMars Trace Gas Orbiter任务状态 · 执行中\n\n  航天机构ESA / Roscosmos探测目标火星大气和浅层地下环境任务类型大气观测轨道器发射日期2016 年 3 月 14 日抵达日期／预计抵达2016 年 10 月 19 日进入火星轨道\n  科学目标测量大气中的痕量气体、水汽和气溶胶，并绘制浅层地下氢的分布，寻找可能的水冰沉积。与 PFEA 的关联沙尘如何影响水汽上升的高度？比较气溶胶、温度和水汽的垂直剖面，有助于区分加热和垂向输运的作用。\n  官方资料 · ESA · ESA · TGO最近核实 2026-12-04\n\n\nRosalind Franklin Rover任务状态 · 研制中\n\n  航天机构ESA / NASA探测目标火星奥克夏平原（Oxia Planum）任务类型配备地下钻具的巡视器发射日期计划于 2028 年发射抵达日期／预计抵达预计 2030 年着陆\n  科学目标在富含黏土矿物的区域向下钻取最深约两米的样品，分析受表层屏蔽的物质，寻找过去或现存生命的迹象。与 PFEA 的关联在水中形成的矿物可约束古火星水与岩石相互作用时的温度和化学条件。\n  官方资料 · ESA · NASA最近核实 2026-12-04"
   },
   {
     "objectID": "zh/exploration.html#jupiter",
@@ -299,20 +341,6 @@
     "title": "行星与卫星探测",
     "section": "土星系统",
     "text": "土星系统\n\n两颗卫星，两种液体环境\n土卫六上的甲烷在大气与地表之间循环。土卫二上的羽流则把冰下咸水海洋的物质带入太空。\n\n\n\nCassini–Huygens任务状态 · 已完成\n\n  航天机构NASA / ESA / ASI探测目标土星及其卫星，包括土卫六与土卫二任务类型土星轨道器与土卫六大气探测着陆器发射日期1997 年 10 月 15 日抵达日期／预计抵达2004 年 7 月 1 日（UTC）进入土星轨道。惠更斯号于 2005 年 1 月 14 日着陆土卫六。\n  科学目标卡西尼号探测土星、土星环及其卫星，测绘土卫六表面的液态烃湖泊，并穿越土卫二羽流取样。惠更斯号在下降途中测量了土卫六大气。与 PFEA 的关联土卫六的湖泊地图显示了液态烃在地表的汇集位置。在土卫二，羽流样品为冰下海洋与水汽、冰粒向太空的输送提供了联系。\n  官方资料 · NASA · NASA Science最近核实 2026-12-04\n\n\nDragonfly任务状态 · 研制中\n\n  航天机构NASA探测目标土星的天然卫星土卫六任务类型旋翼着陆探测器发射日期计划不早于 2028 年 7 月抵达日期／预计抵达预计 2034 年末抵达土卫六\n  科学目标在土卫六多个固体地表地点之间飞行，采集有机物质，研究前生命化学并观测当地天气。与 PFEA 的关联近地表温度与风的观测可为研究土卫六低层大气与陆面之间的热量和动量交换提供约束。\n  官方资料 · NASA · NASA Science最近核实 2026-12-04"
-  },
-  {
-    "objectID": "zh/exploration.html#mars",
-    "href": "zh/exploration.html#mars",
-    "title": "行星与卫星探测",
-    "section": "火星",
-    "text": "火星\n\n岩石中的水环境记录\n湖相沉积物保存着古代水环境的证据。大气中的痕量气体与水，则记录着今天仍在发生的过程。\n\n\n\nPerseverance任务状态 · 执行中\n\n  航天机构NASA探测目标火星杰泽罗陨石坑任务类型地表巡视器发射日期2020 年 7 月 30 日抵达日期／预计抵达2021 年 2 月 18 日着陆\n  科学目标从岩石中重建古湖泊和河流三角洲的历史，寻找古代微生物活动的痕迹，并采集岩芯。与 PFEA 的关联车载 MEDA 传感器记录温度、风和辐射。利用这些量的昼夜变化，可以研究着陆区地表如何加热近地面空气。\n  官方资料 · NASA · NASA · MEDA最近核实 2026-12-04\n\n\nExoMars Trace Gas Orbiter任务状态 · 执行中\n\n  航天机构ESA / Roscosmos探测目标火星大气和浅层地下环境任务类型大气观测轨道器发射日期2016 年 3 月 14 日抵达日期／预计抵达2016 年 10 月 19 日进入火星轨道\n  科学目标测量大气中的痕量气体、水汽和气溶胶，并绘制浅层地下氢的分布，寻找可能的水冰沉积。与 PFEA 的关联沙尘如何影响水汽上升的高度？比较气溶胶、温度和水汽的垂直剖面，有助于区分加热和垂向输运的作用。\n  官方资料 · ESA · ESA · TGO最近核实 2026-12-04\n\n\nRosalind Franklin Rover任务状态 · 研制中\n\n  航天机构ESA / NASA探测目标火星奥克夏平原（Oxia Planum）任务类型配备地下钻具的巡视器发射日期计划于 2028 年发射抵达日期／预计抵达预计 2030 年着陆\n  科学目标在富含黏土矿物的区域向下钻取最深约两米的样品，分析受表层屏蔽的物质，寻找过去或现存生命的迹象。与 PFEA 的关联在水中形成的矿物可约束古火星水与岩石相互作用时的温度和化学条件。\n  官方资料 · ESA · NASA最近核实 2026-12-04"
-  },
-  {
-    "objectID": "zh/exploration.html#venus",
-    "href": "zh/exploration.html#venus",
-    "title": "行星与卫星探测",
-    "section": "金星",
-    "text": "金星\n\n岩石表面与浓厚大气\n大气垂直剖面与雷达地形观测从不同角度探查金星的浓厚大气、岩石表面及内部如何共同演化。\n\n\n\nDAVINCI任务状态 · 研制中\n\n  航天机构NASA探测目标金星阿尔法高地上空的大气任务类型飞掠航天器与大气下降探测器发射日期工程团队 2026 年方案以 2031 年末发射为目标抵达日期／预计抵达首次飞掠日期待定。探测器计划于 2034 年中进入大气下降。\n  科学目标在下降途中测量气体成分、温度和气压，并拍摄下方高地，追溯金星大气与水的演化历史。与 PFEA 的关联深层大气的温压剖面有望揭示云层以下层结如何随高度变化，为研究垂向传热提供约束。\n  官方资料 · NASA · NASA · NTRS (2026)最近核实 2026-12-04\n\n\nVERITAS任务状态 · 研制中\n\n  航天机构NASA探测目标金星地表和内部任务类型雷达与红外测绘轨道器发射日期计划不早于 2031 年发射抵达日期／预计抵达按规划轨道，预计发射约六个月后抵达\n  科学目标绘制地形和地表发射率分布，寻找地表形变，并利用重力观测研究金星内部。与 PFEA 的关联地表高程的变化可揭示活动地壳的位置。结合重力场和地形资料，可进一步研究金星如何散失内部热量。\n  官方资料 · NASA最近核实 2026-12-04\n\n\nEnVision任务状态 · 研制中\n\n  航天机构ESA / NASA探测目标金星内部、地表和大气任务类型雷达与光谱观测轨道器发射日期发射目标为 2031 年 11 月抵达日期／预计抵达预计发射约 15 个月后抵达，再经约 11 个月气动制动进入科学观测轨道\n  科学目标用雷达探测地表与地下结构，绘制痕量气体分布并测量重力场，研究金星内部与大气如何相互影响。与 PFEA 的关联将可能的火山源区与大气气体分布对照，有望解释金星内部如何向具有强温室效应的大气输送物质。\n  官方资料 · ESA · ESA · EnVision最近核实 2026-12-04"
   },
   {
     "objectID": "zh/exploration.html#timeline",

@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="The PFEA research programme, its thermodynamic foundations, local verification case, and planned planetary modules.">
+<meta name="description" content="PFEA links energy and entropy budgets to research questions about atmospheres, surface liquids and subsurface oceans on planets and moons.">
 
 <title>PFEA – Xinthaeon</title>
 <style>
@@ -75,6 +75,7 @@ ul.task-list li input[type="checkbox"] {
     <nav class="site-nav" aria-label="Main navigation"><a href="./">Home</a>
       <a href="./research.html">Research</a>
       <a href="./pfea.html" aria-current="page">PFEA</a>
+      <a href="./exploration.html">Exploration</a>
       <a href="./about.html">About</a></nav>
     <nav class="language-nav" aria-label="Language">
       <a lang="en" hreflang="en" aria-label="English" href="./pfea.html" aria-current="true">EN</a>
@@ -109,7 +110,7 @@ ul.task-list li input[type="checkbox"] {
   <ol>
     <li><a href="#scientific-foundations">Scientific foundations</a></li>
     <li><a href="#energy-diagnostics">Energy diagnostics</a></li>
-    <li><a href="#planetary-modules">Planetary modules</a></li>
+    <li><a href="#planetary-modules">Planetary fluid systems</a></li>
     <li><a href="#scientific-software">Scientific software</a></li>
     <li><a href="#research-development">Research &amp; development</a></li>
   </ol>
@@ -149,10 +150,12 @@ Separate entropy carried by fluxes from entropy produced internally. Compare the
 <p><strong>Open question · Energy-pathway identifiability.</strong> Different transfers can produce the same net storage change. Which pathways can observations distinguish, and which remain ambiguous even when the budget closes?</p>
 </section>
 <section id="planetary-modules" class="level2">
-<h2 class="anchored" data-anchor-id="planetary-modules"><span class="pfea-number">03</span> Planetary Modules</h2>
-<p>All four modules below are planned. They share conservation principles, but each application needs an appropriate equation of state, material properties, boundary conditions, and a statement of where its approximations apply. Extending PFEA to other planets would also require verification cases suited to each environment.</p>
+<h2 class="anchored" data-anchor-id="planetary-modules"><span class="pfea-number">03</span> Planetary Fluid Systems</h2>
+<p>Where is energy stored, and which boundary does it cross? On Earth the ocean meets the air. On Europa the relevant boundary lies beneath an ice shell. Conservation of energy applies in both settings, but each requires an equation of state for the local materials, appropriate boundary conditions and its own verification cases. Mission observations help define the questions below. The <a href="#two-layer-case">verified local example</a> covers idealized heat exchange.</p>
 <section id="earth-energy-analysis" class="level3">
 <h3 class="anchored" data-anchor-id="earth-energy-analysis">Earth Energy Analysis</h3>
+<p>Earth’s surface ocean exchanges heat, moisture and momentum with the atmosphere. A coupled budget could track the work done by the wind on ocean currents, the conversion of mechanical energy within the ocean, and the heat that currents carry from one region to another. <a href="https://science.nasa.gov/earth/facts/">NASA on Earth</a> · <a href="exploration.html#earth">Earth observing missions</a></p>
+<p><strong>Planned modules</strong></p>
 <div class="pfea-modules">
 <dl>
 <dt><code>eea_o</code></dt>
@@ -171,15 +174,63 @@ Earth Air–Sea Coupling
 </div>
 </section>
 <section id="jupiter-energy-analysis" class="level3">
-<h3 class="anchored" data-anchor-id="jupiter-energy-analysis">Jupiter Energy Analysis</h3>
+<h3 class="anchored" data-anchor-id="jupiter-energy-analysis">Jupiter and its icy moons</h3>
+<p>Jupiter is a gas giant with deep atmospheric jets. Its atmosphere receives heat from the interior as well as energy from sunlight. The planned Jupiter Energy Analysis module would examine how convection transports internal heat and how the jets redistribute energy through the atmosphere. <a href="https://science.nasa.gov/jupiter/jupiter-facts/">NASA on Jupiter’s atmosphere</a> · <a href="exploration.html#jupiter">Jupiter system missions</a></p>
 <div class="pfea-modules">
 <dl>
 <dt><code>jea_a</code></dt>
 <dd>
-Jupiter Atmospheric Energetics
+Jupiter Atmospheric Energetics · Planned
 </dd>
 </dl>
 </div>
+<p><strong>Research concepts for three natural satellites</strong></p>
+<div class="pfea-terms">
+<dl>
+<dt>Europa</dt>
+<dd>
+Magnetic measurements strongly support a liquid-water ocean beneath the ice. As Europa moves along its orbit, Jupiter’s gravity flexes the moon. Where is that tidal energy dissipated, and how much heat reaches the ice from the ocean below? <a href="https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/">NASA on Europa</a>
+</dd>
+<dt>Ganymede</dt>
+<dd>
+Auroral observations support a buried saltwater ocean. Interior models allow multiple liquid layers separated by high-pressure ice. Measurements of tidal deformation could help locate the ice–ocean boundaries across which internal heat must pass. <a href="https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/">NASA on Ganymede</a> · <a href="https://www.esa.int/media/inside-ganymede">ESA on Ganymede’s interior</a>
+</dd>
+<dt>Callisto</dt>
+<dd>
+Galileo measurements are consistent with a possible subsurface ocean. A thermal history of the moon could test how much heat must be retained beneath the ice for a liquid layer to persist. <a href="https://science.nasa.gov/jupiter/jupiter-moons/callisto/facts/">NASA on Callisto</a>
+</dd>
+</dl>
+</div>
+</section>
+<section id="saturn-system" class="level3">
+<h3 class="anchored" data-anchor-id="saturn-system">Saturn’s moons</h3>
+<p><strong>Titan · Research concept.</strong> Methane cycles through a nitrogen-rich atmosphere as clouds and rain. Liquid methane and ethane collect in surface lakes and seas. Estimating the heat exchanged during evaporation requires an equation of state and phase-change properties for hydrocarbon mixtures at Titan’s temperatures and pressures. <a href="https://science.nasa.gov/saturn/moons/titan/facts/">NASA on Titan</a></p>
+<p>Three provisional module names identify the parts of that budget.</p>
+<div class="pfea-modules">
+<dl>
+<dt><code>tea_a</code></dt>
+<dd>
+Atmosphere · Research concept
+</dd>
+<dt><code>tea_l</code></dt>
+<dd>
+Surface liquids · Research concept
+</dd>
+<dt><code>tea_c</code></dt>
+<dd>
+Atmosphere–liquid coupling · Research concept
+</dd>
+</dl>
+</div>
+<p><strong>Enceladus · Research concept.</strong> Beneath the icy surface lies a saltwater ocean. Tidal flexing generates heat within the moon, and water vapour and ice grains escape through south polar fractures. How much mass and energy leave through the plume, and how much heat passes from the ocean into the ice shell? <a href="https://science.nasa.gov/saturn/moons/enceladus/">NASA on Enceladus</a> · <a href="exploration.html#saturn">Saturn system missions</a></p>
+</section>
+<section id="mars-system" class="level3">
+<h3 class="anchored" data-anchor-id="mars-system">Mars</h3>
+<p><strong>Research concept.</strong> Winds carry heat through today’s thin CO₂ atmosphere. Ancient river channels and lake deposits record a different climate. Whether an ocean once occupied the northern lowlands is an open question. Comparing present-day atmospheric energy transport with the conditions needed to sustain surface water could help interpret that record. <a href="https://science.nasa.gov/mars/facts/">NASA on Mars</a> · <a href="exploration.html#mars">Mars missions</a></p>
+</section>
+<section id="venus-system" class="level3">
+<h3 class="anchored" data-anchor-id="venus-system">Venus</h3>
+<p><strong>Research concept.</strong> Winds near the cloud tops circle Venus much faster than the solid planet rotates. In its dense CO₂ atmosphere, the greenhouse effect keeps the surface hot. How do absorbed sunlight, infrared cooling and transport by the superrotating atmosphere shape the planet’s energy balance and long-term climate? <a href="https://science.nasa.gov/venus/venus-facts/">NASA on Venus</a> · <a href="exploration.html#venus">Venus missions</a></p>
 </section>
 </section>
 <section id="scientific-software" class="level2">

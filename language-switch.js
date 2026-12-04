@@ -6,6 +6,9 @@
     for (const link of links) {
       link.hash = window.location.hash;
     }
+    // A timeline or language link can land on a collapsed mission record.
+    const record = document.getElementById(window.location.hash.slice(1));
+    if (record?.matches(".mission-record")) record.querySelector("details").open = true;
   }
 
   function readingSection() {

@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="介绍 PFEA 的热力学基础、能量与熵诊断、已验证的本地双层热交换算例，以及规划中的地球与木星模块。">
+<meta name="description" content="介绍 PFEA 的能量与熵收支、已验证的本地算例，以及围绕行星与卫星大气、地表液体和冰下海洋的研究问题。">
 
 <title>PFEA · 行星流体能量学分析 – Xinthaeon</title>
 <style>
@@ -75,6 +75,7 @@ ul.task-list li input[type="checkbox"] {
     <nav class="site-nav" aria-label="主导航"><a href="./">首页</a>
       <a href="./research.html">研究</a>
       <a href="./pfea.html" aria-current="page">PFEA</a>
+      <a href="./exploration.html">行星探测</a>
       <a href="./about.html">关于</a></nav>
     <nav class="language-nav" aria-label="语言">
       <a lang="en" hreflang="en" aria-label="English" href="../pfea.html">EN</a>
@@ -109,7 +110,7 @@ ul.task-list li input[type="checkbox"] {
   <ol>
     <li><a href="#scientific-foundations">科学基础</a></li>
     <li><a href="#energy-diagnostics">能量诊断</a></li>
-    <li><a href="#planetary-modules">行星模块</a></li>
+    <li><a href="#planetary-modules">行星流体系统</a></li>
     <li><a href="#scientific-software">科学软件</a></li>
     <li><a href="#research-development">研究与开发</a></li>
   </ol>
@@ -149,10 +150,12 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>开放问题：能量路径的可识别性</strong>。不同的能量传递过程可能引起相同的储能净变化。哪些路径可以通过观测区分？即使收支闭合，哪些路径仍难以判别？</p>
 </section>
 <section id="planetary-modules" class="level2">
-<h2 class="anchored" data-anchor-id="planetary-modules"><span class="pfea-number">03</span> 行星模块</h2>
-<p>下列四个模块均处于规划阶段。它们遵循共同的守恒原理，但每项应用都需要选择合适的状态方程、物性参数与边界条件，并说明所用近似的适用范围。若要将 PFEA 推广到其他行星，还需要针对相应环境设计验证算例。</p>
+<h2 class="anchored" data-anchor-id="planetary-modules"><span class="pfea-number">03</span> 行星流体系统</h2>
+<p>能量储存在哪里，又穿过哪一道边界？地球海洋与大气接触，木卫二的海洋上方则覆盖着冰壳。两者都遵循能量守恒，但各自需要适用于当地介质的状态方程、边界条件和验证算例。探测观测为下列研究问题提供依据。现已<a href="#two-layer-case">通过本地验证的算例</a>针对理想化的双层热交换。</p>
 <section id="earth-energy-analysis" class="level3">
 <h3 class="anchored" data-anchor-id="earth-energy-analysis">地球能量分析（EEA）</h3>
+<p>地表的液态水海洋与大气交换热量、水分和动量。海气耦合收支可分别核算风对洋流所做的功、海洋内部的机械能转换，以及洋流在不同海区之间输运的热量。<a href="https://science.nasa.gov/earth/facts/">NASA 地球资料</a> · <a href="exploration.html#earth">地球观测任务</a></p>
+<p><strong>规划模块</strong></p>
 <div class="pfea-modules">
 <dl>
 <dt><code>eea_o</code></dt>
@@ -171,15 +174,63 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </section>
 <section id="jupiter-energy-analysis" class="level3">
-<h3 class="anchored" data-anchor-id="jupiter-energy-analysis">木星能量分析（JEA）</h3>
+<h3 class="anchored" data-anchor-id="jupiter-energy-analysis">木星及其冰质卫星</h3>
+<p>木星是气态巨行星，大气急流可延伸至云层深处。大气同时接收太阳辐射和来自行星内部的热量。规划中的木星能量分析（JEA）模块将研究对流如何向外输送内部热量，以及急流如何在大气中重新分配能量。<a href="https://science.nasa.gov/jupiter/jupiter-facts/">NASA 木星资料</a> · <a href="exploration.html#jupiter">木星系统探测任务</a></p>
 <div class="pfea-modules">
 <dl>
 <dt><code>jea_a</code></dt>
 <dd>
-木星大气能量学
+木星大气能量学 · 规划中
 </dd>
 </dl>
 </div>
+<p><strong>三颗天然卫星的研究设想</strong></p>
+<div class="pfea-terms">
+<dl>
+<dt>木卫二（Europa）</dt>
+<dd>
+磁场测量为冰壳下的液态水海洋提供了有力证据。木卫二沿轨道运行时，木星引力使其发生周期性形变。潮汐能主要在哪里耗散？有多少热量从海洋传入冰壳？<a href="https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/">NASA 木卫二资料</a>
+</dd>
+<dt>木卫三（Ganymede）</dt>
+<dd>
+极光观测支持冰下咸水海洋的推断。内部结构模型允许多层液态水由高压冰隔开。测量潮汐形变有助于推断冰与海洋的界面位置，进而研究内部热量如何穿过这些界面。<a href="https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/">NASA 木卫三资料</a> · <a href="https://www.esa.int/media/inside-ganymede">ESA 木卫三内部结构</a>
+</dd>
+<dt>木卫四（Callisto）</dt>
+<dd>
+伽利略号的测量结果与冰下可能存在海洋相符。研究木卫四的热演化，可以检验冰壳下需要保留多少热量，才能使液态水层长期存在。<a href="https://science.nasa.gov/jupiter/jupiter-moons/callisto/facts/">NASA 木卫四资料</a>
+</dd>
+</dl>
+</div>
+</section>
+<section id="saturn-system" class="level3">
+<h3 class="anchored" data-anchor-id="saturn-system">土星的天然卫星</h3>
+<p><strong>土卫六（Titan）· 研究设想</strong>。在富氮大气中，甲烷凝结成云、降为雨，再从地表蒸发。液态甲烷和乙烷在地表形成湖泊与海洋。要估算蒸发引起的热交换，需要采用适用于土卫六温压条件的烃类混合物状态方程和相变物性参数。<a href="https://science.nasa.gov/saturn/moons/titan/facts/">NASA 土卫六资料</a></p>
+<p>以下三个候选模块按收支对象暂定名称。</p>
+<div class="pfea-modules">
+<dl>
+<dt><code>tea_a</code></dt>
+<dd>
+大气 · 研究设想
+</dd>
+<dt><code>tea_l</code></dt>
+<dd>
+地表液体 · 研究设想
+</dd>
+<dt><code>tea_c</code></dt>
+<dd>
+大气与地表液体耦合 · 研究设想
+</dd>
+</dl>
+</div>
+<p><strong>土卫二（Enceladus）· 研究设想</strong>。冰壳下方存在咸水海洋。潮汐形变在卫星内部产生热量，水蒸气和冰颗粒从南极裂隙喷出。羽流带走多少质量和能量？又有多少热量从海洋传入冰壳？<a href="https://science.nasa.gov/saturn/moons/enceladus/">NASA 土卫二资料</a> · <a href="exploration.html#saturn">土星系统探测任务</a></p>
+</section>
+<section id="mars-system" class="level3">
+<h3 class="anchored" data-anchor-id="mars-system">火星</h3>
+<p><strong>研究设想</strong>。今天的火星大气稀薄，以 CO₂ 为主，风在大气中输送热量。古河道与湖相沉积记录了不同于今天的气候。北部低地是否曾有海洋，仍是开放问题。将现代大气能量输运与维持地表液态水所需的条件相比较，有助于解释这些地质记录。<a href="https://science.nasa.gov/mars/facts/">NASA 火星资料</a> · <a href="exploration.html#mars">火星探测任务</a></p>
+</section>
+<section id="venus-system" class="level3">
+<h3 class="anchored" data-anchor-id="venus-system">金星</h3>
+<p><strong>研究设想</strong>。金星云顶附近的大气环绕行星一周所用的时间，远短于固体行星的自转周期，这种现象称为大气超旋转。浓密的 CO₂ 大气通过温室效应维持高温地表。太阳辐射的吸收、红外辐射冷却与大气超旋转引起的输运，如何影响金星的能量平衡和长期气候演化？<a href="https://science.nasa.gov/venus/venus-facts/">NASA 金星资料</a> · <a href="exploration.html#venus">金星探测任务</a></p>
 </section>
 </section>
 <section id="scientific-software" class="level2">

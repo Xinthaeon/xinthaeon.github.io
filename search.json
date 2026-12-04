@@ -1,0 +1,212 @@
+[
+  {
+    "objectID": "zh/about.html",
+    "href": "zh/about.html",
+    "title": "关于",
+    "section": "",
+    "text": "我是一名物理海洋学硕士研究生，关注海洋与行星流体系统中的能量和动力过程。\nXinthaeon 是我的个人学术网站。这里记录了我的研究兴趣，也记录了推动我开展研究的问题：能量如何在海洋中储存、转换和输运？这些过程在不同尺度上如何相互联系？\n研究页面介绍了我目前开展的工作、正在探索的理论问题和长期研究方向。将它们区分开来，也体现了我看待研究的方式：对已有认识保持追问，明确哪些解释有证据支持，并在证据变化时修正自己的理解。"
+  },
+  {
+    "objectID": "zh/research.html",
+    "href": "zh/research.html",
+    "title": "研究",
+    "section": "",
+    "text": "我研究能量在海洋中如何储存、转换和输运。目前的工作聚焦于海洋能量储库与能量路径，也由此引出两个更长远的问题：如何用一致的理论描述相互耦合的流体，以及这种描述能否推广到其他行星环境。"
+  },
+  {
+    "objectID": "zh/research.html#ocean-energy-reservoir",
+    "href": "zh/research.html#ocean-energy-reservoir",
+    "title": "研究",
+    "section": "01 海洋能量储库",
+    "text": "01 海洋能量储库\n当前核心研究\n我目前研究全球上层海洋的机械能储库，关注其中动能和势能的长期变化。我从地理坐标、密度坐标和温盐坐标三个角度考察能量的分布及其随时间的演变。\n一个核心问题是，如何综合这些互补的视角，对海洋能量的再分配给出一致的解释。"
+  },
+  {
+    "objectID": "zh/research.html#energy-pathways",
+    "href": "zh/research.html#energy-pathways",
+    "title": "研究",
+    "section": "02 能量路径",
+    "text": "02 能量路径\n当前研究方向\n在研究能量储库的同时，我也关注连接不同储库的过程，包括能量的生成、转换、输运与耗散。具体问题涉及平均流与涡旋之间的能量交换、正压与斜压过程，以及海气相互作用。\n这项研究旨在追踪跨尺度的能量路径，理解各个物理过程对海洋能量循环的贡献。"
+  },
+  {
+    "objectID": "zh/research.html#unified-energetic-framework",
+    "href": "zh/research.html#unified-energetic-framework",
+    "title": "研究",
+    "section": "03 统一能量理论框架",
+    "text": "03 统一能量理论框架\n探索中的理论方向\n我正在探索如何用一致的能量学描述连接海洋和大气系统。我关心能量守恒与收支闭合，也关心如何在同一框架内解释不同的能量储库和能量路径。\n目前的重点是厘清各物理量的定义，使能量收支具有明确的物理解释。建立统一框架仍是这一方向的研究目标。"
+  },
+  {
+    "objectID": "zh/research.html#planetary-fluid-energetics",
+    "href": "zh/research.html#planetary-fluid-energetics",
+    "title": "研究",
+    "section": "04 行星流体能量学",
+    "text": "04 行星流体能量学\n长期研究愿景\n我的长期目标是将对海洋能量学的认识拓展到更广泛的行星流体系统。\n在不同的物理环境中，行星尺度的动力过程与流体之间的耦合如何共同影响能量的组织方式？这是未来希望研究的问题。"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "I am a master’s student in physical oceanography, interested in the energetics and dynamics of the ocean and planetary fluid systems.\nXinthaeon is my personal scientific space. It brings together my research interests and the questions that guide my work: how energy is stored, transformed, and transported, and how these processes connect across scales.\nThe Research page outlines my current work, theoretical directions under exploration, and long-term research vision. These distinctions reflect a scientific practice grounded in questioning, careful interpretation, and an openness to revising how we understand physical systems."
+  },
+  {
+    "objectID": "research.html",
+    "href": "research.html",
+    "title": "Research",
+    "section": "",
+    "text": "My research centers on how energy is stored, transformed, and transported in the ocean. The directions below connect my current work on ocean energy reservoirs and pathways with an emerging theoretical interest in coupled fluid systems and a longer-term planetary perspective."
+  },
+  {
+    "objectID": "research.html#ocean-energy-reservoir",
+    "href": "research.html#ocean-energy-reservoir",
+    "title": "Research",
+    "section": "01 Ocean Energy Reservoir",
+    "text": "01 Ocean Energy Reservoir\nCurrent core research\nMy current work examines the global upper-ocean mechanical energy reservoir and long-term changes in its kinetic and potential energy. I study the distribution of energy in geographic, density, and temperature–salinity coordinates, and how these distributions evolve over time.\nA central question is how these complementary views of the reservoir can provide a consistent account of ocean energy redistribution."
+  },
+  {
+    "objectID": "research.html#energy-pathways",
+    "href": "research.html#energy-pathways",
+    "title": "Research",
+    "section": "02 Energy Pathways",
+    "text": "02 Energy Pathways\nCurrent research direction\nAlongside the study of energy reservoirs, I investigate the processes that connect them: energy generation, conversion, transport, and dissipation. My interests include exchanges between mean flows and eddies, barotropic and baroclinic processes, and ocean–atmosphere interactions.\nThe aim is to trace energy pathways across scales and understand how individual processes contribute to the ocean energy cycle."
+  },
+  {
+    "objectID": "research.html#unified-energetic-framework",
+    "href": "research.html#unified-energetic-framework",
+    "title": "Research",
+    "section": "03 Unified Energetic Framework",
+    "text": "03 Unified Energetic Framework\nExploratory theoretical direction\nI am exploring how a consistent energetic description could connect ocean and atmospheric systems. The guiding questions concern energy conservation, budget closure, and the interpretation of energy reservoirs and pathways within a common framework.\nThis is a theoretical direction under exploration. The emphasis is on consistent definitions and physically interpretable budgets; a unified framework remains an objective of the work."
+  },
+  {
+    "objectID": "research.html#planetary-fluid-energetics",
+    "href": "research.html#planetary-fluid-energetics",
+    "title": "Research",
+    "section": "04 Planetary Fluid Energetics",
+    "text": "04 Planetary Fluid Energetics\nLong-term research vision\nMy long-term goal is to extend insights from ocean energetics to planetary fluid systems more broadly.\nThis perspective asks how planetary-scale dynamics and coupling between fluids shape the organization of energy in different physical environments. It is a direction for future investigation."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Xinthaeon",
+    "section": "",
+    "text": "Physical Oceanography · Ocean Energetics · Geophysical Fluid Dynamics\nI am a master’s student in physical oceanography, interested in understanding the energetics and dynamics of the ocean and planetary fluid systems.\nMy research explores how energy is stored, transformed, transported, and reorganized across different spatial and temporal scales."
+  },
+  {
+    "objectID": "index.html#research-interests",
+    "href": "index.html#research-interests",
+    "title": "Xinthaeon",
+    "section": "Research Interests",
+    "text": "Research Interests\n\nOcean Energetics and Energy Budgets\nEnergy Pathways and Multiscale Dynamics\nOcean–Atmosphere Interactions\nGeophysical Fluid Dynamics"
+  },
+  {
+    "objectID": "index.html#current-research",
+    "href": "index.html#current-research",
+    "title": "Xinthaeon",
+    "section": "Current Research",
+    "text": "Current Research\nMy current research focuses on the global ocean energy reservoir, its long-term changes, and the physical pathways governing energy transformation and transport.\nAlongside this work, I am exploring the possibility of a unified energetic framework for coupled fluid systems.\n\nUnderstanding the energy of our planet."
+  },
+  {
+    "objectID": "pfea.html",
+    "href": "pfea.html",
+    "title": "PFEA",
+    "section": "",
+    "text": "Planetary Fluid Energetics Analysis\n    A unified framework for understanding energy conservation, entropy balance, and irreversible processes in planetary fluid systems."
+  },
+  {
+    "objectID": "pfea.html#scientific-foundations",
+    "href": "pfea.html#scientific-foundations",
+    "title": "PFEA",
+    "section": "01 Scientific Foundations",
+    "text": "01 Scientific Foundations\nThermodynamic potentials provide physical properties, while energy conservation and entropy balance jointly constrain the energetic consistency of fluid systems.\nMass, momentum, and total energy. A budget starts with a control volume and its boundaries. The mass and momentum balances constrain the flow. The total energy balance relates changes in stored energy to transfers across those boundaries and any prescribed sources.\nEntropy and irreversible processes. Entropy can enter or leave a control volume. Its balance also includes entropy produced within the volume by processes such as heat conduction and viscous dissipation. This internal production must be nonnegative.\nThermodynamic potentials and constitutive relations. A potential such as the Gibbs function relates equilibrium properties, including specific volume and entropy, to the state of the fluid. Transport laws specify how fluxes respond to conditions such as a temperature gradient. Both sets of relations must be consistent with the energy and entropy balances.\nAvailable energy and reference states. Defining the energy available for conversion requires a reference state and a statement of the constraints under which the fluid can reach it."
+  },
+  {
+    "objectID": "pfea.html#energy-diagnostics",
+    "href": "pfea.html#energy-diagnostics",
+    "title": "PFEA",
+    "section": "02 Energy Diagnostics",
+    "text": "02 Energy Diagnostics\nThe programme aims to follow energy through a chosen volume and test how much of its budget the available observations can explain.\n\n\nStorage and transport\n\nTrack the energy held in a volume and the energy carried through its boundary over the same interval.\n\nConversion and interface exchange\n\nDistinguish transfers between energy forms from transfers between adjoining fluids. A shared interface flux must enter the two budgets with opposite signs under a common convention.\n\nEntropy production and budget closure\n\nSeparate entropy carried by fluxes from entropy produced internally. Compare the change in storage with the accounted terms and retain the residual.\n\n\n\n\nVerified local case\nAn idealized, closed two-layer heat-exchange system has an analytic solution. Tests for the local prototype compare that solution with an independent numerical integration and check energy and entropy budgets for the layers and the combined system.\n\nOpen question · Energy-pathway identifiability. Different transfers can produce the same net storage change. Which pathways can observations distinguish, and which remain ambiguous even when the budget closes?"
+  },
+  {
+    "objectID": "pfea.html#planetary-modules",
+    "href": "pfea.html#planetary-modules",
+    "title": "PFEA",
+    "section": "03 Planetary Modules",
+    "text": "03 Planetary Modules\nAll four modules below are planned. They share conservation principles, but each application needs an appropriate equation of state, material properties, boundary conditions, and a statement of where its approximations apply. Extending PFEA to other planets would also require verification cases suited to each environment.\n\nEarth Energy Analysis\n\n\neea_o\n\nEarth Ocean Energetics\n\neea_a\n\nEarth Atmospheric Energetics\n\neea_c\n\nEarth Air–Sea Coupling\n\n\n\n\n\nJupiter Energy Analysis\n\n\njea_a\n\nJupiter Atmospheric Energetics"
+  },
+  {
+    "objectID": "pfea.html#scientific-software",
+    "href": "pfea.html#scientific-software",
+    "title": "PFEA",
+    "section": "04 Scientific Software",
+    "text": "04 Scientific Software\nThe two-layer example is implemented locally. Public availability of a software package, API, runnable example, or source repository is unconfirmed. The planned documentation will cover six topics.\n\n\nGetting Started\n\nInputs, conventions, and a first reproducible budget.\n\nAPI Reference\n\nCalling conventions, units, and outputs once interfaces are released.\n\nMathematical Definitions\n\nReservoirs, flux signs, reference states, and residuals.\n\nVerification Examples\n\nDocumented cases with assumptions and an independent comparison.\n\nDocumentation\n\nGuides to choosing a control volume and interpreting diagnostics.\n\nSource Code\n\nThe public repository and its license once their details are confirmed."
+  },
+  {
+    "objectID": "pfea.html#research-development",
+    "href": "pfea.html#research-development",
+    "title": "PFEA",
+    "section": "05 Research & Development",
+    "text": "05 Research & Development\nThe long-term goal is to establish a unified, thermodynamically consistent and verifiable framework for diagnosing energy storage, transfer, conversion, and irreversibility across planetary fluid systems. The research agenda has five directions.\n\nUnified conservation framework. Specify compatible control volumes, boundaries, and flux conventions for coupled fluids.\nThermodynamically consistent diagnostics. Connect each diagnostic to its governing balance, material properties, and reference state.\nEnergy and entropy budget verification. Extend the set of independently checkable cases and document what each residual can resolve.\nEarth ocean and atmosphere applications. Explore how ocean and atmosphere budgets can account for the same exchanges at their interface.\nPlanetary fluid applications. Examine which definitions carry over to Jupiter and which assumptions require new physical models."
+  },
+  {
+    "objectID": "zh/index.html",
+    "href": "zh/index.html",
+    "title": "Xinthaeon",
+    "section": "",
+    "text": "物理海洋学 · 海洋能量学 · 地球流体动力学\n我是一名物理海洋学硕士研究生，关注海洋及其他行星流体系统中的能量与动力过程。\n我研究能量如何在不同的时间和空间尺度上储存、转换、输运，以及这些过程如何改变能量的分布。"
+  },
+  {
+    "objectID": "zh/index.html#research-interests",
+    "href": "zh/index.html#research-interests",
+    "title": "Xinthaeon",
+    "section": "研究方向",
+    "text": "研究方向\n\n海洋能量学与能量收支\n能量路径与多尺度动力过程\n海气相互作用\n地球流体动力学"
+  },
+  {
+    "objectID": "zh/index.html#current-research",
+    "href": "zh/index.html#current-research",
+    "title": "Xinthaeon",
+    "section": "当前研究",
+    "text": "当前研究\n我目前关注全球海洋能量储库及其长期变化，研究能量在海洋中通过哪些物理过程发生转换和输运。\n与此同时，我也在探索能否用统一的能量理论框架描述相互耦合的流体系统。\n\n理解我们这颗行星上的能量。"
+  },
+  {
+    "objectID": "zh/pfea.html",
+    "href": "zh/pfea.html",
+    "title": "PFEA",
+    "section": "",
+    "text": "行星流体能量学分析\n    以统一框架理解行星流体系统中的能量守恒、熵平衡与不可逆过程。"
+  },
+  {
+    "objectID": "zh/pfea.html#scientific-foundations",
+    "href": "zh/pfea.html#scientific-foundations",
+    "title": "PFEA",
+    "section": "01 科学基础",
+    "text": "01 科学基础\n热力学势给出流体的平衡物性。描述流体系统的能量收支时，必须同时满足总能量守恒和熵平衡。\n质量、动量与总能量守恒。收支分析首先要界定控制体及其边界。质量与动量收支约束流动，总能量收支则将控制体内储能的变化与穿过边界的能量输运及给定的源项联系起来。\n熵与不可逆过程。熵可以进出控制体。熵平衡还须计入控制体内部由热传导、黏性耗散等过程产生的熵。内部熵产生必须非负。\n热力学势与本构关系。吉布斯函数等热力学势将比容、熵等平衡性质与流体状态联系起来。输运本构关系则描述通量如何响应温度梯度等条件。这两类关系都必须与能量守恒和熵平衡相容。\n可用能与参考态。要定义可供转换的能量，需要选定参考态，并说明流体可在怎样的约束条件下达到该状态。"
+  },
+  {
+    "objectID": "zh/pfea.html#energy-diagnostics",
+    "href": "zh/pfea.html#energy-diagnostics",
+    "title": "PFEA",
+    "section": "02 能量诊断",
+    "text": "02 能量诊断\nPFEA 旨在追踪能量在给定控制体中的去向，并检验现有观测能够在多大程度上解释其能量收支。\n\n\n储存与输运\n\n在同一时段内，追踪控制体中的储能及穿过其边界的能量。\n\n转换与界面交换\n\n区分不同能量形式之间的转换和相邻流体之间的能量交换。在统一的符号约定下，同一界面通量应以相反的符号计入两侧的收支。\n\n熵产生与收支闭合\n\n区分随通量进出的熵和控制体内部产生的熵。将储量变化与已计入的各收支项进行比较，并保留残差。\n\n\n\n\n已验证的本地算例\n理想化的封闭双层热交换系统具有解析解。本地原型的测试将解析解与独立数值积分的结果进行比较，并分别核查各层及整个系统的能量收支与熵收支。\n\n开放问题：能量路径的可识别性。不同的能量传递过程可能引起相同的储能净变化。哪些路径可以通过观测区分？即使收支闭合，哪些路径仍难以判别？"
+  },
+  {
+    "objectID": "zh/pfea.html#planetary-modules",
+    "href": "zh/pfea.html#planetary-modules",
+    "title": "PFEA",
+    "section": "03 行星模块",
+    "text": "03 行星模块\n下列四个模块均处于规划阶段。它们遵循共同的守恒原理，但每项应用都需要选择合适的状态方程、物性参数与边界条件，并说明所用近似的适用范围。若要将 PFEA 推广到其他行星，还需要针对相应环境设计验证算例。\n\n地球能量分析（EEA）\n\n\neea_o\n\n地球海洋能量学\n\neea_a\n\n地球大气能量学\n\neea_c\n\n地球海气耦合\n\n\n\n\n\n木星能量分析（JEA）\n\n\njea_a\n\n木星大气能量学"
+  },
+  {
+    "objectID": "zh/pfea.html#scientific-software",
+    "href": "zh/pfea.html#scientific-software",
+    "title": "PFEA",
+    "section": "04 科学软件",
+    "text": "04 科学软件\n双层热交换算例已有本地实现。软件包、API、可运行示例和源码仓库的公开发布状态尚待核实。规划中的软件文档将涵盖以下六项内容。\n\n\n入门指南\n\n介绍所需输入和计算约定，并说明如何复现第一个收支算例。\n\nAPI 参考\n\n接口发布后，说明调用约定、单位和输出。\n\n数学定义\n\n给出能量储库、通量符号、参考态与残差的定义。\n\n验证算例\n\n记录各算例的假设，并提供独立对照。\n\n使用文档\n\n说明如何选取控制体、解读诊断结果。\n\n源代码\n\n源码仓库及其许可证信息经核实后，在此列出。"
+  },
+  {
+    "objectID": "zh/pfea.html#research-development",
+    "href": "zh/pfea.html#research-development",
+    "title": "PFEA",
+    "section": "05 研究与开发",
+    "text": "05 研究与开发\nPFEA 的长期目标是建立统一、符合热力学原理且可验证的框架，用于诊断不同行星流体系统中的能量储存、输运、转换与不可逆性。研究工作围绕五个方向展开。\n\n统一守恒框架。为相互耦合的流体确定彼此相容的控制体、边界与通量约定。\n符合热力学原理的诊断。明确每项诊断所依据的收支关系、物性与参考态。\n能量与熵收支验证。扩充可独立核验的算例，并说明各项残差能够反映哪些问题。\n地球海洋与大气应用。探索如何在海洋与大气各自的收支中一致地计入同一界面交换过程。\n行星流体应用。考察哪些定义可以沿用于木星，哪些假设需要借助新的物理模型重新审视。"
+  }
+]

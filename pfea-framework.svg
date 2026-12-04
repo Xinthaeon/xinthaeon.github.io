@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 306" role="img" aria-labelledby="plate-title plate-desc">
+  <title id="plate-title">PFEA scientific framework</title>
+  <desc id="plate-desc">Stacked thermodynamic surfaces lead to a diagram of fluxes crossing a boundary. The diagnostic framework branches into applications on Earth and Jupiter.</desc>
+  <style>
+    #zh { display: none; }
+    #zh:target { display: inline; }
+    #zh:target + #en { display: none; }
+  </style>
+  <defs>
+    <path id="surface" d="M0 32C17 24 36 14 53 0C77 1 105 22 132 13C113 26 94 38 78 48C51 52 24 29 0 32Z"/>
+    <clipPath id="earth-disc"><circle cx="47" cy="262" r="20"/></clipPath>
+    <clipPath id="jupiter-disc"><ellipse cx="115" cy="262" rx="29" ry="27"/></clipPath>
+    <marker id="direction" viewBox="0 0 6 8" refX="5" refY="4" markerWidth="6" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="m1 1 4 3-4 3" fill="none" stroke="#415C6B" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Layered state surfaces and two families of coordinate curves. -->
+    <g transform="translate(14 12)" fill="#FFFFFF">
+      <use href="#surface" y="24" stroke="#76838A"/>
+      <use href="#surface" y="12" stroke="#415C6B" stroke-opacity=".7"/>
+      <use href="#surface" stroke="#242B31" stroke-width="1.35"/>
+      <path d="M17 24C42 22 67 45 94 38M34 14C61 12 86 35 112 26
+               M21 34C38 25 57 14 74 4M49 43C68 32 85 19 102 12"
+            fill="none" stroke="#415C6B" stroke-opacity=".75" stroke-width=".9"/>
+    </g>
+    <g stroke="#415C6B" marker-end="url(#direction)">
+      <path d="M81 96v19"/>
+      <path d="M81 199v8c0 10-34 6-34 22v4"/>
+      <path d="M81 207c0 10 34 6 34 20"/>
+    </g>
+
+    <!-- A control surface cuts across a bundle of directed fluxes. -->
+    <g stroke="#76838A">
+      <path d="M62 185 78 130 106 120 90 177Z" stroke-dasharray="2 4"/>
+      <path d="M17 169c26 9 43-24 65-24s38 18 60 2"/>
+      <path d="M18 176c27 10 44-24 66-24s37 19 57 4"/>
+      <path d="M22 183c27 8 42-24 65-23s36 19 52 7"/>
+    </g>
+    <g stroke="#415C6B" stroke-width="1.25" marker-end="url(#direction)">
+      <path d="M15 160c29 11 45-26 68-24s39 18 62 0"/>
+      <path d="M17 173c28 10 44-25 67-24s38 18 59 2"/>
+      <path d="M25 189c25 6 43-23 64-22s34 18 47 10"/>
+    </g>
+    <path d="M78 130 62 185" stroke="#242B31"/>
+
+    <!-- Planet outlines denote destinations in the proposed architecture. -->
+    <g clip-path="url(#earth-disc)" stroke="#415C6B" stroke-width="1.15">
+      <path d="m29 250 7 2 6-4 8 2-1 5-6 2-1 4-5 1 2 5-4 1-6-7Z
+               m11 17 7-2 6 4-2 5-4 2-3 6-2-4Z
+               m15-19 12 1 3 7-6 4-3-2-5 1-3-4Z"/>
+      <path d="M26 270q21 3 41-12" stroke="#76838A" stroke-width=".8"/>
+    </g>
+    <circle cx="47" cy="262" r="20" stroke="#242B31" stroke-width="1.2"/>
+    <g clip-path="url(#jupiter-disc)" transform="rotate(-9 115 262)" stroke="#415C6B">
+      <path d="M84 242q28 8 62 2m-62 3q31 9 62 2m-62 6q17 5 28 3t34 0
+               m-62 8q17 5 29 3t33 0m-62 8q32 5 62 1m-62 4q32 6 62 1" stroke-width="1.15"/>
+      <path d="M84 261q15 3 27 1t18 1q9 1 17-2" stroke="#76838A"/>
+      <ellipse cx="125" cy="269" rx="5.2" ry="2"/>
+    </g>
+    <ellipse cx="115" cy="262" rx="29" ry="27" transform="rotate(-9 115 262)" stroke="#242B31" stroke-width="1.2"/>
+    <path d="M152 51h13m-13 106h13m-13 105h13" stroke="#76838A"/>
+  </g>
+  <g id="zh" lang="zh-CN" fill="#242B31" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18">
+    <text x="177" y="57">热力学基础</text>
+    <text x="177" y="163">能量与熵诊断</text>
+    <text x="177" y="268">行星应用</text>
+  </g>
+  <g id="en" lang="en" fill="#242B31" font-family="Segoe UI, Helvetica Neue, sans-serif" font-size="18">
+    <text x="177" y="47">Thermodynamic<tspan x="177" dy="22">foundations</tspan></text>
+    <text x="177" y="153">Energy &amp; entropy<tspan x="177" dy="22">diagnostics</tspan></text>
+    <text x="177" y="258">Planetary<tspan x="177" dy="22">applications</tspan></text>
+  </g>
+</svg>

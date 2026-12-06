@@ -7,6 +7,20 @@
     "text": "我是一名物理海洋学硕士研究生，关注气候变化如何影响海洋的结构与能量过程。"
   },
   {
+    "objectID": "zh/about.html#research-philosophy",
+    "href": "zh/about.html#research-philosophy",
+    "title": "关于 Xinthaeon",
+    "section": "研究理念",
+    "text": "研究理念\n\n我不愿将科学探索局限于已有的理论、学科或世界。知识的意义不仅在于解释已知，更在于突破认知的边界，揭示尚未被理解的规律，并创造新的可能。\n我以第一性原理为起点，以数学为语言，以物理规律为根基，以事实为最终判据。尊重前人的智慧，却不将任何既有成就视为探索的终点。\n从海洋到大气，从地球到其他行星，我希望探索自然背后更深层的统一性，将科学认知转化为推动人类文明发展的力量。"
+  },
+  {
+    "objectID": "zh/about.html#scientific-vision",
+    "href": "zh/about.html#scientific-vision",
+    "title": "关于 Xinthaeon",
+    "section": "科学愿景",
+    "text": "科学愿景\n\n我所追求的，不仅是超越已有的知识，更是不断超越自身的局限。科学不应只服务于个人的成就，而应属于所有人，并惠及尚未到来的世代。\n\n不以已知为界，不以自身为终点。为所有人探索未知，以毕生之力成就真正的不凡。"
+  },
+  {
     "objectID": "zh/about.html#research-perspective",
     "href": "zh/about.html#research-perspective",
     "title": "关于 Xinthaeon",
@@ -252,18 +266,32 @@
     "text": "I am a master’s student in physical oceanography. I study how climate change affects the structure and energetics of the ocean."
   },
   {
+    "objectID": "about.html#research-philosophy",
+    "href": "about.html#research-philosophy",
+    "title": "About Xinthaeon",
+    "section": "Research Philosophy",
+    "text": "Research Philosophy\n\nI refuse to confine scientific exploration to established theories, disciplinary boundaries, or a single world. The purpose of knowledge is not merely to explain what is known, but to transcend the limits of understanding, uncover undiscovered principles, and create new possibilities.\nI begin with first principles, use mathematics as my language, ground my reasoning in physical laws, and regard evidence as the ultimate criterion. I respect the wisdom of those who came before me, without treating any existing achievement as the final frontier.\nFrom oceans to atmospheres, from Earth to other worlds, I seek a deeper unity in nature and aspire to translate scientific understanding into a force for human progress."
+  },
+  {
+    "objectID": "about.html#scientific-vision",
+    "href": "about.html#scientific-vision",
+    "title": "About Xinthaeon",
+    "section": "Scientific Vision",
+    "text": "Scientific Vision\n\nMy pursuit is not only to advance existing knowledge, but also to continually transcend my own limitations. Science should serve more than individual achievement; it should belong to everyone and benefit generations yet to come.\n\nBeyond the known.\nBeyond oneself.\nIn pursuit of the extraordinary, for all humanity."
+  },
+  {
     "objectID": "about.html#research-perspective",
     "href": "about.html#research-perspective",
     "title": "About Xinthaeon",
-    "section": "Research perspective",
-    "text": "Research perspective\nHow does a change in ocean stratification affect where mechanical energy is stored and how it moves? That question links my work on water masses to a wider interest in the exchange of energy between the ocean and the atmosphere.\nXinthaeon is where I trace these questions across scales, from the Earth’s ocean to other planetary fluids. I distinguish current research, theoretical ideas under exploration and long-term goals. I return to the underlying assumptions as new evidence becomes available."
+    "section": "Research Perspective",
+    "text": "Research Perspective\nHow does a change in ocean stratification affect where mechanical energy is stored and how it moves? That question links my work on water masses to a wider interest in the exchange of energy between the ocean and the atmosphere.\nXinthaeon is where I trace these questions across scales, from the Earth’s ocean to other planetary fluids. I distinguish current research, theoretical ideas under exploration and long-term goals. I return to the underlying assumptions as new evidence becomes available."
   },
   {
     "objectID": "about.html#on-this-site",
     "href": "about.html#on-this-site",
     "title": "About Xinthaeon",
-    "section": "Explore the research",
-    "text": "Explore the research\n\n\nResearch\n\nQuestions guiding my current work and longer-term research.\n\nPFEA\n\nPhysical definitions and verification in planetary fluid energetics.\n\nPlanetary Exploration\n\nSpace missions and the observations they bring to these questions."
+    "section": "Research Links",
+    "text": "Research Links\n\n\nResearch\n\nQuestions guiding my current work and longer-term research.\n\nPFEA\n\nPhysical definitions and verification in planetary fluid energetics.\n\nPlanetary Exploration\n\nSpace missions and the observations they bring to these questions."
   },
   {
     "objectID": "zh/research.html",

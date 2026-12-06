@@ -104,6 +104,8 @@
 .mission-events li:last-child > div::after { display: none; }
 .mission-events li > div > span { display: block; }
 
+/* Paint the shared gradient over the full essay rather than repeating it at each viewport. */
+html:has(> body.about-page) { background-color: var(--x-bg); }
 .about-hero {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
   align-items: end; gap: clamp(1.5rem, 6vw, 6rem);
@@ -114,6 +116,50 @@
 .about-hero .about-lead {
   max-width: 43ch; margin: 0; padding-left: 1.1rem; border-left: 2px solid #86a9c0;
   color: var(--x-ink); font-size: clamp(1.14rem, 1.8vw, 1.45rem); line-height: 1.55;
+}
+.about-page .about-essays > section {
+  display: grid;
+  grid-template-columns: minmax(12rem, .7fr) minmax(0, 1.3fr);
+  column-gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: start;
+  padding-block: clamp(2rem, 4.5vw, 4rem);
+  border-bottom: 1px solid var(--x-line);
+}
+.about-page .about-essays h2 {
+  margin: 0; padding: 0; border: 0;
+  font-size: clamp(1.8rem, 3.1vw, 2.8rem);
+  letter-spacing: -.045em; line-height: 1.12;
+}
+.about-page .about-prose {
+  max-width: 63ch;
+  color: var(--x-ink); font-size: clamp(1.02rem, 1.35vw, 1.17rem); line-height: 1.7;
+}
+.about-page .about-prose p { margin: 0; }
+.about-page .about-prose p + p { margin-top: 1em; }
+.about-page .mission-statement {
+  grid-column: 1 / -1;
+  margin: clamp(2rem, 4.5vw, 4rem) 0 0;
+  padding-inline-start: clamp(.85rem, 2vw, 1.8rem);
+  border-inline-start: 2px solid var(--x-glacier);
+  color: var(--x-accent);
+  font: 400 clamp(1.45rem, 2.5vw, 2.35rem)/1.24 var(--x-serif);
+  letter-spacing: -.025em;
+}
+.about-page .mission-statement strong { font-weight: inherit; }
+.about-page .mission-statement span { display: block; text-wrap: balance; }
+html:lang(en) .mission-statement span:nth-child(2) { margin-inline-start: .85em; }
+html:lang(en) .mission-statement span:last-child { margin-inline-start: 1.35em; }
+.about-page .mission-statement span:last-child {
+  margin-top: .24em; color: var(--x-deep);
+  font: 550 clamp(1.9rem, 3.35vw, 3.05rem)/1.12 var(--x-display);
+  letter-spacing: -.042em;
+}
+html:lang(zh-CN) .about-essays h2 { letter-spacing: 0; }
+html:lang(zh-CN) .about-prose { max-width: 34em; line-height: 1.88; }
+html:lang(zh-CN) .mission-statement { font-family: var(--x-font); line-height: 1.55; letter-spacing: 0; word-break: keep-all; }
+html:lang(zh-CN) .mission-statement span:last-child {
+  font-size: clamp(1.65rem, 2.8vw, 2.45rem);
+  line-height: 1.45; letter-spacing: 0;
 }
 .about-body {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
@@ -138,6 +184,9 @@
   .system-index > a:first-of-type { border: 0; padding-left: 0; }
 }
 @media (max-width: 42rem) {
+  .about-page .about-essays > section { grid-template-columns: minmax(0, 1fr); row-gap: 1.05rem; }
+  .about-page .mission-statement { margin-top: .8rem; }
+  html:lang(en) .mission-statement span:last-child { margin-inline-start: 0; }
   .exploration-hero, .about-hero, .about-body { grid-template-columns: 1fr; }
   .exploration-hero { gap: 1.1rem; padding-block: 2.4rem 1.6rem; }
   .exploration-plate { max-width: 28rem; }

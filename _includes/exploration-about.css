@@ -1,6 +1,5 @@
 /* Planetary atlas and research profile. The common shell supplies the site palette. */
-.exploration-page main.content,
-.about-page main.content {
+.exploration-page main.content {
   width: min(1180px, calc(100% - var(--x-gutter) * 2));
   max-width: none;
   padding-top: 0;
@@ -11,16 +10,14 @@
   gap: clamp(1.5rem, 4vw, 4rem);
   padding-block: clamp(2.75rem, 5.7vw, 5.5rem) clamp(2.1rem, 4vw, 3.75rem);
 }
-.exploration-hero h1,
-.about-hero h1 {
+.exploration-hero h1 {
   color: var(--x-ink);
   font-size: clamp(3.2rem, 6.25vw, 5.9rem);
   font-weight: 560;
   letter-spacing: -.062em;
   line-height: 1.02;
 }
-:lang(zh-CN) .exploration-hero h1,
-:lang(zh-CN) .about-hero h1 {
+:lang(zh-CN) .exploration-hero h1 {
   font-size: clamp(2.05rem, 4.35vw, 4.3rem);
   letter-spacing: -.035em;
   line-height: 1.18;
@@ -104,78 +101,6 @@
 .mission-events li:last-child > div::after { display: none; }
 .mission-events li > div > span { display: block; }
 
-/* Paint the shared gradient over the full essay rather than repeating it at each viewport. */
-html:has(> body.about-page) { background-color: var(--x-bg); }
-.about-hero {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
-  align-items: end; gap: clamp(1.5rem, 6vw, 6rem);
-  padding-block: clamp(3rem, 7.5vw, 7rem) clamp(2.25rem, 5.5vw, 5rem);
-  border-bottom: 1px solid var(--x-line);
-}
-.about-hero h1 { margin: 0; max-width: 10ch; overflow-wrap: normal; scroll-margin-top: 7rem; }
-.about-hero .about-lead {
-  max-width: 43ch; margin: 0; padding-left: 1.1rem; border-left: 2px solid #86a9c0;
-  color: var(--x-ink); font-size: clamp(1.14rem, 1.8vw, 1.45rem); line-height: 1.55;
-}
-.about-page .about-essays > section {
-  display: grid;
-  grid-template-columns: minmax(12rem, .7fr) minmax(0, 1.3fr);
-  column-gap: clamp(1.5rem, 5vw, 5rem);
-  align-items: start;
-  padding-block: clamp(2rem, 4.5vw, 4rem);
-  border-bottom: 1px solid var(--x-line);
-}
-.about-page .about-essays h2 {
-  margin: 0; padding: 0; border: 0;
-  font-size: clamp(1.8rem, 3.1vw, 2.8rem);
-  letter-spacing: -.045em; line-height: 1.12;
-}
-.about-page .about-prose {
-  max-width: 63ch;
-  color: var(--x-ink); font-size: clamp(1.02rem, 1.35vw, 1.17rem); line-height: 1.7;
-}
-.about-page .about-prose p { margin: 0; }
-.about-page .about-prose p + p { margin-top: 1em; }
-.about-page .mission-statement {
-  grid-column: 1 / -1;
-  margin: clamp(2rem, 4.5vw, 4rem) 0 0;
-  padding-inline-start: clamp(.85rem, 2vw, 1.8rem);
-  border-inline-start: 2px solid var(--x-glacier);
-  color: var(--x-accent);
-  font: 400 clamp(1.45rem, 2.5vw, 2.35rem)/1.24 var(--x-serif);
-  letter-spacing: -.025em;
-}
-.about-page .mission-statement strong { font-weight: inherit; }
-.about-page .mission-statement span { display: block; text-wrap: balance; }
-html:lang(en) .mission-statement span:nth-child(2) { margin-inline-start: .85em; }
-html:lang(en) .mission-statement span:last-child { margin-inline-start: 1.35em; }
-.about-page .mission-statement span:last-child {
-  margin-top: .24em; color: var(--x-deep);
-  font: 550 clamp(1.9rem, 3.35vw, 3.05rem)/1.12 var(--x-display);
-  letter-spacing: -.042em;
-}
-html:lang(zh-CN) .about-essays h2 { letter-spacing: 0; }
-html:lang(zh-CN) .about-prose { max-width: 34em; line-height: 1.88; }
-html:lang(zh-CN) .mission-statement { font-family: var(--x-font); line-height: 1.55; letter-spacing: 0; word-break: keep-all; }
-html:lang(zh-CN) .mission-statement span:last-child {
-  font-size: clamp(1.65rem, 2.8vw, 2.45rem);
-  line-height: 1.45; letter-spacing: 0;
-}
-.about-body {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
-  gap: clamp(1.5rem, 6vw, 6rem); padding-top: clamp(2rem, 4.5vw, 4rem);
-}
-.about-body section { min-width: 0; }
-.about-body h2 {
-  padding: 0; border: 0; margin: 0 0 1.25rem;
-  font-size: clamp(1.5rem, 2.55vw, 2.3rem); line-height: 1.18;
-}
-.about-body p { max-width: 62ch; }
-.about-routes dl { margin: 0; border-top: 1px solid #94a8b7; }
-.about-routes dt { font-weight: 600; margin: 0; padding-top: .7rem; }
-.about-routes dd { margin: 0; padding: .15rem 0 .75rem; border-bottom: 1px solid var(--x-line); color: var(--x-muted); }
-.about-routes p { margin: 0; }
-
 @media (max-width: 55rem) {
   .exploration-hero { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 1.4rem; }
   .system-index { grid-template-columns: repeat(5, minmax(0, 1fr)); }
@@ -184,10 +109,7 @@ html:lang(zh-CN) .mission-statement span:last-child {
   .system-index > a:first-of-type { border: 0; padding-left: 0; }
 }
 @media (max-width: 42rem) {
-  .about-page .about-essays > section { grid-template-columns: minmax(0, 1fr); row-gap: 1.05rem; }
-  .about-page .mission-statement { margin-top: .8rem; }
-  html:lang(en) .mission-statement span:last-child { margin-inline-start: 0; }
-  .exploration-hero, .about-hero, .about-body { grid-template-columns: 1fr; }
+  .exploration-hero { grid-template-columns: 1fr; }
   .exploration-hero { gap: 1.1rem; padding-block: 2.4rem 1.6rem; }
   .exploration-plate { max-width: 28rem; }
   .exploration-plate figcaption { font-size: .82rem; }
@@ -197,7 +119,88 @@ html:lang(zh-CN) .mission-statement span:last-child {
   .system-index strong { font-size: .94rem; }
   .mission-record summary h3 { gap: .3rem .7rem; }
   .mission-status { font-size: .78rem; }
-  .about-hero { gap: 1.35rem; padding-block: 2.6rem 2.1rem; }
-  .about-hero h1 { max-width: none; }
-  .about-body { gap: 2.3rem; }
+}
+
+/* A first-person essay, under a low-orbit sunrise. */
+.about-page .about-hero {
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  min-height: clamp(520px, 42vw, 810px);
+  padding: calc(var(--header-h) + 4rem) calc((100% - var(--wrap))/2) 5rem;
+  background: linear-gradient(90deg,#020d25e6 0%,#021634bd 34%,transparent 70%),
+    #020e23 url(../orbital-sunrise.webp) center/cover no-repeat;
+}
+.about-page #title-block-header {
+  scroll-margin-top: calc(var(--header-h) + 16px);
+  color: white; margin: 0; font: 500 clamp(3.5rem,6.15vw,7rem)/1.06 var(--display);
+  letter-spacing: -.035em;
+}
+.about-page .about-lead {
+  color: #e8f2ff; font-size: clamp(1.11rem,1.42vw,1.55rem); max-width: min(43ch,41vw);
+  margin: 0; line-height: 1.62; text-wrap: pretty;
+}
+.about-lead::before { content: ""; display: block; width: 44px; height: 2px; background: var(--sun); margin-block: 1.9rem 1.5rem; }
+.about-essays > section {
+  display: grid; width: var(--wrap); margin-inline: auto; grid-template-columns: 31% 1fr;
+  gap: 0 6vw; padding-block: clamp(3rem,6vw,7rem); align-items: start;
+}
+.about-essays > section + section { border-top: 1px solid #bdcde0; padding-bottom: 0; }
+.about-page h2 { font-size: clamp(1.95rem,3.5vw,3.9rem); margin: 0; line-height: 1.08; letter-spacing: -.04em; border: 0; padding: 0; text-wrap: balance; }
+.about-essays h2::before {
+  content: "01"; font: 500 .85rem/1.2 var(--mono);
+  color: #2359a2; display: block; margin-bottom: 1.45rem;
+  background: linear-gradient(#e4763f,#e4763f) no-repeat 2rem center/2rem 1px;
+}
+#scientific-vision h2::before { content: "02"; }
+.about-prose { line-height: 1.78; color: #2f455f; font-size: clamp(1.08rem,1.36vw,1.4rem); max-width: 65ch; }
+.about-prose p { margin-bottom: 1.28em; }
+.about-prose p:last-child, .about-body p:last-child { margin-bottom: 0; }
+.about-essays .mission-statement {
+  position: relative; isolation: isolate; grid-column: 1/-1;
+  margin: clamp(3.25rem,6vw,7rem) 0 0;
+  padding: clamp(3.6rem,6vw,6rem) 0;
+  color: #275790; font: italic 400 clamp(2.35rem,4.5vw,5.7rem)/1.15 Georgia,serif; letter-spacing: -.045em;
+}
+.mission-statement::before {
+  content: ""; position: absolute; inset: 0 calc((100% - 100vw)/2);
+  z-index: -1; background: #e7effa url(../wave.svg) center bottom / 100% 100% no-repeat;
+}
+.about-essays { overflow: clip; }
+.mission-statement strong { font-weight: inherit; }
+.mission-statement span { display: block; text-wrap: balance; }
+.mission-statement span:nth-child(2) { margin-left: 10%; }
+.mission-statement span:last-child {
+  color: #0c2141; font: 550 clamp(1.95rem,3.67vw,4.4rem)/1.17 var(--display);
+  letter-spacing: -.034em; margin: .48em 0 0 21%;
+}
+.about-body {
+  width: var(--wrap); margin-inline: auto; display: grid; grid-template-columns: 1.1fr .9fr;
+  gap: min(9vw,150px); padding-block: clamp(3.8rem,6vw,7rem);
+}
+.about-body p { max-width: 60ch; color: #425975; }
+.about-body h2 { font-size: clamp(1.65rem,2.6vw,2.75rem); margin: 0 0 1.3rem; }
+.about-routes dl { margin: 0; }
+.about-routes dt { border-top: 1px solid #bdcde0; padding-top: .78rem; }
+.about-routes dt a { color: var(--x-ink); display: flex; align-items: center; text-decoration: none; font-size: 1.08rem; }
+.about-routes dt a:hover { color: #165eb6; }
+.about-routes dd { margin: 0; color: var(--x-muted); font-size: .94rem; padding: .15rem 1.75rem 1rem 0; }
+html:lang(zh) .about-page :is(h1,h2,.mission-statement,.mission-statement span) { letter-spacing: .01em; }
+html:lang(zh) .about-page .about-lead { max-width: min(24em,45vw); }
+html:lang(zh) .about-prose { line-height: 1.95; }
+html:lang(zh) .mission-statement { font: 400 clamp(1.8rem,3.35vw,4rem)/1.6 var(--display); word-break: keep-all; }
+html:lang(zh) .mission-statement span:last-child { margin-left: 10%; line-height: 1.45; font-size: clamp(1.85rem,3.55vw,4.5rem); }
+@media (max-width: 805px) {
+  .about-page .about-hero {
+    min-height: clamp(540px,84svh,690px); background-position: 65% 50%;
+    background-image: linear-gradient(180deg, #030d21 14%,#01142db5 46%, #03275017 78%),url(../orbital-sunrise.webp);
+    justify-content: flex-start; padding-block: calc(var(--header-h) + 3.5rem) 14rem;
+  }
+  .about-page #title-block-header { font-size: clamp(2.48rem,10.75vw,4.65rem); }
+  .about-page .about-lead, html:lang(zh) .about-page .about-lead { text-shadow: 0 1px 5px #001934; max-width: 32ch; font-size: 1rem; }
+  .about-lead::before { margin-block: 1.25rem; }
+  .about-essays > section, .about-body { grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
+  .about-essays h2::before { margin-bottom: .95rem; }
+  .about-essays .mission-statement { margin-top: 1.5rem; }
+  .mission-statement span:last-child, html:lang(zh) .mission-statement span:last-child { margin-left: 0; }
+  .mission-statement::before { background-size: 100% 45%; }
+  .about-body { gap: 2.5rem; }
 }

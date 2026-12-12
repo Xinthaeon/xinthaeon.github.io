@@ -60,6 +60,7 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <link rel="alternate" hreflang="en" href="./exploration.html">
 <link rel="alternate" hreflang="zh-CN" href="./zh/exploration.html">
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
 <script defer="" src="./language-switch.js"></script>
 
 
@@ -68,19 +69,22 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="_includes/planet-visual.css">
 <link rel="stylesheet" href="_includes/research-platform.css">
 <link rel="stylesheet" href="_includes/exploration-about.css">
+<link rel="stylesheet" href="_includes/currents.css">
+<link rel="stylesheet" href="_includes/observatory.css">
 </head>
 
 <body class="exploration-page fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="site-brand" href="./">Xinthaeon <span>Personal Research</span></a>
+    <a class="site-brand" href="./"><img src="./mark.svg" width="46" height="36" alt="">Xinthaeon</a>
     <nav class="site-nav" aria-label="Main navigation"><a href="./">Home</a>
       <a href="./research.html">Research</a>
       <a href="./pfea.html">PFEA</a>
       <a href="./exploration.html" aria-current="page">Exploration</a>
       <a href="./about.html">About</a></nav>
     <nav class="language-nav" aria-label="Language">
+      <svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><ellipse cx="12" cy="12" rx="4.2" ry="9.5"></ellipse><path d="M3 9h18M3 15h18"></path></svg>
       <a lang="en" hreflang="en" aria-label="English" href="./exploration.html" aria-current="true">EN</a>
       <span aria-hidden="true">/</span>
       <a lang="zh-CN" hreflang="zh-CN" aria-label="简体中文" href="./zh/exploration.html">中文</a>
@@ -99,26 +103,41 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<header class="exploration-hero quarto-title-block">
-  <div>
-    <h1>Planetary Exploration</h1>
-    <p class="exploration-subtitle">Exploring planetary fluids, oceans, atmospheres, and energy systems.</p>
-    <p class="exploration-meta"><span>Sources checked 4 December 2026</span><a href="#timeline">Mission timeline</a></p>
+<header class="exploration-hero quarto-title-block" id="atlas">
+  <canvas class="atlas-sky" aria-hidden="true"></canvas>
+  <div class="atlas-stage">
+    <div class="atlas-copy">
+      <h1>Planetary Exploration</h1>
+      <p class="atlas-kicker">Planetary systems<span class="atlas-count"></span></p>
+      <p class="exploration-subtitle">Exploring planetary fluids, oceans, atmospheres, and energy systems.</p>
+      <p class="exploration-meta">
+        <a href="#timeline">Mission timeline <svg viewbox="0 0 24 24" aria-hidden="true"><path d="M12 3V21M4 13l8 8 8-8"></path></svg></a>
+        <span>Sources checked 4 December 2026</span>
+      </p>
+    </div>
+    <figure class="exploration-plate figure">
+      <div class="atlas-image">
+        <img src="exploration-jupiter.svg" width="1100" height="800" fetchpriority="high" alt="An illustration of Jupiter and three of its icy moons, Europa, Ganymede and Callisto." class="figure-img">
+      </div>
+      <figcaption>
+        <button type="button" hidden="" data-direction="-1" aria-label="Previous planet"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"></path></svg></button>
+        <div aria-live="polite" aria-atomic="true">
+          <a href="#jupiter">Jupiter system</a>
+          <span>Cloud bands and icy moons. Sizes and distances are schematic.</span>
+        </div>
+        <button type="button" hidden="" data-direction="1" aria-label="Next planet"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5l7 7-7 7"></path></svg></button>
+      </figcaption>
+    </figure>
   </div>
-  <figure class="exploration-plate figure">
-    <img src="exploration-jupiter.svg" width="608" height="308" alt="Line drawing of Jupiter and three of its icy moons, Europa, Ganymede and Callisto." class="figure-img">
-    <figcaption><a href="#jupiter">Jupiter system</a><span>Cloud bands and icy moons. Sizes and distances are schematic.</span></figcaption>
-  </figure>
+  <nav class="system-index" aria-label="Planetary systems">
+    <a href="#earth"><i aria-hidden="true"></i><strong>Earth</strong><small>Surface waters</small></a>
+    <a href="#venus"><i aria-hidden="true"></i><strong>Venus</strong><small>Dense atmosphere</small></a>
+    <a href="#mars"><i aria-hidden="true"></i><strong>Mars</strong><small>Ancient lakes</small></a>
+    <a href="#jupiter" data-preview=""><i aria-hidden="true"></i><strong>Jupiter</strong><small>Deep jets and ice</small></a>
+    <a href="#saturn"><i aria-hidden="true"></i><strong>Saturn</strong><small>Lakes and plumes</small></a>
+  </nav>
 </header>
-
-<nav class="system-index" aria-label="Planetary systems">
-  <span>Planetary systems</span>
-  <a href="#earth"><strong>Earth</strong><small>Surface waters</small></a>
-  <a href="#venus"><strong>Venus</strong><small>Dense atmosphere</small></a>
-  <a href="#mars"><strong>Mars</strong><small>Ancient lakes</small></a>
-  <a href="#jupiter"><strong>Jupiter</strong><small>Deep jets and ice</small></a>
-  <a href="#saturn"><strong>Saturn</strong><small>Lakes and plumes</small></a>
-</nav>
+<script defer="" src="exploration-atlas.js"></script>
 <section id="earth" class="level2 system-section">
 <h2 class="system-section anchored" data-anchor-id="earth">Earth system</h2>
 <div class="system-intro">

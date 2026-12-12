@@ -60,6 +60,7 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <link rel="alternate" hreflang="en" href="../">
 <link rel="alternate" hreflang="zh-CN" href="../zh/">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
 <script defer="" src="../language-switch.js"></script>
 
 
@@ -68,19 +69,22 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../_includes/planet-visual.css">
 <link rel="stylesheet" href="../_includes/research-platform.css">
 <link rel="stylesheet" href="../_includes/exploration-about.css">
+<link rel="stylesheet" href="../_includes/currents.css">
+<link rel="stylesheet" href="../_includes/observatory.css">
 </head>
 
 <body class="home-page fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">跳至主要内容</a>
 
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="site-brand" href="./">Xinthaeon <span>个人研究</span></a>
+    <a class="site-brand" href="./"><img src="../mark.svg" width="46" height="36" alt="">Xinthaeon</a>
     <nav class="site-nav" aria-label="主导航"><a href="./" aria-current="page">首页</a>
       <a href="./research.html">研究</a>
       <a href="./pfea.html">PFEA</a>
       <a href="./exploration.html">行星探测</a>
       <a href="./about.html">关于</a></nav>
     <nav class="language-nav" aria-label="语言">
+      <svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><ellipse cx="12" cy="12" rx="4.2" ry="9.5"></ellipse><path d="M3 9h18M3 15h18"></path></svg>
       <a lang="en" hreflang="en" aria-label="English" href="../">EN</a>
       <span aria-hidden="true">/</span>
       <a lang="zh-CN" hreflang="zh-CN" aria-label="简体中文" href="../zh/" aria-current="true">中文</a>
@@ -104,18 +108,18 @@ ul.task-list li input[type="checkbox"] {
 <header class="quarto-title-block">
   <h1 class="hero-title" lang="en">Xinthaeon</h1>
   <h2 class="hero-topic anchored">气候变化与海洋能量学</h2>
+  <p class="hero-kicker">物理海洋学</p>
   <p class="hero-position">从海洋动力学到行星流体能量学。</p>
 </header>
-<p>我的研究关注气候变化如何影响海洋层结、水团结构及机械能的重新分配。</p>
-<p>我致力于理解能量如何在海洋及海气耦合系统中储存、输运和转换，并进一步探索适用于行星流体系统的统一能量学框架。</p>
 <div class="home-actions">
-  <a class="research-link" href="research.html">研究概览</a>
-  <a class="framework-link" href="pfea.html">PFEA 研究框架</a>
+  <a class="research-link" href="research.html">研究概览<svg viewbox="0 0 24 24" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"></path></svg></a>
+  <a class="framework-link" href="pfea.html">PFEA 研究框架<svg viewbox="0 0 24 24" aria-hidden="true"><path d="M4 20 19 5M6 5h13v13"></path></svg></a>
 </div>
 </div>
 <div class="home-atlas">
 <div class="planetary-hero" data-state="RESTING">
   <button class="planet-toggle" type="button" aria-label="展开或收起大气与海洋示意图" aria-expanded="false" aria-controls="planetary-subsystems">
+    <canvas class="earth-disc" width="720" height="720" aria-hidden="true"></canvas>
     <svg id="planetary-sphere" viewbox="24 24 552 552" aria-hidden="true">
       <defs>
         <!-- A single light field is fixed to the view as shorelines rotate through it. -->
@@ -150,17 +154,17 @@ ul.task-list li input[type="checkbox"] {
   <div id="planetary-subsystems" class="planet-subsystems" aria-hidden="true">
     <svg id="atmosphere-system" class="subsystem-atmosphere" viewbox="0 0 360 210" role="img">
       <defs><lineargradient id="air-column" x2="0" y2="1">
-        <stop stop-color="#d4e5f2" stop-opacity=".94"></stop><stop offset=".58" stop-color="#edf4f9"></stop>
-        <stop offset="1" stop-color="#c1d5e4"></stop>
+        <stop stop-color="#041735" stop-opacity=".94"></stop><stop offset=".58" stop-color="#133c70"></stop>
+        <stop offset="1" stop-color="#4479a4"></stop>
       </lineargradient></defs>
     </svg>
     <svg id="energy-exchange" class="subsystem-exchange" viewbox="0 0 360 140" role="img"></svg>
     <svg id="ocean-system" class="subsystem-ocean" viewbox="0 0 360 210" role="img">
       <defs><lineargradient id="ocean-column" x2=".2" y2="1">
-        <stop stop-color="#d6e8f2"></stop><stop offset=".40" stop-color="#b7cfe0"></stop>
-        <stop offset="1" stop-color="#8baac1"></stop>
+        <stop stop-color="#095d96"></stop><stop offset=".40" stop-color="#083768"></stop>
+        <stop offset="1" stop-color="#03122e"></stop>
       </lineargradient><lineargradient id="ocean-surface" x2="1" y2=".45">
-        <stop stop-color="#f0f7fa"></stop><stop offset="1" stop-color="#bad3e1"></stop>
+        <stop stop-color="#2b9dc7"></stop><stop offset="1" stop-color="#104678"></stop>
       </lineargradient></defs>
     </svg>
   </div>
@@ -189,15 +193,33 @@ ul.task-list li input[type="checkbox"] {
     </div>
   </div>
 </div>
-<div class="atlas-caption"><span>地球系统</span><span>正射投影 · 概念示意</span></div>
 </div>
+<div class="scene-dock">
+  <a class="scene-scroll" href="#research-profile"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M12 2v19m-7-7 7 7 7-7"></path></svg>向下探索</a>
+  <div class="scene-tools">
+    <div class="atlas-caption"><span>地球系统</span><span>概念示意</span></div>
+    <button class="scene-layers" type="button" aria-expanded="false" aria-controls="planetary-subsystems">
+      <svg viewbox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>
+      <span>海气分解</span><span>还原地球</span>
+    </button>
+    <button class="scene-motion" type="button" aria-pressed="false" aria-label="暂停动画">
+      <svg viewbox="0 0 24 24" aria-hidden="true"><path d="M7.5 5v14M16.5 5v14"></path><path d="M7 5v14l12-7Z"></path></svg>
+    </button>
+  </div>
+</div>
+</div>
+<div id="research-profile" class="research-profile">
+<div class="profile-text">
+<p>我的研究关注气候变化如何影响海洋层结、水团结构及机械能的重新分配。</p>
+<p>我致力于理解能量如何在海洋及海气耦合系统中储存、输运和转换，并进一步探索适用于行星流体系统的统一能量学框架。</p>
 </div>
 <script src="../planetary-sphere.js" defer=""></script>
 <ul class="discipline-rail" aria-label="学科方向">
-  <li><svg viewbox="0 0 32 28" width="32" height="28" aria-hidden="true" focusable="false"><path d="M1 9q5-4 10 0t10 0 10 0M1 15q5-4 10 0t10 0 10 0M1 21q5-4 10 0t10 0 10 0"></path></svg>物理海洋学</li>
-  <li><svg viewbox="0 0 32 28" width="32" height="28" aria-hidden="true" focusable="false"><path d="M1 19c9 0 8-16 20-16 6 0 10 4 10 8 0 7-12 11-15 7-2-3 1-8 6-8m-21 14c11 0 13-6 16-10m6-8c4 0 5 3 4 5"></path></svg>地球流体动力学</li>
-  <li><svg viewbox="0 0 32 28" width="32" height="28" aria-hidden="true" focusable="false"><circle cx="16" cy="14" r="8"></circle><ellipse cx="16" cy="14" rx="16" ry="4" transform="rotate(-28 16 14)"></ellipse><path d="M12 7c5 3 7 8 7 14"></path></svg>行星流体能量学</li>
+  <li><a href="research.html#ocean-energy-reservoir"><svg viewbox="0 0 32 28" width="32" height="28" aria-hidden="true" focusable="false"><path d="M1 9q5-4 10 0t10 0 10 0M1 15q5-4 10 0t10 0 10 0M1 21q5-4 10 0t10 0 10 0"></path></svg>物理海洋学</a></li>
+  <li><a href="research.html#energy-pathways"><svg viewbox="0 0 32 28" width="32" height="28" aria-hidden="true" focusable="false"><path d="M1 19c9 0 8-16 20-16 6 0 10 4 10 8 0 7-12 11-15 7-2-3 1-8 6-8m-21 14c11 0 13-6 16-10m6-8c4 0 5 3 4 5"></path></svg>地球流体动力学</a></li>
+  <li><a href="pfea.html#planetary-modules"><svg viewbox="0 0 32 28" width="32" height="28" aria-hidden="true" focusable="false"><circle cx="16" cy="14" r="8"></circle><ellipse cx="16" cy="14" rx="16" ry="4" transform="rotate(-28 16 14)"></ellipse><path d="M12 7c5 3 7 8 7 14"></path></svg>行星流体能量学</a></li>
 </ul>
+</div>
 <div class="home-research">
 <section id="research-interests" class="level2">
 <h2 class="anchored" data-anchor-id="research-interests">研究兴趣</h2>
@@ -220,6 +242,7 @@ ul.task-list li input[type="checkbox"] {
   <span class="motto-line">Reconstruct how we understand the world.</span></p>
   <p class="motto-translation">质疑已知，重构我们理解世界的方式。</p>
 </aside>
+<footer class="image-credit">地球正射投影 · 概念动画 <span>地表、云层与夜光 · <a href="https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/">NASA Earth Observatory / Blue Marble</a></span></footer>
 
 
 

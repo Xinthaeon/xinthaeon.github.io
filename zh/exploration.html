@@ -60,6 +60,7 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <link rel="alternate" hreflang="en" href="../exploration.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh/exploration.html">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
 <script defer="" src="../language-switch.js"></script>
 
 
@@ -68,19 +69,22 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../_includes/planet-visual.css">
 <link rel="stylesheet" href="../_includes/research-platform.css">
 <link rel="stylesheet" href="../_includes/exploration-about.css">
+<link rel="stylesheet" href="../_includes/currents.css">
+<link rel="stylesheet" href="../_includes/observatory.css">
 </head>
 
 <body class="exploration-page fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">跳至主要内容</a>
 
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="site-brand" href="./">Xinthaeon <span>个人研究</span></a>
+    <a class="site-brand" href="./"><img src="../mark.svg" width="46" height="36" alt="">Xinthaeon</a>
     <nav class="site-nav" aria-label="主导航"><a href="./">首页</a>
       <a href="./research.html">研究</a>
       <a href="./pfea.html">PFEA</a>
       <a href="./exploration.html" aria-current="page">行星探测</a>
       <a href="./about.html">关于</a></nav>
     <nav class="language-nav" aria-label="语言">
+      <svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><ellipse cx="12" cy="12" rx="4.2" ry="9.5"></ellipse><path d="M3 9h18M3 15h18"></path></svg>
       <a lang="en" hreflang="en" aria-label="English" href="../exploration.html">EN</a>
       <span aria-hidden="true">/</span>
       <a lang="zh-CN" hreflang="zh-CN" aria-label="简体中文" href="../zh/exploration.html" aria-current="true">中文</a>
@@ -99,26 +103,41 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<header class="exploration-hero quarto-title-block">
-  <div>
-    <h1>行星与卫星探测</h1>
-    <p class="exploration-subtitle">从探测任务理解行星流体、海洋、大气与能量系统。</p>
-    <p class="exploration-meta"><span>资料核实于 2026 年 12 月 4 日</span><a href="#timeline">任务时间线</a></p>
+<header class="exploration-hero quarto-title-block" id="atlas">
+  <canvas class="atlas-sky" aria-hidden="true"></canvas>
+  <div class="atlas-stage">
+    <div class="atlas-copy">
+      <h1>行星与卫星探测</h1>
+      <p class="atlas-kicker">行星系统<span class="atlas-count"></span></p>
+      <p class="exploration-subtitle">从探测任务理解行星流体、海洋、大气与能量系统。</p>
+      <p class="exploration-meta">
+        <a href="#timeline">任务时间线 <svg viewbox="0 0 24 24" aria-hidden="true"><path d="M12 3V21M4 13l8 8 8-8"></path></svg></a>
+        <span>资料核实于 2026 年 12 月 4 日</span>
+      </p>
+    </div>
+    <figure class="exploration-plate figure">
+      <div class="atlas-image">
+        <img src="../exploration-jupiter.svg#zh" width="1100" height="800" fetchpriority="high" alt="木星和三颗冰卫星的示意图，从左至右为木卫二、木卫三与木卫四。" class="figure-img">
+      </div>
+      <figcaption>
+        <button type="button" hidden="" data-direction="-1" aria-label="上一颗行星"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"></path></svg></button>
+        <div aria-live="polite" aria-atomic="true">
+          <a href="#jupiter">木星系统</a>
+          <span>云带与冰卫星，大小及间距为示意。</span>
+        </div>
+        <button type="button" hidden="" data-direction="1" aria-label="下一颗行星"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5l7 7-7 7"></path></svg></button>
+      </figcaption>
+    </figure>
   </div>
-  <figure class="exploration-plate figure">
-    <img src="../exploration-jupiter.svg#zh" width="608" height="308" alt="木星及三颗冰卫星的原创线稿，从左至右为木卫二、木卫三与木卫四。" class="figure-img">
-    <figcaption><a href="#jupiter">木星系统</a><span>云带与冰卫星，大小及间距为示意。</span></figcaption>
-  </figure>
+  <nav class="system-index" aria-label="行星系统导航">
+    <a href="#earth"><i aria-hidden="true"></i><strong>地球</strong><small>地表水体</small></a>
+    <a href="#venus"><i aria-hidden="true"></i><strong>金星</strong><small>浓厚大气</small></a>
+    <a href="#mars"><i aria-hidden="true"></i><strong>火星</strong><small>古湖泊</small></a>
+    <a href="#jupiter" data-preview=""><i aria-hidden="true"></i><strong>木星</strong><small>深层急流与冰壳</small></a>
+    <a href="#saturn"><i aria-hidden="true"></i><strong>土星</strong><small>烃湖与羽流</small></a>
+  </nav>
 </header>
-
-<nav class="system-index" aria-label="行星系统导航">
-  <span>行星系统</span>
-  <a href="#earth"><strong>地球</strong><small>地表水体</small></a>
-  <a href="#venus"><strong>金星</strong><small>浓厚大气</small></a>
-  <a href="#mars"><strong>火星</strong><small>古湖泊</small></a>
-  <a href="#jupiter"><strong>木星</strong><small>深层急流与冰壳</small></a>
-  <a href="#saturn"><strong>土星</strong><small>烃湖与羽流</small></a>
-</nav>
+<script defer="" src="../exploration-atlas.js"></script>
 <section id="earth" class="level2 system-section">
 <h2 class="system-section anchored" data-anchor-id="earth">地球系统</h2>
 <div class="system-intro">

@@ -1,0 +1,387 @@
+/* Planetary exploration. The atlas is a progressive enhancement to a set
+   of ordinary section links and the server-rendered mission register. */
+.exploration-page .exploration-hero {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  display: block;
+  padding: var(--header-h) 0 0;
+  margin: 0;
+  color: #fff;
+  background:
+    radial-gradient(ellipse 35% 59% at 68% 39%, #265284a8, transparent 90%),
+    radial-gradient(ellipse 75% 67% at 104% 6%, #1435658f, transparent 80%),
+    linear-gradient(127deg, #071931 0%, #041024 50%, #051225 91%);
+}
+.exploration-page .atlas-sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mask-image: linear-gradient(#0006, black 26%, black 67%, transparent);
+}
+.exploration-page .atlas-stage {
+  width: var(--wrap);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 44% 56%;
+  align-items: center;
+  padding: clamp(1.25rem, 2.2vw, 2.65rem) 0 clamp(1.75rem, 2.65vw, 3.25rem);
+}
+.exploration-page .atlas-copy {
+  position: relative;
+  z-index: 1;
+  padding-block: 2.2rem;
+}
+.exploration-page .atlas-kicker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .8em;
+  margin: 0 0 clamp(1.2rem, 2vw, 2rem);
+  color: #c9e1ff;
+  font: 500 clamp(.71rem, .95vw, .92rem)/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.exploration-page .atlas-kicker::before {
+  content: "";
+  width: 2.4em;
+  height: 2px;
+  background: var(--sun);
+}
+.exploration-page .atlas-count:not(:empty)::before {
+  content: "/";
+  margin-right: .8em;
+  color: var(--sun);
+}
+.exploration-page .atlas-copy h1 {
+  max-width: 11ch;
+  margin: 0;
+  color: white;
+  font: 550 clamp(3.7rem, 6.86vw, 7.55rem)/1.02 var(--display);
+  letter-spacing: -.035em;
+  overflow-wrap: normal;
+}
+.exploration-page .exploration-subtitle {
+  margin-top: clamp(1.15rem, 1.7vw, 1.75rem);
+  color: #c5dcf7;
+  max-width: 35ch;
+  font: 400 clamp(1.12rem, 1.6vw, 1.8rem)/1.43 var(--display);
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+html:lang(zh) .exploration-page .atlas-copy h1 {
+  max-width: none;
+  font-size: clamp(2rem, 4.96vw, 5.3rem);
+  line-height: 1.28;
+  letter-spacing: -.01em;
+}
+html:lang(zh) .exploration-page .exploration-subtitle {
+  max-width: 17em;
+  line-height: 1.7;
+  letter-spacing: .02em;
+  text-wrap: balance;
+}
+.exploration-page .exploration-meta {
+  align-items: center;
+  gap: .35rem 1.25rem;
+  margin-top: clamp(1.5rem, 2.3vw, 2.6rem);
+}
+.exploration-page .exploration-meta span {
+  color: #afc3dd;
+  font-size: clamp(.76rem, .95vw, .91rem);
+}
+.exploration-page .exploration-meta a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: .95rem;
+  color: white;
+  border-bottom: 1px solid #eaf3fd66;
+  text-decoration: none;
+  font-size: 1rem;
+}
+.exploration-page .exploration-hero svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.exploration-page .exploration-meta a svg { color: var(--sun); }
+.exploration-page .exploration-hero a:hover { color: #ffb787; border-color: currentColor; }
+.exploration-page .exploration-hero :focus-visible { outline: 2px solid var(--sun); outline-offset: 2px; }
+
+/* The original plate uses named views for the individual worlds. */
+.exploration-page .exploration-plate {
+  width: 108%;
+  max-width: none;
+  justify-self: center;
+  align-self: center;
+  margin: 0;
+  background: none;
+}
+.exploration-page .atlas-image {
+  touch-action: pan-y pinch-zoom;
+  aspect-ratio: 11 / 8;
+  user-select: none;
+}
+.exploration-page .atlas-image img {
+  display: block;
+  width: 100%;
+  max-height: none;
+  height: auto;
+  margin: 0;
+  pointer-events: none;
+}
+.exploration-page .exploration-plate figcaption {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  margin: .15rem 0 0;
+  gap: clamp(.6rem, 1.35vw, 1.4rem);
+  color: #b6c9e2;
+  font-size: .82rem;
+}
+.exploration-page .exploration-plate figcaption div {
+  width: min(64%, 25rem);
+  text-align: center;
+}
+.exploration-page .exploration-plate figcaption a {
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration-color: #88a8ca;
+}
+.exploration-page .exploration-plate figcaption span {
+  display: block;
+  margin-top: .38rem;
+  text-wrap: balance;
+}
+.exploration-page .exploration-plate figcaption button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: white;
+  border-radius: 50%;
+  border: 1px solid #a9ccf180;
+  background: transparent;
+  transition: background .18s, color .18s;
+}
+.exploration-page .exploration-plate button[hidden] { display: none; }
+.exploration-page .exploration-plate button:is(:hover, :focus-visible) {
+  color: #0c2141;
+  background: #fff;
+}
+
+.exploration-page .system-index {
+  margin: auto;
+  width: var(--wrap);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  border: 0;
+  border-top: 1px solid #92b4df52;
+  background: none;
+}
+.exploration-page .system-index > a {
+  position: relative;
+  min-height: 0;
+  padding: clamp(1.25rem, 2.15vw, 2.55rem) .4rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  gap: .15rem clamp(.4rem, .9vw, .88rem);
+  align-content: center;
+  align-items: center;
+  border: 0;
+  text-decoration: none;
+  color: #eff5ff;
+}
+.exploration-page .system-index > a::after {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 2px;
+  background: var(--sun);
+  transform: scaleX(0);
+  transition: transform .26s ease-out;
+}
+.exploration-page .system-index > a:is([data-preview], :hover, :focus-visible)::after { transform: scaleX(1); }
+.exploration-page .system-index > a:is([data-preview], :hover, :focus-visible) {
+  background: linear-gradient(#8dbbf016, transparent);
+  color: white;
+  text-decoration: none;
+}
+.exploration-page .system-index strong { font: 600 clamp(1.04rem, 1.45vw, 1.5rem)/1.2 var(--display); }
+.exploration-page .system-index small { color: #aec6e3; font-size: clamp(.73rem, .94vw, .94rem); }
+.exploration-page :is(a[href$="#earth"], #earth) { --disc: url("../exploration-jupiter.svg#earth"); }
+.exploration-page :is(a[href$="#venus"], #venus) { --disc: url("../exploration-jupiter.svg#venus"); }
+.exploration-page :is(a[href$="#mars"], #mars) { --disc: url("../exploration-jupiter.svg#mars"); }
+.exploration-page :is(a[href$="#jupiter"], #jupiter) { --disc: url("../exploration-jupiter.svg#jupiter"); }
+.exploration-page :is(a[href$="#saturn"], #saturn) { --disc: url("../exploration-jupiter.svg#saturn"); --disc-size: 105%; }
+.exploration-page .system-index i {
+  display: block;
+  grid-row: 1 / 3;
+  width: clamp(2.65rem, 4.4vw, 4.7rem);
+  aspect-ratio: 1;
+  background: var(--disc) center / var(--disc-size, 136%) auto no-repeat;
+  transition: transform .32s ease-out;
+}
+.exploration-page .system-index a:is(:hover, :focus-visible) i { transform: scale(1.1); }
+
+/* Reading surface. Chapters and individual records both support direct links. */
+.exploration-page main section:is(.system-section, .exploration-reference, .mission-record) {
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+.exploration-page main > section:is(.system-section, .exploration-reference) {
+  display: grid;
+  width: var(--wrap);
+  margin: auto;
+  padding-block: clamp(3rem, 5vw, 5.8rem);
+  border-color: #cbd7e4;
+  gap: 1rem 4%;
+}
+.exploration-page main > section.system-section {
+  grid-template-columns: 16% 29% minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+}
+.exploration-page section.system-section::before {
+  content: "";
+  grid-column: 1;
+  grid-row: 1 / 3;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  width: 100%;
+  background: var(--disc) center / var(--disc-size, 142%) auto no-repeat;
+  filter: drop-shadow(.26rem .85rem .7rem #283e5c30);
+}
+.exploration-page section.system-section > h2,
+.exploration-page .system-intro { grid-column: 2; }
+.exploration-page section:is(.system-section, .exploration-reference) > h2 {
+  font-size: clamp(1.95rem, 3.15vw, 3.55rem);
+  font-weight: 550;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+html:lang(zh) .exploration-page section.system-section > h2 { letter-spacing: 0; }
+.exploration-page .system-intro p { font-size: clamp(.97rem, 1.12vw, 1.12rem); }
+.exploration-page .system-intro strong { color: #225786; font-weight: 600; }
+.exploration-page .mission-list {
+  grid-column: 3;
+  border-top: 1px solid #8fa6bf;
+}
+.exploration-page .mission-record summary { padding-block: clamp(1rem, 1.48vw, 1.55rem); }
+.exploration-page .mission-record summary h3 { flex-wrap: wrap; }
+.exploration-page .mission-name { font-weight: 560; letter-spacing: -.016em; overflow-wrap: anywhere; }
+.exploration-page .mission-status { font-family: var(--mono); color: #36546f; }
+.exploration-page .mission-status::before { border-radius: 50%; }
+.exploration-page .mission-status:is([data-status="active"], [data-status="cruise"])::before { background: #0f8775; }
+.exploration-page .mission-status[data-status="cruise"]::before { border-radius: 0; }
+.exploration-page .mission-record details[open] .mission-name { color: #18528f; }
+.exploration-page .mission-facts {
+  padding: 1.25rem;
+  background: #e7eef7;
+  border-left: 2px solid #7e9fbe;
+}
+.exploration-page .mission-facts div { min-width: 0; overflow-wrap: anywhere; }
+.exploration-page .mission-science dd { margin-top: .25rem; }
+.exploration-page .mission-citation { padding-top: .65rem; }
+.exploration-page .mission-citation a { font-weight: 550; }
+.exploration-page main > section.exploration-reference { grid-template-columns: 41% minmax(0, 1fr); }
+.exploration-page main > section.exploration-reference > p {
+  margin: 0;
+  max-width: 65ch;
+  color: var(--x-muted);
+  font-size: clamp(1rem, 1.25vw, 1.25rem);
+}
+.exploration-page main > #timeline {
+  grid-template-rows: auto 1fr;
+  border-top: 2px solid var(--x-ink);
+}
+.exploration-page main > #timeline > p { grid-column: 1; max-width: 40ch; }
+.exploration-page .mission-timeline { grid-column: 2; grid-row: 1 / span 2; }
+.exploration-page .mission-events { margin: 0; }
+.exploration-page .mission-events li:first-child { padding-top: 0; }
+.exploration-page .mission-events li > div::before { background: #2c608f; }
+.exploration-page .mission-events li:has(a:hover) > div::before { background: #e46b31; }
+.exploration-page .mission-events li > div::after { bottom: -2.08rem; }
+.exploration-page .mission-events a { font-size: 1.12rem; color: #173c63; text-decoration-color: #95adc6; }
+.exploration-page .mission-events li > div span { margin-top: .16rem; }
+.exploration-page .mission-events .event-year { color: #375b7f; }
+.exploration-page #sources { border-bottom: 0; }
+
+@media (max-width: 1380px) {
+  .exploration-page .exploration-plate figcaption span { min-height: 2.9em; }
+}
+@media (max-width: 1080px) {
+  .exploration-page .system-index > a { grid-template-columns: 100%; justify-items: center; }
+  .exploration-page .system-index i { width: 3rem; margin-bottom: .3rem; }
+  .exploration-page main > section.system-section { grid-template-columns: 13% 31% minmax(0, 1fr); }
+  .exploration-page .mission-record summary h3 { gap: .5rem; }
+}
+@media (max-width: 850px) {
+  .exploration-page .atlas-copy h1 { font-size: 7vw; }
+  .exploration-page .atlas-copy { padding-block: 1.4rem; }
+  .exploration-page .atlas-kicker { font-size: .66rem; }
+  .exploration-page .exploration-meta { flex-direction: column; align-items: flex-start; margin-top: .9rem; }
+  .exploration-page .system-index > a { padding-block: .95rem; }
+  .exploration-page .system-index small { font-size: .73rem; text-align: center; }
+  .exploration-page main > section.system-section { grid-template-columns: 41% minmax(0, 1fr); }
+  .exploration-page section.system-section::before { grid-row: 1; width: 5rem; }
+  .exploration-page section.system-section > h2 { grid-row: 2; grid-column: 1; }
+  .exploration-page .system-intro { grid-column: 1; grid-row: 3; }
+  .exploration-page main > section.system-section { grid-template-rows: auto auto 1fr; }
+  .exploration-page .mission-list { grid-column: 2; grid-row: 1 / 4; }
+  .exploration-page .mission-facts { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .exploration-page .exploration-hero {
+    background: radial-gradient(ellipse 75% 38% at 49% 61%, #164071, transparent),
+      linear-gradient(146deg, #071931 0%, #041024 75%);
+  }
+  .exploration-page .atlas-stage { grid-template-columns: minmax(0, 1fr); padding: 1.65rem 0 1.05rem; }
+  .exploration-page .atlas-copy { padding: 0; }
+  .exploration-page .atlas-kicker { margin-bottom: .84rem; }
+  .exploration-page .atlas-copy h1 { font-size: clamp(3.1rem, 13.5vw, 4.3rem); }
+  html:lang(zh) .exploration-page .atlas-copy h1 { font-size: clamp(2rem, 9.95vw, 3.5rem); }
+  .exploration-page .exploration-subtitle { margin-top: .76rem; font-size: clamp(1rem, 4.1vw, 1.15rem); }
+  .exploration-page .exploration-meta { margin-top: .52rem; flex-direction: row; align-items: center; column-gap: .7rem; }
+  .exploration-page .exploration-meta a { font-size: .88rem; gap: .4rem; }
+  .exploration-page .exploration-meta span { font-size: .72rem; }
+  .exploration-page .exploration-plate { max-width: 29rem; width: 106%; margin-top: .52rem; }
+  .exploration-page .exploration-plate figcaption { gap: .5rem; }
+  .exploration-page .exploration-plate figcaption div { width: min(60%, 16rem); }
+  .exploration-page .exploration-plate figcaption span { font-size: .74rem; margin-top: .35rem; }
+  .exploration-page .system-index { width: 94%; }
+  .exploration-page .system-index > a { padding: .8rem 0 .94rem; }
+  .exploration-page .system-index strong { font-size: clamp(.78rem, 3.35vw, .98rem); }
+  .exploration-page .system-index i { width: clamp(2.3rem, 10vw, 3.3rem); }
+  .exploration-page .system-index small { display: none; }
+  .exploration-page main > section.system-section {
+    grid-template-columns: clamp(4rem, 16vw, 6.5rem) minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    gap: 1.05rem 1.2rem;
+    padding-block: 2.2rem;
+  }
+  .exploration-page section.system-section::before { width: 100%; grid-row: 1; grid-column: 1; }
+  .exploration-page section.system-section > h2 { grid-row: 1; grid-column: 2; align-self: center; }
+  .exploration-page .system-intro { grid-row: 2; grid-column: 1 / -1; margin: 0; max-width: none; }
+  .exploration-page .mission-list { grid-row: 3; grid-column: 1 / -1; margin-top: .35rem; }
+  .exploration-page .mission-facts { padding: 1rem; }
+  .exploration-page main > section.exploration-reference { display: block; padding-block: 2.4rem; }
+  .exploration-page main > section.exploration-reference > p { margin-top: 1rem; }
+  .exploration-page .mission-events { margin-top: 1.8rem; }
+  .exploration-page .mission-events li { grid-template-columns: 4rem minmax(0, 1fr); gap: .4rem; }
+}
+@media (max-width: 370px) {
+  .exploration-page .atlas-kicker { letter-spacing: .065em; }
+  .exploration-page .exploration-meta span { flex-basis: 100%; }
+  .exploration-page .exploration-plate figcaption span { min-height: 4.35em; }
+  .exploration-page .mission-record summary { gap: .6rem; }
+}

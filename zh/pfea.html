@@ -60,6 +60,7 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <link rel="alternate" hreflang="en" href="../pfea.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh/pfea.html">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
 <script defer="" src="../language-switch.js"></script>
 
 
@@ -68,19 +69,22 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../_includes/planet-visual.css">
 <link rel="stylesheet" href="../_includes/research-platform.css">
 <link rel="stylesheet" href="../_includes/exploration-about.css">
+<link rel="stylesheet" href="../_includes/currents.css">
+<link rel="stylesheet" href="../_includes/observatory.css">
 </head>
 
 <body class="pfea-page fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">跳至主要内容</a>
 
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="site-brand" href="./">Xinthaeon <span>个人研究</span></a>
+    <a class="site-brand" href="./"><img src="../mark.svg" width="46" height="36" alt="">Xinthaeon</a>
     <nav class="site-nav" aria-label="主导航"><a href="./">首页</a>
       <a href="./research.html">研究</a>
       <a href="./pfea.html" aria-current="page">PFEA</a>
       <a href="./exploration.html">行星探测</a>
       <a href="./about.html">关于</a></nav>
     <nav class="language-nav" aria-label="语言">
+      <svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><ellipse cx="12" cy="12" rx="4.2" ry="9.5"></ellipse><path d="M3 9h18M3 15h18"></path></svg>
       <a lang="en" hreflang="en" aria-label="English" href="../pfea.html">EN</a>
       <span aria-hidden="true">/</span>
       <a lang="zh-CN" hreflang="zh-CN" aria-label="简体中文" href="../zh/pfea.html" aria-current="true">中文</a>
@@ -100,15 +104,29 @@ ul.task-list li input[type="checkbox"] {
 
 
 <header class="pfea-hero quarto-title-block" aria-labelledby="pfea-title">
+  <div class="pfea-frame">
   <div class="pfea-intro">
     <h1 id="pfea-title">PFEA</h1>
-    <p class="pfea-subtitle">行星流体能量学分析</p>
     <p class="pfea-discipline">科学计算 × 行星物理</p>
+    <p class="pfea-subtitle">行星流体能量学分析</p>
     <p class="pfea-manifesto">多少能量穿过流体边界，熵又在哪里产生？PFEA 从这两个问题出发，将热力学、观测和科学计算联系起来。</p>
-    <nav class="pfea-hero-links" aria-label="平台章节"><a href="#scientific-software">Python 与 MATLAB</a><a href="#interactive-laboratory">交互实验室</a></nav>
+    <nav class="pfea-hero-links" aria-label="平台章节">
+      <a href="#scientific-software">Python 与 MATLAB</a>
+      <a href="#interactive-laboratory">实验室规划</a>
+    </nav>
   </div>
-  <img class="pfea-diagram" src="../pfea-framework.svg#zh" width="472" height="330" alt="分层控制体示意图将热力学物性、能量与熵收支、收支闭合与路径可识别性联系起来，指向行星流体应用。">
+  <div class="pfea-field">
+    <canvas width="1300" height="940" role="img" aria-label="双层流体热交换示意图。橙色和蓝色分别表示较暖的上层与较冷的下层。"></canvas>
+    <img class="pfea-diagram" src="../pfea-framework.svg#zh" width="740" height="536" alt="分层控制体示意图将热力学物性、能量与熵收支、收支闭合与路径可识别性联系起来，指向行星流体应用。">
+    <fieldset class="pfea-views">
+      <legend class="visually-hidden">概念示意图</legend>
+      <label><input type="radio" name="pfea-view" value="layers" checked="">双层热交换示意</label>
+      <label><input type="radio" name="pfea-view" value="framework">科学框架</label>
+    </fieldset>
+  </div>
+  </div>
 </header>
+<script defer="" src="../pfea-field.js"></script>
 <div class="pfea-body">
 <nav class="pfea-index" aria-label="本页目录">
   <p>本页目录</p>
@@ -248,8 +266,8 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="anchored" data-anchor-id="scientific-libraries">同一物理框架，两套科学计算库</h3>
 <p>两套库计划采用同一组数学定义，统一物理单位、符号、通量正方向和控制体边界，并通过相同的解析解与验证基准核查两种语言的实现。</p>
 <div class="pfea-library-plan">
-<p><strong>Python</strong> — 已有本地原型。<a href="#two-layer-case">双层热交换算例</a>提供了第一个解析基准。</p>
-<p><strong>MATLAB</strong> — 等价实现列入后续计划。首项基准将以同一双层解析解为参照，核对各层能量、熵变化与收支残差。</p>
+<p><strong>Python</strong> <span class="pfea-status">已有本地原型。</span><a href="#two-layer-case">双层热交换算例</a>提供了第一个解析基准。</p>
+<p><strong>MATLAB</strong> <span class="pfea-status">等价实现列入后续计划。</span>首项基准将以同一双层解析解为参照，核对各层能量、熵变化与收支残差。</p>
 </div>
 </section>
 <section id="interactive-laboratory" class="level3">

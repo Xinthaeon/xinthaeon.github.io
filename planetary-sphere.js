@@ -12,8 +12,12 @@
   const ns = 'http://www.w3.org/2000/svg';
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const radius = 210, cx = 300, cy = 300;
-  const rad = Math.PI / 180, tilt = 0.18;
+  const rad = Math.PI / 180, tilt = 0.28;
   const paths = [];
+  const motion = document.querySelector(".scene-motion");
+  const separate = document.querySelector(".scene-layers");
+  let paused = false;
+  const still = () => paused || reduced.matches;
 
   function element(name, attrs, parent = svg) {
     const node = document.createElementNS(ns, name);
@@ -24,6 +28,7 @@
   const oceanColor = 'url(#earth-water)', landColor = 'url(#earth-continent)';
   // The latitude ticks intersect the limb of this tilted orthographic view.
   const latitudeScale = element('g', { class: 'planet-latitude-scale' });
+  const latitudeMarks = [];
   for (let latitude = -70; latitude <= 70; latitude += 5) {
     const y = -Math.sin(latitude * rad) / Math.cos(tilt);
     const x = Math.sqrt(1 - y * y);
@@ -36,6 +41,7 @@
     if (latitude === -30 || latitude === 0 || latitude === 30) {
       const node = element('text', { x: cx + x * (tickRadius + length + 4),
         y: cy + y * (tickRadius + length + 4) + 3, class: 'planet-latitude' }, latitudeScale);
+      latitudeMarks.push({node, x: Number(node.getAttribute('x'))+14, y:Number(node.getAttribute('y'))});
       node.textContent = Math.abs(latitude) + '°' + (latitude < 0 ? 'S' : latitude > 0 ? 'N' : '');
     }
   }
@@ -365,6 +371,9 @@
     'stroke-width': 1.2, 'vector-effect': 'non-scaling-stroke' }, geometryLayer);
   // Tracks and satellites share the same tilted orbital plane and depth.
   const defs = element('defs', {});
+  const halo = element('radialGradient', {id:'craft-halo'}, defs);
+  element('stop', {offset:0, 'stop-color':'#c7deff','stop-opacity':.51},halo);
+  element('stop', {offset:1, 'stop-color':'#bce4ff','stop-opacity':0},halo);
   const orbitMask = element('mask', { id: 'planet-orbit-clearance', maskUnits: 'userSpaceOnUse',
     x: 0, y: 0, width: 600, height: 600 }, defs);
   element('rect', { width: 600, height: 600, fill: '#fff' }, orbitMask);
@@ -379,30 +388,31 @@
       orbit.radius * Math.sin(angle) * Math.sin(orbit.inclination)];
   }
   const satellites = [
-    { radius: 247, inclination: 63 * rad, roll: -28 * rad, period: 70, phase: 0.35 },
-    { radius: 256, inclination: 54 * rad, roll: 48 * rad, period: 93, phase: 2.4 }
+    { radius: 280, inclination: 68 * rad, roll: -21 * rad, period: 70, phase: 3.05 },
+    { radius: 263, inclination: 59 * rad, roll: 42 * rad, period: 93, phase: -0.02 }
   ].map((orbit, index) => {
     // Beyond the limb a fine dashed track remains visible; the Earth occults
     // the far portion projected onto its disc.
     for (const back of [true, false]) {
       const points = samples(t => orbitPoint((back ? Math.PI : 0) + t * Math.PI, orbit), 120);
       const d = points.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(2)} ${y.toFixed(2)}`).join('');
-      const attrs = { d, fill: 'none', stroke: back ? '#8299ac' : '#344f67',
-        'stroke-width': back ? 0.8 : 1, 'stroke-dasharray': back ? '1.6 4.2' : 'none',
-        'stroke-opacity': back ? 0.75 : 0.77, 'stroke-linecap': 'round',
+      const attrs = { d, fill: 'none', stroke: back ? '#d9ebff' : '#f0f7ff',
+        'stroke-width': back ? .85 : .86, 'stroke-dasharray': back ? '1.6 4.2' : 'none',
+        'stroke-opacity': back ? 0.65 : 0.69, 'stroke-linecap': 'round',
         'vector-effect': 'non-scaling-stroke' };
       if (back) attrs.mask = 'url(#planet-orbit-clearance)';
-      else element('path', { ...attrs, stroke: '#edf5fa', 'stroke-width': 2.1, 'stroke-opacity': 0.51 }, orbitalLayer);
+      else element('path', { ...attrs, stroke: '#7ecaff', 'stroke-width': 3, 'stroke-opacity': 0.15 }, orbitalLayer);
       element('path', attrs, orbitalLayer);
     }
     const carrier = element('g', {}, orbitalLayer);
-    const node = element('g', { 'data-satellite': index + 1, stroke: '#233d55',
+    const node = element('g', { 'data-satellite': index + 1, stroke: '#cbe3fe',
       'stroke-width': 0.55, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, carrier);
     element('path', { d: 'M-2 0H2M0-1.6V-3.4', fill: 'none' }, node);
+    element('circle', {cx: 0, cy: 0, r: 6, fill: 'url(#craft-halo)',stroke:'none'}, node);
     const wing = index === 0 ? 8.4 : 6.4;
     for (const side of [-1, 1]) {
       const panel = element('g', { transform: `scale(${side} 1)` }, node);
-      element('path', { d: `M2.4 -2.05H${wing}v4.1H2.4Z`, fill: '#315978' }, panel);
+      element('path', { d: `M2.4 -2.05H${wing}v4.1H2.4Z`, fill: '#1e4a86' }, panel);
       const cell = (wing - 2.4) / 3;
       element('path', { d: `M${2.4 + cell} -1.8v3.6m${cell} -3.6v3.6M2.4 0H${wing}`,
         stroke: '#c5d9e8', 'stroke-width': 0.33 }, panel);
@@ -410,7 +420,7 @@
     element('path', { d: index === 0
       ? 'M-1.45-1.8H1.45V1.8H-1.45ZM-1.5-3.6Q0-2.1 1.5-3.6'
       : 'M-1.5-1.3 0-2.1 1.5-1.3 1.5 1.7 0 2.3 -1.5 1.7ZM-1-3.1H1',
-    fill: '#e9f0f4' }, node);
+    fill: '#ffba7f' }, node);
     element('path', { d: 'M-.8 1.6 .9 1.6 .9 2.65 -.8 2.65Z', fill: '#9d7845', 'stroke-width': .36 }, node);
     return { ...orbit, carrier, node };
   });
@@ -422,18 +432,18 @@
   ];
   const boats = [[-34, 27], [75, -28]].map(([lon, lat], i) => ({ lon, lat,
     period: 96 + i * 16, phase: i * 2,
-    wake: element('path', { fill: 'none', stroke: '#677C83', 'stroke-width': '0.65' }, shipLayer),
-    node: element('path', { fill: 'none', stroke: '#445D65', 'stroke-width': '0.86',
+    wake: element('path', { fill: 'none', stroke: '#d9eaff', 'stroke-width': '0.65' }, shipLayer),
+    node: element('path', { fill: 'none', stroke: '#f5f9ff', 'stroke-width': '0.86',
       'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, shipLayer) }));
   function shipPosition(seconds, boat) {
     const angle = seconds * 2 * Math.PI / boat.period + boat.phase;
     return [boat.lon + 4 * Math.cos(angle), boat.lat + 2 * Math.sin(angle)];
   }
   // Original conceptual fluid atlas; these are visual periods, not model data.
-  const sectionInk = '#4b667c';
-  const leaderInk = '#8097a8';
-  const flowInk = { air: '#405e72', ocean: '#285775' };
-  const exchangeInk = { momentum: '#253e58', heat: '#98522d', moisture: '#246b85' };
+  const sectionInk = '#b3e6ff';
+  const leaderInk = '#c6e5f8';
+  const flowInk = { air: '#f1f9ff', ocean: '#c0f3ff' };
+  const exchangeInk = { momentum: '#f1f7ff', heat: '#ffab63', moisture: '#65eaff' };
   function path(d, attrs, parent) {
     return element('path', { d, fill: 'none', stroke: sectionInk, 'stroke-width': 1,
       'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...attrs }, parent);
@@ -646,6 +656,41 @@
     [53, 20, 111], [95, -1, 96], [68, -15, 57], [93, -9, 26]], t))),
     airDetail, 'air', 'vertical', 43, 0.24, { opacity: 0.52, radius: 1.0 });
 
+  // Faint section contours suggest depth. Only the labelled paths above and
+  // below carry arrowheads; no speed or flux is inferred from line spacing.
+  function sectionTexture(parent, air) {
+    let seed = air ? 214 : 821;
+    const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const ring = (level, t) => {
+      const a = 2*Math.PI*t;
+      const width = (air ? 118 : 113) * Math.sqrt(1-level*level);
+      const x = width*Math.cos(a);
+      const r = width*Math.sin(a);
+      return [216+x, air ? 182-146*level + .061*r : 57+128*level + .18*r];
+    };
+    let strands = '', specks = '';
+    for (let i=0; i<48; i++) {
+      const level = (i+.2)/48;
+      const line = sample(t => {
+        const [x,y] = ring(level,t);
+        const wave = Math.sin(14*t + level*4) + .36*Math.cos(31*t-3*level);
+        return [x, y + wave*Math.sin(level*Math.PI)*3];
+      },72);
+      strands += trace(line);
+      for (let j=0; j<20; j++) {
+        const [x,y] = ring((i+random())/48,random());
+        specks += 'M'+x.toFixed(1)+' '+y.toFixed(1)+'h.25';
+      }
+    }
+    path(strands, {stroke:air?'#a4e4ff':'#53ceff','stroke-opacity':.29,'stroke-width':.48}, parent);
+    path(specks, {stroke:'#e8fbff','stroke-width':.86,'stroke-opacity':.53},parent);
+    const base = ring.bind(null,0);
+    path(trace(sample(base,128)), {stroke:air?'#ffe7c8':'#9af3ff','stroke-width':1.4},parent);
+  }
+  sectionTexture(airOutline,true);
+  sectionTexture(oceanOutline,false);
+
+
   // AIR–SEA: shared ports on internal flows, not disconnected SVG boundaries.
   // Air ends at stack y210; Ocean starts at y350. Only the exchange SVG overflows.
   const airPort = fn => t => { const [x, y] = airPoint(fn(t)); return [x, y - 210]; };
@@ -758,8 +803,8 @@
   function syncProgress() {
     progress.earth = phase(playhead, 0, timeline.earthEnd);
     progress.air = phase(playhead, timeline.earthEnd, timeline.airEnd);
-    progress.ocean = phase(playhead, timeline.airEnd, timeline.oceanEnd);
-    progress.exchange = phase(playhead, timeline.oceanEnd, timeline.end);
+    progress.ocean = phase(playhead, timeline.airEnd - 330, timeline.oceanEnd);
+    progress.exchange = phase(playhead, timeline.oceanEnd - 180, timeline.end);
     layout.style.setProperty('--earth-progress', progress.earth.toFixed(5));
     for (const name of ['air', 'ocean', 'exchange']) {
       hero.style.setProperty(`--${name}-progress`, progress[name].toFixed(5));
@@ -773,6 +818,7 @@
     state = next;
     hero.dataset.state = next;
     toggle.setAttribute('aria-expanded', String(targetOpen));
+    separate.setAttribute('aria-expanded', String(targetOpen));
     subsystems.setAttribute('aria-hidden', String(progress.air + progress.ocean + progress.exchange === 0));
   }
   function measureOrigins() {
@@ -791,62 +837,213 @@
   }
   function requestDirection(open) {
     targetOpen = open;
-    if (reduced.matches) playhead = open ? timeline.end : 0;
+    if (still()) playhead = open ? timeline.end : 0;
     syncProgress();
     if (progress.earth === 1 && originsDirty) measureOrigins();
-    if (reduced.matches) { render(elapsed / 1000); renderSystems(true); }
+    if (still()) { render(elapsed / 1000); renderSystems(true); }
     else update();
   }
   function open() { requestDirection(true); }
-  function close() { clearTimeout(hoverTimer); requestDirection(false); }
+  let pinned = false;
+  function close() { pinned = false; clearTimeout(hoverTimer); requestDirection(false); }
   hero.addEventListener('pointerenter', event => {
     if (event.pointerType !== 'mouse') return;
     hovering = true;
     clearTimeout(hoverTimer);
-    if (!reduced.matches && !suppressHover) hoverTimer = setTimeout(open, 140);
+    if (!still() && !suppressHover) hoverTimer = setTimeout(open, 140);
   });
   hero.addEventListener('pointerleave', event => {
     if (event.pointerType !== 'mouse') return;
     hovering = false;
     suppressHover = false;
     clearTimeout(hoverTimer);
-    hoverTimer = setTimeout(close, 200);
+    if (!pinned) hoverTimer = setTimeout(close, 200);
   });
-  toggle.addEventListener('click', () => {
+  function changeView() {
     clearTimeout(hoverTimer);
-    if (targetOpen) { suppressHover = hovering; close(); } else open();
+    if (targetOpen) { suppressHover = hovering; close(); }
+    else { pinned = true; open(); }
+  }
+  toggle.addEventListener('click', changeView);
+  separate.addEventListener('click', changeView);
+  motion.addEventListener('click', () => {
+    paused = !paused;
+    motion.setAttribute('aria-pressed', String(paused));
+    hero.classList.toggle('is-paused', paused);
+    update();
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !event.defaultPrevented && targetOpen
-        && (hovering || hero.contains(document.activeElement))) {
+        && (hovering || pinned || hero.contains(document.activeElement))) {
       event.preventDefault();
       suppressHover = hovering;
       close();
     }
   });
   hero.addEventListener('focusout', event => {
-    if (!hero.contains(event.relatedTarget) && !hovering) close();
+    if (!hero.contains(event.relatedTarget) && !hovering && !pinned) close();
   });
   syncProgress();
 
+  // Orthographic ray/sphere intersection, with the same tilt and meridian as
+  // project(). NASA Blue Marble composites are illustrative, never live weather.
+  // The vector globe remains functional if WebGL or the maps are unavailable.
+  function createGlobe() {
+    const canvas = toggle.querySelector('canvas');
+    const root = new URL('.', document.currentScript.src);
+    const gl = canvas.getContext('webgl', { alpha: true, antialias: false,
+      depth: false, preserveDrawingBuffer: false, premultipliedAlpha: false });
+    if (!gl) return null;
+    let program, orientation, drift, ready = false, longitude = 0, time = 0;
+    const vertex = `
+      attribute vec2 point;
+      varying vec2 pos;
+      void main() { pos=point; gl_Position=vec4(point,0.,1.); }`;
+    const fragment = `
+      precision highp float;
+      varying vec2 pos;
+      uniform sampler2D surface, clouds, lights;
+      uniform float angle, shift;
+      const float pi = 3.14159265;
+      const float tilt = ${tilt};
+      void main(){
+        vec2 p = pos * 1.125;
+        float d = length(p);
+        vec3 n = vec3(p, sqrt(max(0., 1.-d*d)));
+        vec3 sun = normalize(vec3(-.79,.62,.44));
+        float light = dot(n, sun);
+        float arc = clamp(.44+.7*light, .08, 1.);
+        vec3 blue = vec3(.16,.52,1.);
+        vec3 edge = mix(blue,vec3(.71,.92,1.),arc*arc);
+        if (d>1.) {
+          float h = (d-1.)*100.;
+          float glow = (.72*exp(-h*1.04)+.27*exp(-h*.28)) * (.28+.72*arc);
+          gl_FragColor = vec4(mix(edge,blue,smoothstep(0.,1.7,h)),glow);
+          return;
+        }
+        float lat = asin(clamp(n.y*cos(tilt) + n.z*sin(tilt), -1., 1.));
+        float lon = atan(n.x, n.z*cos(tilt) - n.y*sin(tilt)) - angle;
+        vec2 uv = vec2(.5 + lon/(2.*pi),.5-lat/pi);
+        vec3 land = texture2D(surface,uv).rgb;
+        float water = 1. - smoothstep(.04,.16,land.g*.7+land.r*.3);
+        vec3 ground = mix(land*.82+vec3(.018,.061,.106), vec3(.017,.13,.31)+.26*land, water);
+        vec2 cp = uv-vec2(shift,0.);
+        float c = texture2D(clouds,cp).r;
+        float relief = c - texture2D(clouds,cp+vec2(.00065,.0013)).r;
+        float shadow = texture2D(clouds,cp-vec2(.0018,.0024)).r;
+        float day = smoothstep(-.25,.79,light);
+        float sunlit = smoothstep(-.17,.32,light);
+        float spec = pow(max(0.,dot(n,normalize(sun+vec3(0.,0.,1.)))),44.);
+        ground += vec3(.41,.49,.52)*water*spec;
+        ground *= 1.-.48*shadow;
+        vec3 weather = vec3(.93,.98,1.)*(.92+.55*relief);
+        vec3 color = mix(ground,weather,clamp(c*1.18,0.,.97));
+        color *= .065+.44*sunlit+.58*day;
+        color += vec3(.006,.035,.094)+vec3(.015,.066,.125)*day;
+        float night = max(0.,texture2D(lights,uv).r-.105);
+        color += vec3(1.55,.86,.29)*night*(1.-sunlit)*(1.-c*.8);
+        float rim = 1.-n.z;
+        color += (vec3(.02,.17,.44)+vec3(.08,.25,.4)*arc)*pow(rim,2.);
+        color = mix(color,edge,clamp(pow(rim,7.)*(.41+.95*arc),0.,1.));
+        gl_FragColor = vec4(color,1.);
+      }`;
+    function shader(type, code) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, code);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s));
+      return s;
+    }
+    function renderGlobe(rotation, seconds) {
+      longitude = rotation; time = seconds;
+      if (!ready) return;
+      gl.uniform1f(orientation, (rotation % 360) * rad);
+      gl.uniform1f(drift, seconds / 720);
+      gl.drawArrays(gl.TRIANGLES,0,3);
+    }
+    function resize() {
+      const size = Math.min(1120, Math.round(canvas.clientWidth * Math.min(2, Math.max(1.35, devicePixelRatio))));
+      if (size < 1 || canvas.width === size) return;
+      canvas.width = canvas.height = size;
+      gl.viewport(0,0,size,size);
+      renderGlobe(longitude,time);
+    }
+    async function setup() {
+      const names = ['surface','clouds','lights'];
+      const maps = await Promise.all(names.map(async name => {
+        const img = new Image();
+        img.src = new URL('earth-'+name+'.webp', root);
+        await img.decode();
+        return img;
+      }));
+      program = gl.createProgram();
+      gl.attachShader(program,shader(gl.VERTEX_SHADER,vertex));
+      gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fragment));
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+      gl.useProgram(program);
+      gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+      const point = gl.getAttribLocation(program,'point');
+      gl.enableVertexAttribArray(point);
+      gl.vertexAttribPointer(point,2,gl.FLOAT,false,0,0);
+      maps.forEach((map,i) => {
+        gl.activeTexture(gl.TEXTURE0+i);
+        gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,map);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+        gl.generateMipmap(gl.TEXTURE_2D);
+        gl.uniform1i(gl.getUniformLocation(program,names[i]),i);
+      });
+      orientation = gl.getUniformLocation(program,'angle');
+      drift = gl.getUniformLocation(program,'shift');
+      resize();
+      ready = true;
+      renderGlobe(longitude,time);
+      toggle.classList.add('textured');
+    }
+    function start() { setup().catch(() => toggle.classList.remove('textured')); }
+    canvas.addEventListener('webglcontextlost', e => {
+      e.preventDefault(); ready = false; toggle.classList.remove('textured');
+    });
+    canvas.addEventListener('webglcontextrestored', start);
+    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
+    start();
+    return renderGlobe;
+  }
+  const projection = createGlobe();
+  let lastCoast = -Infinity;
+
   function render(seconds) {
-    const rotation = 18 + seconds * 360 / 82;
-    for (const feature of landforms) {
-      feature.node.setAttribute('d', visibleLand(feature.points, rotation));
+    const rotation = -121 + seconds * 360 / 134;
+    projection?.(rotation,seconds);
+    // Refresh the standby vector map at low cadence while the GPU is active.
+    if (!toggle.classList.contains('textured') || seconds-lastCoast >= .8) {
+      for (const feature of landforms) {
+        feature.node.setAttribute('d', visibleLand(feature.points, rotation));
+      }
+      lastCoast = seconds;
     }
     for (const item of paths) {
       item.node.setAttribute('d', drawSurface(item.points, rotation));
     }
+    const positions = [];
     satellites.forEach(satellite => {
       const angle = seconds * 2 * Math.PI / satellite.period + satellite.phase;
       const [x, y, z] = orbitPoint(angle, satellite);
+      positions.push([x,y]);
       const [nextX, nextY] = orbitPoint(angle + 0.005, satellite);
       const heading = Math.atan2(nextY - y, nextX - x) / rad;
       // Apply the mask outside the translated glyph, in the SVG's coordinates.
       if (z < 0) satellite.carrier.setAttribute('mask', 'url(#planet-orbit-clearance)');
       else satellite.carrier.removeAttribute('mask');
-      satellite.node.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${heading.toFixed(2)}) scale(1.9)`);
+      satellite.node.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${heading.toFixed(2)}) scale(2.1)`);
     });
+    for (const mark of latitudeMarks) {
+      const dist = Math.min(...positions.map(([x,y]) => Math.hypot(x-mark.x, y-mark.y)));
+      mark.node.style.opacity = phase(dist,35,52);
+    }
     boats.forEach(boat => {
       const [lon, lat] = shipPosition(seconds, boat);
       const [nextLon, nextLat] = shipPosition(seconds + 0.05, boat);
@@ -869,7 +1066,7 @@
   }
   let frame = 0, last = 0, elapsed = 0, previous = null, inView = true;
   function tick(now) {
-    if (!inView || document.hidden || reduced.matches) { frame = 0; previous = null; return; }
+    if (!inView || document.hidden || still()) { frame = 0; previous = null; return; }
     const delta = previous === null ? 0 : Math.min(now - previous, 100);
     elapsed += delta;
     previous = now;
@@ -882,15 +1079,15 @@
     }
     if (originsDirty && progress.earth === 1) measureOrigins();
     for (const name of ['air', 'ocean', 'exchange']) flowClocks[name] += delta * progress[name] / 1000;
-    if (now - last >= 100) { render(elapsed / 1000); last = now; }
+    if (now - last >= 46) { render(elapsed / 1000); last = now; }
     frame = requestAnimationFrame(tick);
   }
   function update() {
-    if (reduced.matches || document.hidden || !inView) {
+    if (still() || document.hidden || !inView) {
       if (frame) cancelAnimationFrame(frame);
       frame = 0;
       previous = null;
-      if (reduced.matches) {
+      if (still()) {
         clearTimeout(hoverTimer);
         playhead = targetOpen ? timeline.end : 0;
         syncProgress();

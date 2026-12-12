@@ -56,3 +56,12 @@
   window.addEventListener("hashchange", copyHash);
   window.addEventListener("pageshow", copyHash);
 })();
+
+// Keep the masthead legible as the light article moves underneath it.
+(() => {
+  const header = document.querySelector('.site-header');
+  const follow = () => header.classList.toggle('over-page', scrollY > 18);
+  follow();
+  addEventListener('scroll', follow, { passive: true });
+  addEventListener('pageshow', follow);
+})();

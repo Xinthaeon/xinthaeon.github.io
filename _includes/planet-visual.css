@@ -1,50 +1,265 @@
-/* Light atlas plate. Scale the existing reversible stage from its own column. */
-.home-page .planetary-hero {
-  --stage-size: clamp(375px, 32vw, 510px);
+/* Home. One sky for the masthead, ocean, sphere and foreground birds. */
+.home-page { --earth-progress: 0; }
+.home-hero {
+  --spread: min(86vw, 1440px);
+  --scene-h: clamp(700px, 100svh, min(72vw, 1080px));
+  isolation: isolate; position: relative; overflow: hidden; color: white;
+  display: grid; grid-template-columns: 49% 51%; align-items: center;
+  min-height: var(--scene-h); padding: var(--header-h) calc((100% - var(--spread))/2) calc(var(--scene-h)*.155);
+  background: #041937 url(../blue-hour.webp) 65% 50%/100% 100% no-repeat;
 }
-.home-page .planet-toggle {
-  width: min(91%, calc(var(--stage-size) + 4.1rem));
-  left: calc(50% - 24.5% * var(--earth-progress));
-  transform: translate(-50%, -50%) scale(calc(1 - .32 * var(--earth-progress)));
+.home-hero::before {
+  content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+  background: linear-gradient(0deg, #021127cf, transparent 15%),
+    linear-gradient(90deg,#03112861,transparent 72%),
+    radial-gradient(ellipse 55% 59% at 72% 45%, #447ec140, transparent 77%);
 }
-.planet-latitude-scale { opacity: calc(1 - .56 * var(--earth-progress, 0)); }
-.planet-latitude {
-  fill: #49647c;
-  font: 13px var(--x-mono);
-  paint-order: stroke;
-  stroke: var(--x-bg);
-  stroke-width: 2.4px;
-  stroke-linejoin: round;
+.home-hero::after {
+  content:""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg,#03153518,#04152b4a 40%,#021428b8);
+  opacity: var(--earth-progress); pointer-events: none;
 }
-.home-page .planet-life { opacity: calc(1 - .12 * var(--earth-progress, 0)); }
-.home-page .planetary-hero :is(.fluid-layer-label, .atlas-exchange-label) {
-  fill: #334f66;
-  font-size: 13px;
+.hero-copy { z-index: 1; min-width: 0; position: relative; }
+.hero-kicker, .scene-scroll, .atlas-caption { font: 500 clamp(.72rem,.88vw,.95rem)/1.4 var(--mono); letter-spacing: .15em; text-transform: uppercase; }
+.hero-kicker { margin: 0 0 clamp(1.35rem, 1.9vw, 2.1rem); color: #c6deff; display: flex; gap: 1rem; align-items: center; }
+.hero-kicker::before { content:""; width: 35px; height: 2px; background: var(--sun); }
+.hero-title {
+  margin: 0; color: transparent; background: url(../xinthaeon.svg) center / contain no-repeat;
+  width: 100%; aspect-ratio: 707 / 102; line-height: 1;
+  font-size: min(8vw,135px); white-space: nowrap; overflow: hidden;
 }
-.home-page .planetary-hero .atlas-system-name {
-  fill: #203b50;
-  font-size: 20px;
-  font-weight: 650;
+@media (forced-colors: active) { .hero-title { color: CanvasText; aspect-ratio: auto; background: none; } }
+.hero-copy .hero-topic {
+  font: 450 clamp(1.42rem,2.22vw,2.5rem)/1.25 var(--display); color: #fff;
+  letter-spacing: -.026em; margin: clamp(1.25rem,2vw,2.1rem) 0 .56rem; padding: 0; border: none;
 }
-.home-page .planetary-hero .atlas-flight { stroke: #617b90; }
-.home-page .gull-quills { stroke: #a6bac9; }
-.home-page .gull-trailing { --flight-x: 40%; --flight-y: 91%; --span: 25px; }
-.home-page .gull-inner { --flight-x: 48%; --flight-y: 20%; --span: 33px; }
-.home-page .gull-outer { --flight-x: 72%; --flight-y: 2%; --span: 23px; }
-.home-page .gull-leading { --flight-x: 95%; --flight-y: 10%; --span: 54px; --rise: -2.25rem; }
-@media (max-width: 900px) {
-  .home-page .planetary-hero { --stage-size: clamp(340px, 51vw, 440px); }
-  .home-page .gull-trailing { --flight-x: 9%; --flight-y: 78%; }
-  .home-page .gull-inner { --flight-x: 11%; --flight-y: 28%; }
-  .home-page .gull-outer { --flight-x: 70%; --flight-y: 5%; }
-  .home-page .gull-leading { --flight-x: 91%; --flight-y: 1%; --rise: -3px; }
+:lang(zh-CN) .hero-copy .hero-topic { font-size: clamp(1.5rem,2.45vw,2.7rem); letter-spacing: .06em; }
+.hero-position { font-size: clamp(1rem,1.28vw,1.4rem); color: #c9def8; margin: 0; line-height: 1.5; }
+.home-actions { display: flex; gap: 1rem; margin-top: clamp(1.65rem, 2.9vw, 3rem); }
+.home-actions a {
+  font: 600 clamp(.85rem,1vw,1.07rem)/1.25 var(--x-font); display: inline-flex; align-items: center;
+  gap: clamp(.85rem,1.65vw,1.85rem); text-decoration: none; border-radius: 5px;
+  min-height: clamp(48px,3.75vw,62px); padding: .65rem clamp(1rem,1.6vw,1.75rem);
+  transition: color .2s, border-color .2s, background .2s, transform .2s;
 }
-@media (max-width: 650px) {
-  .home-page .planet-toggle {
-    left: auto;
-    width: min(100%, 390px);
-    transform: scale(calc(1 - .26 * var(--earth-progress)));
+.home-actions .research-link { background: #f5faff; color: #0a2343; border: 1px solid #fff; }
+.home-actions .framework-link { color: white; border: 1px solid #c4deff94; background: #0b254666; backdrop-filter: blur(12px); }
+.home-actions a:hover { color: var(--midnight); background: #ffe0c7; border-color: #ffe0c7; transform: translateY(-2px); }
+.home-actions svg, .scene-dock svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.65; }
+.home-atlas { min-width: 0; }
+.planetary-hero {
+  position: relative;
+  width: 100%; height: min(calc(var(--scene-h) * .71),48vw, 805px);
+  color: #e7f7ff;
+}
+.planet-toggle {
+  display: block; position: absolute; isolation: isolate; border: 0; margin: 0; padding: 0;
+  border-radius: 50%; background: transparent; color: inherit; cursor: pointer; touch-action: manipulation;
+  width: min(106%,var(--scene-h)*.715); aspect-ratio: 1;
+  top: 49%; left: calc(55% - 35% * var(--earth-progress));
+  transform: translate(-50%,-50%) scale(calc(1 - .61*var(--earth-progress)));
+}
+.planetary-hero svg { display: block; width: 100%; height: auto; }
+#planetary-sphere { position: relative; overflow: visible; }
+.earth-disc {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  width: 85.598%; height: 85.598%; pointer-events: none; opacity: 0;
+}
+.planet-toggle.textured .earth-disc { opacity: 1; }
+.textured #planetary-sphere > circle, .textured .planet-coast, .textured .planet-geometry circle { display: none; }
+.textured .planet-geometry path { stroke: #c4e4ff; stroke-opacity: .115; }
+.planet-latitude-scale { opacity: calc(.92 - .92 * var(--earth-progress)); }
+.planet-latitude-scale line { stroke: #c6e7ff; }
+.planet-latitude { fill: #e6f5ff; font: 11px var(--mono); paint-order: stroke; stroke: #0b285689; stroke-width: 2px; }
+.planet-life { opacity: calc(1 - .37*var(--earth-progress)); }
+.planet-orbital-activity [data-satellite] { filter: drop-shadow(0px 1px 1px #051b38); }
+.planet-toggle:focus-visible { outline: 2px dashed #ffc59c; outline-offset: -3px; }
+.planetary-hero .atlas-flight {
+  position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  fill: #fff; stroke: #3a658e; stroke-width: .52; stroke-linejoin: round; stroke-linecap: round;
+}
+.gull-drift { position: absolute; inset: 0; animation: glide 14s ease-in-out alternate infinite; }
+.atlas-flight .flight-position {
+  position: absolute; left: var(--x); top: var(--y); width: var(--size); height: auto;
+  overflow: visible; transform: translateY(calc(-1.5rem * var(--air-progress,0))) rotate(var(--bank));
+}
+.gull-quills { fill: none; stroke: #b5d2ef; stroke-width: .7; }
+.gull-trailing { --size: 3.8%; --x: -17%; --y: 87%; --bank: -8deg; }
+.gull-inner { --size: 6.4%; --x: -10%; --y: 83%; --bank: 9deg; }
+.gull-outer { --size: 4.6%; --x: -1%; --y: 90%; --bank: -4deg; }
+.gull-leading { --size: 9.2%; --x: 5%; --y: 78%; --bank: -6deg; }
+.atlas-gull { transform-box: fill-box; transform-origin: center; animation: bank 4.7s ease-in-out alternate infinite; }
+.gull-leading .atlas-gull { animation-delay: -3s; }
+.gull-inner .atlas-gull { animation-delay: -1s; }
+@keyframes bank { to { transform: rotate(11deg) scaleY(.7); } }
+@keyframes glide { from { transform: translate(-1%,1%); } to { transform: translate(4%,-3%); } }
+.is-paused :is(.gull-drift,.atlas-gull) { animation-play-state: paused; }
+.planet-subsystems {
+  position: absolute; top: 51%; right: -5%; width: min(64%,var(--scene-h)*.44);
+  display: grid; grid-template-columns: minmax(0,1fr); transform: translateY(-50%); pointer-events: none;
+}
+.planetary-hero[data-state="RESTING"] .planet-subsystems { visibility: hidden; }
+.subsystem-atmosphere {
+  opacity: var(--air-progress, 0);
+  transform: translate(calc(var(--air-origin-x,0px)*(1 - var(--air-progress,0))),calc(var(--air-origin-y,0px)*(1 - var(--air-progress,0)))) scale(calc(.48 + .52*var(--air-progress,0))) rotate(calc(-9deg*(1 - var(--air-progress,0))));
+}
+.subsystem-ocean {
+  opacity: var(--ocean-progress,0);
+  transform: translate(calc(var(--ocean-origin-x,0px)*(1 - var(--ocean-progress,0))),calc(var(--ocean-origin-y,0px)*(1 - var(--ocean-progress,0)))) scale(calc(.6 + .4*var(--ocean-progress,0))) scaleY(calc(.55 + .45*var(--ocean-progress,0))) rotate(calc(5deg*(1 - var(--ocean-progress,0))));
+}
+.subsystem-exchange { position: relative; z-index: 1; opacity: var(--exchange-progress,0); overflow: visible; }
+.planet-subsystems .fluid-outline { filter: drop-shadow(0 0 10px #6cc8ff38); }
+.planet-subsystems text {
+  fill: #e2f6ff; font: 14px var(--x-font); paint-order: stroke;
+  stroke: #041933; stroke-width: 3px; stroke-linejoin: round;
+}
+.planet-subsystems .atlas-system-name { fill: #fff; font: 600 21px var(--display); }
+.planet-subsystems .atlas-exchange-label { fill: white; font-size: 15px; }
+.planet-subsystems .flow-direction { stroke-width: 1.5; }
+.scene-dock {
+  position: absolute; inset: auto 0 4.35%; width: var(--spread); margin: auto;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.scene-scroll { color: #f1f6ff; letter-spacing: .1em; display: inline-flex; align-items: center; gap: .95rem; text-decoration: none; min-height: 44px; }
+.scene-scroll:hover { color: #ffc08b; }
+.scene-scroll svg { width: 17px; height: 24px; }
+.scene-tools { display: flex; align-items: center; gap: .75rem; }
+.scene-dock button {
+  background: #081e3a75; border: 1px solid #daebff7a; color: #fff; backdrop-filter: blur(14px);
+  display: inline-flex; justify-content: center; align-items: center; min-height: 44px; gap: .7rem;
+  font: 500 .86rem/1.3 var(--x-font); border-radius: 30px; padding: .45rem 1.15rem;
+}
+.scene-dock button:hover { border-color: white; background: #12365c; }
+.scene-dock .scene-motion { width: 44px; padding: 0; }
+.scene-motion svg { stroke-width: 3; width: 17px; }
+.scene-motion svg path:last-child { fill: currentColor; stroke-width: 1; }
+.scene-layers[aria-expanded=false] span:last-child,.scene-layers[aria-expanded=true] span:first-of-type,
+.scene-motion[aria-pressed=false] path:last-child,.scene-motion[aria-pressed=true] path:first-child { display: none; }
+.atlas-caption { text-align: right; margin-right: .65rem; font-size: .72rem; letter-spacing: .1em; }
+.atlas-caption span { display: block; }
+.atlas-caption span + span { opacity: .8; margin-top: .15rem; font-size: .67rem; letter-spacing: .05em; }
+@media (prefers-reduced-motion: reduce) {
+  .scene-dock .scene-motion { display: none; }
+  .gull-drift,.atlas-gull { animation: none; }
+}
+@media (min-width: 851px) {
+  .hero-title { transform-origin: left center; transform: scale(calc(1 - .09*var(--earth-progress))); }
+}
+@media (851px <= width <= 1100px) {
+  .home-hero { --spread: 90vw; }
+  .home-actions { gap: .75rem; }
+  .home-actions a { padding: .65rem .85rem; gap: .7rem; }
+  .hero-position { font-size: .94rem; }
+  .planet-subsystems { right: -6%; }
+}
+@media (851px <= width <= 1200px) {
+  .gull-drift { left: 18%; top: 12%; }
+  .hero-copy .hero-topic { font-size: 2.17vw; }
+  .planet-toggle { left: calc(53% - 35%*var(--earth-progress)); }
+  .planet-subsystems { width: 67%; }
+  .planet-subsystems text { font-size: 15px; }
+}
+@media (max-width: 850px) {
+  .home-hero {
+    --spread: min(89vw,610px); --scene-h: auto;
+    min-height: 100svh; display: flex; flex-direction: column;
+    justify-content: center; padding: calc(var(--header-h) + clamp(2rem,5vh,4rem)) 0 1.6rem;
+    background-size: auto 104%; background-position: 72% top;
   }
-  .home-page .gull-leading { --span: 42px; --flight-y: 2%; }
-  .home-page .gull-inner { --span: 25px; }
+  .home-hero::before { background: linear-gradient(0deg,#011327a3,transparent 18%,#041b3c24 40%,#030d2694 88%); }
+  .hero-copy header { align-items: center; }
+  .hero-copy { width: var(--spread); text-align: center; }
+  .hero-title { width: min(100%,515px); margin-inline: auto; font-size: min(16vw,96px); }
+  .hero-kicker { justify-content: center; margin: 0 0 1.15rem; font-size: .69rem; letter-spacing: .12em; gap: .65rem; }
+  .hero-kicker::before,.hero-kicker::after { content:""; width: 19px; height: 1px; background: var(--sun); }
+  .hero-copy .hero-topic { font-size: clamp(1.02rem,5.05vw,1.65rem); margin: 1.2rem 0 .4rem; }
+  .hero-position { font-size: clamp(.81rem,3.55vw,1.05rem); text-wrap: balance; }
+  .home-actions { justify-content: center; gap: .65rem; margin-top: 1.3rem; }
+  .home-actions a { font-size: clamp(.73rem,3.22vw,.91rem); padding: .65rem clamp(.57rem,3vw,1rem); gap: clamp(.4rem,1.9vw,.9rem); min-height: 45px; }
+  .home-actions svg { width: 16px; }
+  .home-atlas { width: 100%; }
+  .planetary-hero { display: grid; height: auto; justify-items: center; margin: .35rem auto 1.4rem; width: min(98vw,540px); }
+  .planet-toggle {
+    position: relative; width: min(92%, max(335px,44svh)); left: auto; top: auto;
+    transform: scale(calc(1 - .43*var(--earth-progress)));
+    margin-block: calc(-3.5rem * var(--earth-progress));
+  }
+  .planet-subsystems {
+    position: relative; top: auto; right: auto; width: min(90%,360px); transform: none;
+    max-height: calc(580px * var(--earth-progress));
+  }
+  .planetary-hero .atlas-flight { height: min(90vw,max(335px,44svh)); }
+  .gull-drift { translate: 0 calc(-29%*var(--earth-progress)); }
+  .gull-trailing { --size: 5%; --x: 4%; --y: 79%; }
+  .gull-inner { --size: 10%; --x: 10%; --y: 72%; }
+  .gull-outer { --size: 6%; --x: 22%; --y: 84%; }
+  .gull-leading { --size: 12%; --x: 81%; --y: 76%; }
+  .scene-dock { position: relative; inset: auto; width: 90%; margin: .5rem auto 0; justify-content: center; }
+  .scene-scroll { display: none; }
+  .scene-tools { gap: .55rem; }
+  .scene-dock .scene-layers { padding: .35rem .85rem; font-size: .8rem; gap: .45rem; }
+  .atlas-caption { margin-right: .3rem; font-size: .68rem; }
+  .atlas-caption span + span { font-size: .61rem; }
+}
+@media (max-width: 365px) {
+  .home-actions a { white-space: nowrap; gap: .45rem; padding-inline: .55rem; }
+  .home-actions svg { width: 13px; }
+  .scene-tools { gap: .4rem; }
+  .atlas-caption { margin-right: 0; font-size: .61rem; }
+  .atlas-caption span + span { font-size: .55rem; }
+  .scene-dock .scene-layers { font-size: .75rem; padding: .35rem .68rem; }
+}
+
+/* From the horizon to the research notes. */
+.research-profile,.home-research,.image-credit { width: var(--wrap); margin-inline: auto; }
+.research-profile { padding-top: clamp(3.2rem,6vw,6.75rem); scroll-margin-top: var(--header-h); }
+.profile-text, .home-research { display: grid; grid-template-columns: 1.02fr .98fr; gap: min(8vw,140px); }
+.profile-text p { margin: 0; color: var(--x-muted); font-size: clamp(1rem,1.25vw,1.28rem); line-height: 1.72; }
+.profile-text p:first-child {
+  font: 500 clamp(1.5rem,2.26vw,2.4rem)/1.24 var(--display);
+  color: var(--x-ink); letter-spacing: -.028em; text-wrap: pretty;
+}
+:lang(zh-CN) .profile-text p:first-child { letter-spacing: .01em; line-height: 1.52; }
+.discipline-rail {
+  display: grid; grid-template-columns: repeat(3,1fr); list-style: none;
+  margin: clamp(2rem,4vw,4.5rem) 0 0; padding: 0;
+  border-block: 1px solid #abbfd6;
+}
+.discipline-rail li + li { border-left: 1px solid #abbfd6; }
+.discipline-rail a {
+  display: flex; align-items: center; gap: clamp(.5rem,1.25vw,1.5rem); height: 100%;
+  text-decoration: none; color: var(--x-ink); font: 500 clamp(1rem,1.38vw,1.52rem)/1.3 var(--display);
+  padding: clamp(1.4rem,2.5vw,2.6rem) clamp(1rem,1.9vw,2.1rem);
+  transition: background .2s;
+}
+.discipline-rail a:hover { background: #e6effc; }
+.discipline-rail a::after, .about-routes dt a::after { content: "↗"; color: #2d5e98; margin-left: auto; font: 1.32rem/1 Arial,sans-serif; }
+.discipline-rail svg { stroke: #1457bc; fill: none; stroke-width: 1.4; flex: none; }
+.home-research { padding-block: clamp(3.25rem,5vw,5.5rem); }
+.home-research h2 { margin: 0 0 1.35rem; border: 0; font: 550 clamp(1.8rem,2.55vw,2.9rem)/1.2 var(--display); }
+.home-research ul { display: grid; gap: .43rem; margin: 0; padding: 0; list-style: none; counter-reset: interests; }
+.home-research li { counter-increment: interests; display: flex; gap: 1.25rem; line-height: 1.62; }
+.home-research li::before { content: counter(interests,decimal-leading-zero); color: #205fb2; font: .8rem/2 var(--mono); }
+.home-research p { line-height: 1.8; font-size: clamp(1.05rem,1.35vw,1.47rem); color: var(--x-muted); max-width: 51ch; }
+.personal-motto {
+  width: 100%; padding: clamp(4.5rem,7vw,8rem) 6vw; text-align: center; isolation: isolate;
+  background: #edf3fc url(../wave.svg) center bottom / 100% 100% no-repeat;
+  border-top: 1px solid #d4dfec;
+}
+.personal-motto p { color: #122947; margin: 0; font: italic 400 clamp(1.6rem,3.15vw,3.5rem)/1.3 Georgia,serif; letter-spacing: -.038em; }
+.motto-line { display: block; text-wrap: balance; }
+.motto-line:first-child { color: #275996; }
+.personal-motto .motto-translation { font: 400 1.06rem/1.8 var(--x-font); letter-spacing: 0; margin-top: 1.2rem; }
+.image-credit { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 2rem; padding-block: 1.6rem; color: #50667f; font-size: .8rem; }
+@media (max-width: 850px) {
+  .profile-text,.home-research { grid-template-columns: 1fr; gap: 1.5rem; }
+  .home-research { gap: 2.25rem; }
+  .home-research h2 { margin-bottom: 1rem; }
+  .home-research p { max-width: none; margin-bottom: 0; }
+  .discipline-rail { display: block; }
+  .discipline-rail li + li { border: 0; border-top: 1px solid #c6d4e6; }
+  .discipline-rail a { gap: 1rem; padding: 1.15rem .1rem; font-size: 1.1rem; }
+  .discipline-rail svg { width: 28px; height: 25px; }
+  .home-research li { gap: .85rem; font-size: .95rem; }
+  .personal-motto { background-size: 100% 55%; }
 }

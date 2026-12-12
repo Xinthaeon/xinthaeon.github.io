@@ -60,6 +60,7 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <link rel="alternate" hreflang="en" href="../research.html">
 <link rel="alternate" hreflang="zh-CN" href="../zh/research.html">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
 <script defer="" src="../language-switch.js"></script>
 
 
@@ -68,19 +69,22 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../_includes/planet-visual.css">
 <link rel="stylesheet" href="../_includes/research-platform.css">
 <link rel="stylesheet" href="../_includes/exploration-about.css">
+<link rel="stylesheet" href="../_includes/currents.css">
+<link rel="stylesheet" href="../_includes/observatory.css">
 </head>
 
 <body class="research-page fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">跳至主要内容</a>
 
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="site-brand" href="./">Xinthaeon <span>个人研究</span></a>
+    <a class="site-brand" href="./"><img src="../mark.svg" width="46" height="36" alt="">Xinthaeon</a>
     <nav class="site-nav" aria-label="主导航"><a href="./">首页</a>
       <a href="./research.html" aria-current="page">研究</a>
       <a href="./pfea.html">PFEA</a>
       <a href="./exploration.html">行星探测</a>
       <a href="./about.html">关于</a></nav>
     <nav class="language-nav" aria-label="语言">
+      <svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><ellipse cx="12" cy="12" rx="4.2" ry="9.5"></ellipse><path d="M3 9h18M3 15h18"></path></svg>
       <a lang="en" hreflang="en" aria-label="English" href="../research.html">EN</a>
       <span aria-hidden="true">/</span>
       <a lang="zh-CN" hreflang="zh-CN" aria-label="简体中文" href="../zh/research.html" aria-current="true">中文</a>
@@ -100,9 +104,22 @@ ul.task-list li input[type="checkbox"] {
 
 
 <header id="title-block-header" class="research-hero quarto-title-block">
-  <div><h1>研究</h1><p class="research-focus">气候变化与海洋能量学</p></div>
-  <p class="research-lead">气候变化如何重新分配海洋中的能量？我从层结与水团结构入手，研究能量如何跨越海气界面，并进一步思考这一问题在其他行星流体环境中会如何变化。</p>
+  <div class="current-field" aria-hidden="true">
+    <canvas class="current-lines"></canvas><canvas class="current-tracers"></canvas>
+  </div>
+  <div class="research-copy">
+    <h1>研究</h1>
+    <p class="research-focus">气候变化与海洋能量学</p>
+    <p class="research-lead">气候变化如何重新分配海洋中的能量？我从层结与水团结构入手，研究能量如何跨越海气界面，并进一步思考这一问题在其他行星流体环境中会如何变化。</p>
+  </div>
+  <div class="current-caption" hidden="">
+    <span>海流运动示意图</span>
+    <button type="button" aria-label="暂停海流动画" data-pause="暂停海流动画" data-play="播放海流动画">
+      <svg viewbox="0 0 16 16" aria-hidden="true"><path class="current-pause" d="M4 2h3v12H4zm5 0h3v12H9z"></path><path class="current-play" d="M4 2l10 6-10 6z"></path></svg>
+    </button>
+  </div>
 </header>
+<script defer="" src="../currents.js"></script>
 
 <nav class="research-path" aria-label="研究方向">
   <ol>

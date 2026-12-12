@@ -39,7 +39,7 @@
     "href": "zh/pfea.html",
     "title": "PFEA",
     "section": "",
-    "text": "行星流体能量学分析\n    科学计算 × 行星物理\n    多少能量穿过流体边界，熵又在哪里产生？PFEA 从这两个问题出发，将热力学、观测和科学计算联系起来。\n    Python 与 MATLAB交互实验室"
+    "text": "科学计算 × 行星物理\n    行星流体能量学分析\n    多少能量穿过流体边界，熵又在哪里产生？PFEA 从这两个问题出发，将热力学、观测和科学计算联系起来。\n    \n      Python 与 MATLAB\n      实验室规划\n    \n  \n  \n    \n    \n    \n      概念示意图\n      双层热交换示意\n      科学框架"
   },
   {
     "objectID": "zh/pfea.html#scientific-foundations",
@@ -67,7 +67,7 @@
     "href": "zh/pfea.html#scientific-software",
     "title": "PFEA",
     "section": "04 科学软件",
-    "text": "04 科学软件\n\n同一物理框架，两套科学计算库\n两套库计划采用同一组数学定义，统一物理单位、符号、通量正方向和控制体边界，并通过相同的解析解与验证基准核查两种语言的实现。\n\nPython — 已有本地原型。双层热交换算例提供了第一个解析基准。\nMATLAB — 等价实现列入后续计划。首项基准将以同一双层解析解为参照，核对各层能量、熵变化与收支残差。\n\n\n\nPFEA 交互实验室\n实验室计划首先接入双层热交换解析算例，让读者对照一层失去的能量、另一层获得的能量，以及整个系统的熵变化。\n\n\n规划中的软件文档\n文档按以下六个主题组织。\n\n\n入门指南\n\n介绍所需输入和计算约定，并说明如何复现第一个收支算例。\n\nAPI 参考\n\n接口发布后，说明调用约定、单位和输出。\n\n数学定义\n\n给出能量储库、通量符号、参考态与残差的定义。\n\n验证算例\n\n记录各算例的假设，并提供独立对照。\n\n使用文档\n\n说明如何选取控制体、解读诊断结果。\n\n源代码\n\n源码仓库及其许可证信息经核实后，在此列出。"
+    "text": "04 科学软件\n\n同一物理框架，两套科学计算库\n两套库计划采用同一组数学定义，统一物理单位、符号、通量正方向和控制体边界，并通过相同的解析解与验证基准核查两种语言的实现。\n\nPython 已有本地原型。双层热交换算例提供了第一个解析基准。\nMATLAB 等价实现列入后续计划。首项基准将以同一双层解析解为参照，核对各层能量、熵变化与收支残差。\n\n\n\nPFEA 交互实验室\n实验室计划首先接入双层热交换解析算例，让读者对照一层失去的能量、另一层获得的能量，以及整个系统的熵变化。\n\n\n规划中的软件文档\n文档按以下六个主题组织。\n\n\n入门指南\n\n介绍所需输入和计算约定，并说明如何复现第一个收支算例。\n\nAPI 参考\n\n接口发布后，说明调用约定、单位和输出。\n\n数学定义\n\n给出能量储库、通量符号、参考态与残差的定义。\n\n验证算例\n\n记录各算例的假设，并提供独立对照。\n\n使用文档\n\n说明如何选取控制体、解读诊断结果。\n\n源代码\n\n源码仓库及其许可证信息经核实后，在此列出。"
   },
   {
     "objectID": "zh/pfea.html#research-development",
@@ -81,7 +81,7 @@
     "href": "zh/index.html",
     "title": "Xinthaeon",
     "section": "",
-    "text": "从海洋动力学到行星流体能量学。\n\n我的研究关注气候变化如何影响海洋层结、水团结构及机械能的重新分配。\n我致力于理解能量如何在海洋及海气耦合系统中储存、输运和转换，并进一步探索适用于行星流体系统的统一能量学框架。\n\n  研究概览\n  PFEA 研究框架\n\n\n\n\n  \n    \n      \n        \n        \n          \n          \n          \n        \n        \n          \n          \n        \n        \n          \n        \n        \n          \n          \n        \n        \n          \n          \n          \n          \n        \n        \n          \n        \n      \n    \n  \n  \n    \n      \n        \n        \n      \n    \n    \n    \n      \n        \n        \n      \n        \n      \n    \n  \n  \n    \n      \n        \n          \n            \n            \n          \n          \n            \n            \n          \n        \n        \n      \n      \n      \n      \n    \n  \n\n地球系统正射投影 · 概念示意"
+    "text": "物理海洋学\n  从海洋动力学到行星流体能量学。\n\n\n  研究概览\n  PFEA 研究框架\n\n\n\n\n  \n    \n    \n      \n        \n        \n          \n          \n          \n        \n        \n          \n          \n        \n        \n          \n        \n        \n          \n          \n        \n        \n          \n          \n          \n          \n        \n        \n          \n        \n      \n    \n  \n  \n    \n      \n        \n        \n      \n    \n    \n    \n      \n        \n        \n      \n        \n      \n    \n  \n  \n    \n      \n        \n          \n            \n            \n          \n          \n            \n            \n          \n        \n        \n      \n      \n      \n      \n    \n  \n\n\n\n  向下探索\n  \n    地球系统概念示意\n    \n      \n      海气分解还原地球"
   },
   {
     "objectID": "zh/index.html#research-interests",
@@ -102,7 +102,7 @@
     "href": "exploration.html",
     "title": "Planetary Exploration",
     "section": "",
-    "text": "Exploring planetary fluids, oceans, atmospheres, and energy systems.\n    Sources checked 4 December 2026Mission timeline\n  \n  \n    \n    Jupiter systemCloud bands and icy moons. Sizes and distances are schematic."
+    "text": "Planetary systems\n      Exploring planetary fluids, oceans, atmospheres, and energy systems.\n      \n        Mission timeline \n        Sources checked 4 December 2026\n      \n    \n    \n      \n        \n      \n      \n        \n        \n          Jupiter system\n          Cloud bands and icy moons. Sizes and distances are schematic.\n        \n        \n      \n    \n  \n  \n    EarthSurface waters\n    VenusDense atmosphere\n    MarsAncient lakes\n    JupiterDeep jets and ice\n    SaturnLakes and plumes"
   },
   {
     "objectID": "exploration.html#earth",
@@ -200,7 +200,7 @@
     "href": "index.html",
     "title": "Xinthaeon",
     "section": "",
-    "text": "From ocean dynamics to planetary fluid energetics.\n\nMy research explores how climate change influences ocean stratification, water-mass structure, and the redistribution of mechanical energy.\nI investigate how energy is stored, transported, and transformed across oceanic and coupled atmosphere–ocean systems, with a broader interest in developing a unified energetic framework for planetary fluids.\n\n  Research overview\n  PFEA framework\n\n\n\n\n  \n    \n      \n        \n        \n          \n          \n          \n        \n        \n          \n          \n        \n        \n          \n        \n        \n          \n          \n        \n        \n          \n          \n          \n          \n        \n        \n          \n        \n      \n    \n  \n  \n    \n      \n        \n        \n      \n    \n    \n    \n      \n        \n        \n      \n        \n      \n    \n  \n  \n    \n      \n        \n          \n            \n            \n          \n          \n            \n            \n          \n        \n        \n      \n      \n      \n      \n    \n  \n\nEarth systemOrthographic projection · Conceptual view"
+    "text": "Physical Oceanography\n  From ocean dynamics to planetary fluid energetics.\n\n\n  Research overview\n  PFEA framework\n\n\n\n\n  \n    \n    \n      \n        \n        \n          \n          \n          \n        \n        \n          \n          \n        \n        \n          \n        \n        \n          \n          \n        \n        \n          \n          \n          \n          \n        \n        \n          \n        \n      \n    \n  \n  \n    \n      \n        \n        \n      \n    \n    \n    \n      \n        \n        \n      \n        \n      \n    \n  \n  \n    \n      \n        \n          \n            \n            \n          \n          \n            \n            \n          \n        \n        \n      \n      \n      \n      \n    \n  \n\n\n\n  Scroll to explore\n  \n    Earth systemConceptual view\n    \n      \n      Air–sea layersRestore Earth"
   },
   {
     "objectID": "index.html#research-interests",
@@ -221,7 +221,7 @@
     "href": "pfea.html",
     "title": "PFEA",
     "section": "",
-    "text": "Planetary Fluid Energetics Analysis\n    Scientific Computing × Planetary Physics\n    How much energy crosses a fluid boundary, and where is entropy produced? PFEA uses these questions to connect thermodynamics, observations, and scientific computation.\n    Python & MATLABInteractive laboratory"
+    "text": "Scientific Computing × Planetary Physics\n    Planetary Fluid Energetics Analysis\n    How much energy crosses a fluid boundary, and where is entropy produced? PFEA uses these questions to connect thermodynamics, observations, and scientific computation.\n    \n      Python & MATLAB\n      Laboratory plans\n    \n  \n  \n    \n    \n    \n      Conceptual illustrations\n      Heat exchange sketch\n      Framework"
   },
   {
     "objectID": "pfea.html#scientific-foundations",
@@ -249,7 +249,7 @@
     "href": "pfea.html#scientific-software",
     "title": "PFEA",
     "section": "04 Scientific Software",
-    "text": "04 Scientific Software\n\nOne Physical Framework, Two Scientific Libraries\nThe two libraries are intended to implement the same mathematical definitions. Physical units, symbols, flux signs, and control-volume boundaries will be specified together. Both languages will use the same analytical solutions and verification benchmarks.\n\nPython — Local prototype. The existing two-layer heat-exchange case provides the first analytical benchmark.\nMATLAB — Planned equivalent implementation. Its first benchmark will compare layer energies, entropy changes, and budget residuals against the same two-layer solution.\n\n\n\nPFEA Interactive Laboratory\nThe first planned laboratory case is analytical heat exchange between two layers. The proposed view would let a reader follow the energy lost by one layer, the gain in the other, and the change in their combined entropy.\n\n\nPlanned documentation\nThe documentation is organised around six topics.\n\n\nGetting Started\n\nInputs, conventions, and a first reproducible budget.\n\nAPI Reference\n\nCalling conventions, units, and outputs once interfaces are released.\n\nMathematical Definitions\n\nReservoirs, flux signs, reference states, and residuals.\n\nVerification Examples\n\nDocumented cases with assumptions and an independent comparison.\n\nDocumentation\n\nGuides to choosing a control volume and interpreting diagnostics.\n\nSource Code\n\nThe public repository and its license once their details are confirmed."
+    "text": "04 Scientific Software\n\nOne Physical Framework, Two Scientific Libraries\nThe two libraries are intended to implement the same mathematical definitions. Physical units, symbols, flux signs, and control-volume boundaries will be specified together. Both languages will use the same analytical solutions and verification benchmarks.\n\nPython Local prototype. The existing two-layer heat-exchange case provides the first analytical benchmark.\nMATLAB Planned equivalent implementation. Its first benchmark will compare layer energies, entropy changes, and budget residuals against the same two-layer solution.\n\n\n\nPFEA Interactive Laboratory\nThe first planned laboratory case is analytical heat exchange between two layers. The proposed view would let a reader follow the energy lost by one layer, the gain in the other, and the change in their combined entropy.\n\n\nPlanned documentation\nThe documentation is organised around six topics.\n\n\nGetting Started\n\nInputs, conventions, and a first reproducible budget.\n\nAPI Reference\n\nCalling conventions, units, and outputs once interfaces are released.\n\nMathematical Definitions\n\nReservoirs, flux signs, reference states, and residuals.\n\nVerification Examples\n\nDocumented cases with assumptions and an independent comparison.\n\nDocumentation\n\nGuides to choosing a control volume and interpreting diagnostics.\n\nSource Code\n\nThe public repository and its license once their details are confirmed."
   },
   {
     "objectID": "pfea.html#research-development",
@@ -333,7 +333,7 @@
     "href": "zh/exploration.html",
     "title": "行星与卫星探测",
     "section": "",
-    "text": "从探测任务理解行星流体、海洋、大气与能量系统。\n    资料核实于 2026 年 12 月 4 日任务时间线\n  \n  \n    \n    木星系统云带与冰卫星，大小及间距为示意。"
+    "text": "行星系统\n      从探测任务理解行星流体、海洋、大气与能量系统。\n      \n        任务时间线 \n        资料核实于 2026 年 12 月 4 日\n      \n    \n    \n      \n        \n      \n      \n        \n        \n          木星系统\n          云带与冰卫星，大小及间距为示意。\n        \n        \n      \n    \n  \n  \n    地球地表水体\n    金星浓厚大气\n    火星古湖泊\n    木星深层急流与冰壳\n    土星烃湖与羽流"
   },
   {
     "objectID": "zh/exploration.html#earth",

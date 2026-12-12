@@ -440,12 +440,10 @@
     return [boat.lon + 4 * Math.cos(angle), boat.lat + 2 * Math.sin(angle)];
   }
   // Original conceptual fluid atlas; these are visual periods, not model data.
-  const sectionInk = '#b3e6ff';
-  const leaderInk = '#c6e5f8';
-  const flowInk = { air: '#f1f9ff', ocean: '#c0f3ff' };
-  const exchangeInk = { momentum: '#f1f7ff', heat: '#ffab63', moisture: '#65eaff' };
+  const flowInk = { air: '#f1f9ff', ocean: '#a7f6ff' };
+  const exchangeInk = { momentum: '#eaf5ff', heat: '#ffad70', moisture: '#62e6ff' };
   function path(d, attrs, parent) {
-    return element('path', { d, fill: 'none', stroke: sectionInk, 'stroke-width': 1,
+    return element('path', { d, fill: 'none', stroke: 'currentColor', 'stroke-width': 1,
       'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...attrs }, parent);
   }
   const chineseLabels = {
@@ -454,9 +452,9 @@
     'Surface': '表层',
     'Thermocline': '温跃层',
     'Deep ocean': '深海',
-    'Upper layer': '高层大气',
-    'Middle layer': '中层大气',
-    'Lower layer': '低层大气',
+    'Upper': '高层大气',
+    'Middle': '中层大气',
+    'Lower': '低层大气',
     'Wind stress': '风应力',
     'Heat': '热量',
     'Moisture': '水分'
@@ -470,29 +468,13 @@
     node.textContent = useChineseLabels ? (chineseLabels[text] ?? text) : text;
     return node;
   }
-  const airOutline = element('g', { class: 'fluid-outline' }, airSvg);
-  const airDetail = element('g', { class: 'fluid-detail' }, airSvg);
-  const oceanOutline = element('g', { class: 'fluid-outline' }, oceanSvg);
-  const oceanDetail = element('g', { class: 'fluid-detail' }, oceanSvg);
-  const oceanDefs = element('defs', {}, oceanSvg);
-  const oceanClip = element('clipPath', { id: 'atlas-ocean-volume',
-    clipPathUnits: 'userSpaceOnUse' }, oceanDefs);
-  const oceanInterior = element('g', { class: 'ocean-interior',
-    'clip-path': 'url(#atlas-ocean-volume)' }, oceanDetail);
   const exchangeLayer = element('g', { class: 'atlas-exchange' }, exchangeSvg);
   const atlasRoutes = [];
   const channels = {};
-
-  function curve3(controls, t) {
-    const u = 1 - t;
-    return [0, 1, 2].map(i => u ** 3 * controls[0][i] + 3 * u * u * t * controls[1][i]
-      + 3 * u * t * t * controls[2][i] + t ** 3 * controls[3][i]);
-  }
   function trace(points) {
     return points.map(([x, y], i) => (i ? 'L' : 'M') + x.toFixed(2) + ' ' + y.toFixed(2)).join('');
   }
-  function measureRoute(item, seconds = 0) {
-    item.points = item.shape(seconds);
+  function measureRoute(item) {
     item.lengths = [0];
     for (let i = 1; i < item.points.length; i++) {
       const a = item.points[i - 1], b = item.points[i];
@@ -512,7 +494,7 @@
     const f = (d - item.lengths[lo - 1]) / (item.lengths[lo] - item.lengths[lo - 1] || 1);
     return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
   }
-  function flow(id, shape, parent, system, layer, period, seed, options = {}) {
+  function flow(id, points, parent, system, layer, period, seed, options = {}) {
     const group = element('g', { class: 'atlas-flow', 'data-flow': id,
       'data-system': system, 'data-layer': layer, 'data-period': period }, parent);
     const ink = system === 'exchange' ? exchangeInk[options.channel] : flowInk[system];
@@ -524,221 +506,127 @@
       fill: ink }, group);
     const vector = path('', { class: 'flow-direction', stroke: ink,
       'stroke-width': 1.15 }, group);
-    const item = { group, base, trail, dot, vector, shape, system, layer, period, seed,
-      brightness: options.brightness ?? 0.93, evolve: options.evolve, version: -1,
-      channel: options.channel, response: options.response, closed: options.closed };
+    const item = { base, trail, dot, vector, points, system, period, seed,
+      brightness: options.brightness ?? 0.93, response: options.response };
     measureRoute(item);
     atlasRoutes.push(item);
     return item;
   }
-  const sample = (fn, count = 90) => samples(fn, count);
-  const oceanPoint = ([x, z, depth]) => [216 + x + 0.25 * z, 56 + 0.55 * z + depth];
-  const airPoint = ([x, z, height]) => [216 + x + 0.35 * z, 183 - height - 0.25 * z];
-  function guide(text, y, leader, parent) {
-    const caption = label(text, 8, y, parent);
-    const start = 8 + caption.getComputedTextLength() + 6;
-    path(`M ${start} ${y - 3} ${leader}`, { stroke: leaderInk, 'stroke-width': 0.75 }, parent);
-  }
-
-  // OCEAN: an elliptical surface above a curved cutaway, never a wireframe globe.
-  const oceanRim = sample(t => {
-    const a = t * 2 * Math.PI;
-    return oceanPoint([115 * Math.cos(a), 42 * Math.sin(a), 0]);
-  }, 128);
-  const oceanEnvelope = [
-    ...sample(t => {
-      const a = Math.PI + t * Math.PI;
-      return oceanPoint([115 * Math.cos(a), 42 * Math.sin(a), 0]);
-    }),
-    ...sample(t => {
-      const a = t * Math.PI;
-      return oceanPoint([115 * Math.cos(a), 18 * Math.sin(a), 122 * Math.sin(a)]);
-    })
-  ];
-  element('path', { d: trace(oceanEnvelope) + 'Z', fill: '#fff' }, oceanClip);
-  path(trace(oceanEnvelope) + 'Z', { fill: 'url(#ocean-column)', stroke: sectionInk,
-    'stroke-width': 1.4 }, oceanOutline);
-  path(trace(oceanRim) + 'Z', { fill: 'url(#ocean-surface)', 'stroke-width': 1.15 }, oceanOutline);
-  // Two curved section lines suggest depth without obscuring the currents.
-  [34, 78].forEach((depth, i) => {
-    const section = depth / 131.9;
-    const r = 115 * Math.sqrt(1 - section ** 2);
-    const points = sample(t => {
-      const a = t * Math.PI;
-      return oceanPoint([4.5 * section + r * Math.cos(a), 30 * Math.sin(a),
-        depth + (3 + i) * Math.sin(a) * Math.sin(a * 2 + i * 0.6)]);
-    });
-    path(trace(points), { stroke: '#69869c', 'stroke-width': 0.85 }, oceanInterior);
-  });
-  label('Ocean', 8, 18, oceanDetail, 'atlas-system-name');
-  guide('Surface', 49, 'H 88 L 108 51', oceanDetail);
-  guide('Thermocline', 113, 'H 104 L 132 100', oceanDetail);
-  guide('Deep ocean', 172, 'H 121 L 163 157', oceanDetail);
-
-  const surfaceA = t => [-104 + 208 * t,
-    -14 + 7 * Math.sin(t * Math.PI * 2) + 12 * Math.exp(-Math.pow((t - 0.31) / 0.14, 2))
-      - 9 * Math.exp(-Math.pow((t - 0.72) / 0.12, 2)), 0];
-  const surfaceB = t => [105 - 210 * t,
-    10 + 12 * Math.sin(t * Math.PI) * Math.sin(t * Math.PI * 2 + 0.8)
-      - 10 * Math.exp(-Math.pow((t - 0.38) / 0.16, 2)), 0];
-  const surfaceC = t => [-94 + 190 * t,
-    17 + 13 * Math.sin(t * Math.PI) - 3 * Math.sin(t * Math.PI * 2), 0];
-  [surfaceA, surfaceB, surfaceC].forEach((fn, i) => flow('surface-current-' + i,
-    () => sample(t => oceanPoint(fn(t))), oceanInterior, 'ocean', 'surface',
-    [20, 24, 27][i], [0.18, 0.61, 0.38][i],
-    { opacity: 0.72 - i * 0.1, response: i === 0 }));
-  // Unequal, open spiral recirculations embedded in the surface jets.
-  [[-30, 5, 24, 29, 1], [58, 4, 18, 37, -1]].forEach(([x, z, radius, period, direction], i) =>
-    flow('surface-eddy-' + i, seconds => sample(t => {
-      const evolution = seconds * 2 * Math.PI / period;
-      const a = direction * (t * Math.PI * 3.3 + 0.22 * Math.sin(evolution));
-      const r = (4 + radius * t) * (1 + 0.07 * Math.sin(evolution + t * 3));
-      return oceanPoint([x + r * Math.cos(a), z + 0.68 * r * Math.sin(a)
-        + 2 * Math.sin(a * 2), 0]);
-    }, 112), oceanInterior, 'ocean', 'eddy', period, 0.22 + i * 0.31,
-    { opacity: 0.53, width: 0.85, trailWidth: 1.1, radius: 1.05, evolve: true }));
-  [36, 57, 77].forEach((depth, i) => flow('intermediate-current-' + i,
-    () => sample(t => {
-      const u = i % 2 ? 1 - t : t;
-      const extent = [98, 91, 78][i];
-      return oceanPoint([-extent + 2 * extent * u, 5 + 12 * Math.sin(u * Math.PI * 2 + i),
-        depth + 5 * Math.sin(u * Math.PI * 2 + i * 0.5)]);
-    }), oceanInterior, 'ocean', 'intermediate', [38, 44, 49][i], 0.15 + i * 0.27,
-    { opacity: 0.54 - i * 0.05, trailWidth: 1.15, radius: 1.05 }));
-  [0, 1].forEach(i => flow('deep-return-' + i, () => sample(t => {
-    const u = i ? t : 1 - t;
-    const extent = i ? 48 : 62;
-    return oceanPoint([-extent + 2 * extent * u, -2 + 6 * Math.sin(u * Math.PI),
-      98 + i * 14 + 4 * Math.sin(u * Math.PI * 2 + i)]);
-  }), oceanInterior, 'ocean', 'deep', [56, 67][i], 0.31 + i * 0.36,
-  { opacity: 0.46, trailWidth: 1.05, radius: 0.95, brightness: 0.8 }));
-
-  // ATMOSPHERE: a vaulted volume, with overturning and altitude-dependent flow.
-  const airArch = z => sample(t => {
-    const a = t * Math.PI;
-    return airPoint([119 * Math.cos(a), z, 148 * Math.sin(a)]);
-  });
-  const airBase = half => sample(t => {
-    const a = (half + t) * Math.PI;
-    return airPoint([119 * Math.cos(a), 30 * Math.sin(a), 0]);
-  });
-  path(trace(airArch(18)), { stroke: '#86969B', 'stroke-width': 0.85,
-    'stroke-dasharray': '2.5 3.5' }, airOutline);
-  path(trace([...airArch(0), ...airBase(1)]) + 'Z',
-    { fill: 'url(#air-column)', 'stroke-width': 1.3 }, airOutline);
-  path(trace(airBase(0)), { stroke: '#71899d', 'stroke-width': 0.85 }, airOutline);
-  label('Atmosphere', 8, 18, airDetail, 'atlas-system-name');
-  guide('Upper layer', 52, 'H 137 L 186 40', airDetail);
-  guide('Middle layer', 101, 'H 124 L 155 92', airDetail);
-  guide('Lower layer', 199, 'H 122 L 158 173', airDetail);
-  const airLowerA = t => curve3([[-108, -12, 18], [-30, -35, 35],
-    [70, -6, 9], [110, 10, 21]], t);
-  const airLowerB = t => curve3([[109, 18, 35], [55, 38, 13],
-    [-48, 6, 39], [-108, -8, 27]], t);
-  [airLowerA, airLowerB].forEach((fn, i) => flow('lower-wind-' + i,
-    () => sample(t => airPoint(fn(t))), airDetail, 'air', 'lower',
-    [27, 33][i], 0.14 + i * 0.43, { opacity: 0.63, radius: 1.15 }));
-  [[-28, 58, 48, 39, 1], [50, 42, 39, 48, -1]].forEach(([x, rx, h, period, direction], i) =>
-    flow('overturning-cell-' + i, () => sample(t => {
-      const a = direction * t * 2 * Math.PI;
-      return airPoint([x + rx * Math.cos(a) + 5 * Math.sin(a * 2),
-        11 + 19 * Math.sin(a + i), 76 + h * Math.sin(a) * (0.85 + 0.15 * Math.cos(a))]);
-    }, 120), airDetail, 'air', 'middle', period, 0.34 + i * 0.27,
-    { opacity: 0.65, trailWidth: 1.35, closed: true }));
-  flow('upper-branch', () => sample(t => airPoint(curve3([
-    [72, 18, 104], [35, 36, 139], [-22, -10, 140], [-72, -13, 107]], t))),
-    airDetail, 'air', 'upper', 57, 0.46, { opacity: 0.54, trailWidth: 1.2, brightness: 0.82 });
-  flow('rising-moist-air', () => sample(t => airPoint(curve3([
-    [-77, -8, 18], [-62, 15, 47], [-76, 21, 87], [-35, 11, 113]], t))),
-    airDetail, 'air', 'vertical-moisture', 25, 0.64,
-    { opacity: 0.53, attrs: { 'stroke-dasharray': '1.5 4' }, radius: 1.0 });
-  flow('descending-air', () => sample(t => airPoint(curve3([
-    [53, 20, 111], [95, -1, 96], [68, -15, 57], [93, -9, 26]], t))),
-    airDetail, 'air', 'vertical', 43, 0.24, { opacity: 0.52, radius: 1.0 });
-
-  // Faint section contours suggest depth. Only the labelled paths above and
-  // below carry arrowheads; no speed or flux is inferred from line spacing.
-  function sectionTexture(parent, air) {
-    let seed = air ? 214 : 821;
-    const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-    const ring = (level, t) => {
-      const a = 2*Math.PI*t;
-      const width = (air ? 118 : 113) * Math.sqrt(1-level*level);
-      const x = width*Math.cos(a);
-      const r = width*Math.sin(a);
-      return [216+x, air ? 182-146*level + .061*r : 57+128*level + .18*r];
-    };
-    let strands = '', specks = '';
-    for (let i=0; i<48; i++) {
-      const level = (i+.2)/48;
-      const line = sample(t => {
-        const [x,y] = ring(level,t);
-        const wave = Math.sin(14*t + level*4) + .36*Math.cos(31*t-3*level);
-        return [x, y + wave*Math.sin(level*Math.PI)*3];
-      },72);
-      strands += trace(line);
-      for (let j=0; j<20; j++) {
-        const [x,y] = ring((i+random())/48,random());
-        specks += 'M'+x.toFixed(1)+' '+y.toFixed(1)+'h.25';
-      }
+  // The two sections use the same oblique projection. Depth z runs from the
+  // front to the back of each box. The sea surface and lower air face match.
+  const tau = 2 * Math.PI;
+  const projectBox = (x, y, z) => [8 + 156 * x + 48 * z, 29 + 140 * y - 23 * z];
+  function volume(parent, system, names) {
+    const ocean = system === 'ocean';
+    const box = element('g', { class: 'fluid-volume' }, parent);
+    path('M8 29L56 6H212V146L164 169H8Z',
+      { fill: 'url(#' + system + '-column)', stroke: 'none' }, box);
+    path('M56 6V146H212M56 146L8 169', { opacity: .36, 'stroke-dasharray': '2 3' }, box);
+    const cuts = ocean ? [0.28, 0.59] : [1/3, 2/3];
+    for (const y of cuts) {
+      const plane = [[0,y,0],[1,y,0],[1,y,1],[0,y,1],[0,y,0]];
+      path(trace(plane.map(p => projectBox(...p))), { opacity: .31, 'stroke-width': .85 }, box);
     }
-    path(strands, {stroke:air?'#a4e4ff':'#53ceff','stroke-opacity':.29,'stroke-width':.48}, parent);
-    path(specks, {stroke:'#e8fbff','stroke-width':.86,'stroke-opacity':.53},parent);
-    const base = ring.bind(null,0);
-    path(trace(sample(base,128)), {stroke:air?'#ffe7c8':'#9af3ff','stroke-width':1.4},parent);
+    // A sparse upper reference grid becomes a rippled free surface over water.
+    const top = (x, z) => projectBox(x, ocean ?
+      .025 * Math.sin(x * tau * 2 - 4 * z) * Math.sin(Math.PI * x) * Math.sin(Math.PI * z) : 0, z);
+    let mesh = '';
+    const rows = ocean ? 13 : 4;
+    for (let i = 1; i < rows; i++) mesh += trace(samples(x => top(x, i / rows), 48));
+    for (let i = 1; i < 13; i++) mesh += trace(samples(z => top(i / 13, z), 16));
+    path(mesh, { opacity: ocean ? .54 : .3, 'stroke-width': .6 }, box);
+    path('M8 29H164L212 6H56Z', { fill: ocean ? 'url(#ocean-surface)' : 'currentColor',
+      stroke: 'none', opacity: ocean ? 1 : .055 }, box);
+    const interior = element('g', { class: 'fluid-streams' }, box);
+    path('M8 29L56 6H212V146L164 169H8ZM8 29H164L212 6M164 29V169',
+      { 'stroke-width': 1, opacity: .8 }, box);
+    path(ocean ? 'M8 29H164L212 6' : 'M8 169H164L212 146',
+      { stroke: flowInk[system], 'stroke-width': 1.45 }, box);
+    path('M8 35V29H14M158 29H164V35M206 6H212V12M8 163V169H14M158 169H164V163M212 140V146L207 148.4',
+      { stroke: flowInk[system], 'stroke-width': 1.45 }, box);
+    const key = element('g', { class: 'fluid-key' }, parent);
+    label(ocean ? 'Ocean' : 'Atmosphere', 239, 22, key, 'atlas-system-name');
+    names.forEach((name, i) => {
+      const y = [46, 90, 136][i];
+      path('M195 ' + y + 'h35', { opacity: .67, 'stroke-width': .8 }, key);
+      element('circle', { cx: 195, cy: y, r: 1.7, fill: 'currentColor' }, key);
+      label(name, 239, y + 5, key);
+    });
+    return interior;
   }
-  sectionTexture(airOutline,true);
-  sectionTexture(oceanOutline,false);
+  const air = volume(airSvg, 'air', ['Upper', 'Middle', 'Lower']);
+  const sea = volume(oceanSvg, 'ocean', ['Surface', 'Thermocline', 'Deep ocean']);
 
+  // Each ribbon is a family of 3-D streamlines, with one moving tracer.
+  function ribbon(layer, field, count, period, seed, backwards = false) {
+    const system = field === air ? 'air' : 'ocean';
+    const shape = (x, u) => {
+      const w = tau * x;
+      const z = .5 + .41 * u;
+      switch (layer) {
+        case 'upper': return [x, .17 + .056 * Math.sin(w + 1.1*u) - .004*u, z];
+        case 'middle': return [x, .5 + .074 * Math.cos(w + 1.32*u) - .023*u, z + .06*Math.sin(w)];
+        case 'lower': return [x, .855 - .047*Math.sin(w*1.4 - u) + .006*u, z];
+        case 'surface': return [x, .14 + .026*Math.sin(w*2 - u) + .008*u, z];
+        case 'thermocline': return [x, .442 + .069*Math.cos(w*.88 + .41*u) - .009*u, z];
+        case 'deep': return [x, .8 - .071*Math.sin(w + 1.4*u) + .004*u, z + .045*Math.sin(w)];
+      }
+    };
+    const point = (t, u) => projectBox(...shape(backwards ? 1-t : t, u));
+    let strands = '';
+    for (let j = -count; j <= count; j++) {
+      if (j !== 0) strands += trace(samples(t => point(t, j / count), 56));
+    }
+    path(strands, { opacity: .47, 'stroke-width': .7 }, field);
+    flow(layer, samples(t => point(t, 0)), field, system, layer, period, seed,
+      { opacity: .78, trailWidth: 1.65, response: layer === 'surface' });
+  }
+  ribbon('upper', air, 5, 21, .66);
+  ribbon('middle', air, 5, 30, .61, true);
+  ribbon('lower', air, 4, 25, .51);
+  ribbon('surface', sea, 4, 28, .28);
+  ribbon('thermocline', sea, 6, 41, .28, true);
+  ribbon('deep', sea, 5, 58, .43);
 
-  // AIR–SEA: shared ports on internal flows, not disconnected SVG boundaries.
-  // Air ends at stack y210; Ocean starts at y350. Only the exchange SVG overflows.
-  const airPort = fn => t => { const [x, y] = airPoint(fn(t)); return [x, y - 210]; };
-  const oceanPort = fn => t => { const [x, y] = oceanPoint(fn(t)); return [x, y + 140]; };
-  const exchangeShape = controls => () => sample(t => {
-    const u = 1 - t;
-    return [0, 1].map(i => u ** 3 * controls[0][i] + 3 * u * u * t * controls[1][i]
-      + 3 * u * t * t * controls[2][i] + t ** 3 * controls[3][i]);
-  });
-  function channel(name, begin, finish) {
+  // These lines connect processes across an exploded interface. They are not
+  // vertical force vectors or scaled fluxes. Wind stress is tangential.
+  const gap = exchangeSvg.viewBox.baseVal.height;
+  const airBase = projectBox(0, 1, .5)[1] - airSvg.viewBox.baseVal.height;
+  const seaTop = gap + projectBox(0, 0, .5)[1];
+  function channel(name, title, row, dash) {
+    const ink = exchangeInk[name];
     const group = element('g', { class: 'exchange-channel', 'data-channel': name }, exchangeLayer);
-    channels[name] = { group, begin, finish };
-    return group;
+    const y = 16 + 25 * row;
+    path('M216 ' + y + 'h15', { stroke: ink, 'stroke-width': 1.75, 'stroke-dasharray': dash }, group);
+    label(title, 239, y + 5, group, 'atlas-exchange-label');
+    channels[name] = { group, begin: .16 * row, finish: .68 + .16 * row };
+    return (id, start, end, up, period, seed) => {
+      const a = up ? seaTop : airBase, b = up ? airBase : seaTop;
+      const wind = name === 'momentum';
+      const points = samples(t => {
+        const u = 1-t;
+        // Flatten the momentum trajectory along the interface at both ends.
+        const x = wind ? start + (end - start) * (t + .075*Math.sin(tau*t)) :
+          start + (end - start)*t + (up ? -3 : 3)*Math.sin(Math.PI*t);
+        return [x, a + (b - a)*(wind ? t*t*(1 + 2*u) : t)];
+      }, 64);
+      for (const [cx, cy] of [[start,a], [end,b]]) {
+        element('circle', { cx, cy, r: 1.8, fill: ink }, group);
+      }
+      return flow(id, points, group, 'exchange', name, period, seed, {
+        channel: name, width: 1.5, opacity: .9, trailWidth: 1.85,
+        radius: 1.45, attrs: { 'stroke-dasharray': dash }
+      });
+    };
   }
-  const heatDashes = '5 4', moistureDots = '0.5 4';
-  function exchangeKey(text, y, parent, dash = 'none') {
-    path(`M8 ${y - 4}h18`, { stroke: exchangeInk[parent.dataset.channel], 'stroke-width': 1.9,
-      'stroke-dasharray': dash }, parent);
-    label(text, 33, y, parent, 'atlas-exchange-label');
-  }
-  const momentum = channel('momentum', 0, 0.38);
-  const heat = channel('heat', 0.2, 0.73);
-  const moisture = channel('moisture', 0.5, 1);
-  const windStart = airPort(airLowerA)(0.16), windEnd = oceanPort(surfaceA)(0.23);
-  flow('wind-stress', exchangeShape([windStart, [109, 25], [167, 128], windEnd]),
-    momentum, 'exchange', 'momentum', 26, 0.12,
-    { channel: 'momentum', opacity: 0.82, width: 1.45, trailWidth: 1.7, radius: 1.35 });
-  exchangeKey('Wind stress', 46, momentum);
-  // Transfer of horizontal momentum into the ocean, not vertical force or stress work.
-  const heatDownStart = airPort(airLowerA)(0.58), heatDownEnd = oceanPort(surfaceB)(0.38);
-  const heatUpStart = oceanPort(surfaceB)(0.58), heatUpEnd = airPort(airLowerB)(0.46);
-  flow('heat-to-ocean', exchangeShape([heatDownStart, [253, 27], [239, 111], heatDownEnd]),
-    heat, 'exchange', 'heat', 41, 0.28,
-    { channel: 'heat', opacity: 0.69, width: 1.35, attrs: { 'stroke-dasharray': heatDashes }, brightness: 0.80 });
-  flow('heat-to-air', exchangeShape([heatUpStart, [187, 111], [217, 24], heatUpEnd]),
-    heat, 'exchange', 'heat', 53, 0.66,
-    { channel: 'heat', opacity: 0.79, width: 1.35, attrs: { 'stroke-dasharray': heatDashes } });
-  exchangeKey('Heat', 72, heat, heatDashes);
-  const evaporationStart = oceanPort(surfaceC)(0.85), evaporationEnd = airPort(airLowerB)(0.13);
-  const rainStart = airPort(airLowerA)(0.94), rainEnd = oceanPort(surfaceB)(0.04);
-  flow('evaporation', exchangeShape([evaporationStart, [264, 109], [267, 15], evaporationEnd]),
-    moisture, 'exchange', 'moisture', 24, 0.3,
-    { channel: 'moisture', opacity: 0.79, width: 1.45, attrs: { 'stroke-dasharray': moistureDots }, radius: 1.1 });
-  flow('precipitation', exchangeShape([rainStart, [341, 20], [342, 111], rainEnd]),
-    moisture, 'exchange', 'moisture', 34, 0.7,
-    { channel: 'moisture', opacity: 0.69, width: 1.45, attrs: { 'stroke-dasharray': moistureDots }, radius: 1.1,
-      brightness: 0.79 });
-  exchangeKey('Moisture', 98, moisture, moistureDots);
+  const wind = channel('momentum', 'Wind stress', 0, 'none');
+  const heat = channel('heat', 'Heat', 1, '5 4');
+  const water = channel('moisture', 'Moisture', 2, '.5 4');
+  const stress = wind('wind-stress', 37, 70, false, 26, .12);
+  heat('heat-to-ocean', 91, 86, false, 24, .28);
+  heat('heat-to-air', 112, 117, true, 28, .66);
+  water('evaporation', 148, 151, true, 21, .3);
+  water('precipitation', 173, 176, false, 18, .7);
   // Evaporation links moisture and latent heat. Rain is freshwater return, not a
   // symmetric downward latent-heat branch; two heat paths do not imply net zero.
   function channelProgress(name) {
@@ -753,25 +641,17 @@
     for (const item of atlasRoutes) {
       if (!force && progress[item.system] === 0) continue;
       const seconds = flowClocks[item.system];
-      const version = Math.floor(seconds * 5);
-      if (item.evolve && (force || version !== item.version)) {
-        measureRoute(item, seconds);
-        item.version = version;
-      }
       const t = (seconds / item.period + item.seed) % 1;
       const distance = t * item.length;
       const head = pointAt(item, distance);
       // Clamp at the inlet; never join the outlet and inlet across open space.
-      const tailStart = item.closed ? distance - item.length * 0.16
-        : Math.max(0, distance - item.length * 0.16);
-      item.trail.setAttribute('d', trace(samples(u => {
-        const d = tailStart + (distance - tailStart) * u;
-        return pointAt(item, item.closed ? (d + item.length) % item.length : d);
-      }, 18)));
-      const fade = item.closed ? 1 : Math.min(1, t / 0.08, (1 - t) / 0.08);
+      const tailStart = Math.max(0, distance - item.length * 0.16);
+      item.trail.setAttribute('d', trace(samples(u =>
+        pointAt(item, tailStart + (distance - tailStart) * u), 12)));
+      const fade = Math.min(1, t / 0.08, (1 - t) / 0.08);
       let brightness = item.brightness * Math.max(0, fade);
       if (item.response) {
-        const arrival = (flowClocks.exchange / 26 + 0.12) % 1;
+        const arrival = (flowClocks.exchange / stress.period + stress.seed) % 1;
         brightness += 0.14 * channelProgress('momentum') * Math.max(0, fade)
           * Math.exp(-Math.pow((arrival - 0.92) / 0.11, 2));
       }
@@ -779,37 +659,40 @@
       item.dot.setAttribute('cy', head[1].toFixed(2));
       item.dot.setAttribute('opacity', brightness.toFixed(3));
       item.trail.setAttribute('opacity', Math.max(0, fade).toFixed(3));
-      const behind = pointAt(item, Math.max(0, distance - 1));
-      const angle = Math.atan2(head[1] - behind[1], head[0] - behind[0]);
-      const size = item.system === 'exchange' ? 5.3 : 3.8;
-      const left = [head[0] - size * Math.cos(angle - 0.48), head[1] - size * Math.sin(angle - 0.48)];
-      const right = [head[0] - size * Math.cos(angle + 0.48), head[1] - size * Math.sin(angle + 0.48)];
-      item.vector.setAttribute('d', trace([left, head, right]));
-      item.vector.setAttribute('opacity', (brightness * 0.85).toFixed(3));
+      // Keep transfer directions legible at all phases, including paused frames.
+      const transfer = item.system === 'exchange';
+      if (transfer && !force) continue;
+      const tip = transfer ? pointAt(item, item.length * .53) : head;
+      const behind = pointAt(item, (transfer ? item.length * .53 : distance) - 1);
+      const angle = Math.atan2(tip[1] - behind[1], tip[0] - behind[0]);
+      const size = transfer ? 6.3 : 4.6;
+      const wing = a => [tip[0] - size * Math.cos(a), tip[1] - size * Math.sin(a)];
+      item.vector.setAttribute('d', trace([wing(angle - .5), tip, wing(angle + .5)]));
+      item.vector.setAttribute('opacity', transfer ? '1' : brightness.toFixed(3));
     }
   }
 
   // One reversible playhead controls both directions, without queued stage callbacks.
-  const timeline = { earthEnd: 800, airEnd: 1800, oceanEnd: 2800, end: 3600 };
+  const timeline = { earthEnd: 850, airEnd: 1410, oceanEnd: 1630, end: 2320 };
   const layout = hero.closest('main.content') || hero;
   const progress = { earth: 0, air: 0, ocean: 0, exchange: 0 };
   const flowClocks = { air: 0, ocean: 0, exchange: 0 };
   let playhead = 0, targetOpen = false, hoverTimer = null;
-  let state = 'RESTING', hovering = false, suppressHover = false, originsDirty = true;
+  let state = 'RESTING', hovering = false, suppressHover = false;
   function phase(time, start, end) {
     const t = Math.max(0, Math.min(1, (time - start) / (end - start)));
     return t * t * (3 - 2 * t);
   }
   function syncProgress() {
     progress.earth = phase(playhead, 0, timeline.earthEnd);
-    progress.air = phase(playhead, timeline.earthEnd, timeline.airEnd);
-    progress.ocean = phase(playhead, timeline.airEnd - 330, timeline.oceanEnd);
-    progress.exchange = phase(playhead, timeline.oceanEnd - 180, timeline.end);
+    progress.air = phase(playhead, 510, timeline.airEnd);
+    progress.ocean = phase(playhead, 730, timeline.oceanEnd);
+    progress.exchange = phase(playhead, timeline.oceanEnd - 80, timeline.end);
     layout.style.setProperty('--earth-progress', progress.earth.toFixed(5));
     for (const name of ['air', 'ocean', 'exchange']) {
       hero.style.setProperty(`--${name}-progress`, progress[name].toFixed(5));
     }
-    hero.style.setProperty('--exchange-label-progress', phase(playhead, 3200, timeline.end).toFixed(5));
+    hero.style.setProperty('--exchange-label-progress', phase(playhead, 1800, timeline.end).toFixed(5));
     const next = !targetOpen ? (playhead === 0 ? 'RESTING' : 'RESTORE')
       : playhead < timeline.earthEnd ? 'APPROACH'
       : playhead < timeline.airEnd ? 'ATMOSPHERE_SEPARATION'
@@ -821,25 +704,10 @@
     separate.setAttribute('aria-expanded', String(targetOpen));
     subsystems.setAttribute('aria-hidden', String(progress.air + progress.ocean + progress.exchange === 0));
   }
-  function measureOrigins() {
-    // Measure the shrunken Earth and the untransformed stack, never the traveling
-    // children. Their destinations follow from the unchanged viewBoxes.
-    const earth = toggle.getBoundingClientRect();
-    const stack = subsystems.getBoundingClientRect();
-    if (!earth.width || !stack.width) return;
-    const earthX = earth.left + earth.width / 2, earthY = earth.top + earth.height / 2;
-    const centerX = stack.left + stack.width / 2;
-    hero.style.setProperty('--air-origin-x', `${(earthX + earth.width * 0.12 - centerX).toFixed(2)}px`);
-    hero.style.setProperty('--air-origin-y', `${(earthY - earth.width * 0.14 - stack.top - stack.width * 105 / 360).toFixed(2)}px`);
-    hero.style.setProperty('--ocean-origin-x', `${(earthX + earth.width * 0.08 - centerX).toFixed(2)}px`);
-    hero.style.setProperty('--ocean-origin-y', `${(earthY + earth.width * 0.12 - stack.top - stack.width * 455 / 360).toFixed(2)}px`);
-    originsDirty = false;
-  }
   function requestDirection(open) {
     targetOpen = open;
     if (still()) playhead = open ? timeline.end : 0;
     syncProgress();
-    if (progress.earth === 1 && originsDirty) measureOrigins();
     if (still()) { render(elapsed / 1000); renderSystems(true); }
     else update();
   }
@@ -859,9 +727,13 @@
     clearTimeout(hoverTimer);
     if (!pinned) hoverTimer = setTimeout(close, 200);
   });
-  function changeView() {
+  function changeView(event) {
     clearTimeout(hoverTimer);
-    if (targetOpen) { suppressHover = hovering; close(); }
+    if (targetOpen && hovering && !pinned && playhead < timeline.earthEnd &&
+        event.currentTarget === toggle && event.detail > 0) {
+      // A click can land during the initial mouse hover. Pin the opening view.
+      pinned = true;
+    } else if (targetOpen) { suppressHover = hovering; close(); }
     else { pinned = true; open(); }
   }
   toggle.addEventListener('click', changeView);
@@ -892,7 +764,7 @@
     const canvas = toggle.querySelector('canvas');
     const root = new URL('.', document.currentScript.src);
     const gl = canvas.getContext('webgl', { alpha: true, antialias: false,
-      depth: false, preserveDrawingBuffer: false, premultipliedAlpha: false });
+      depth: false, preserveDrawingBuffer: false, premultipliedAlpha: true });
     if (!gl) return null;
     let program, orientation, drift, ready = false, longitude = 0, time = 0;
     const vertex = `
@@ -909,6 +781,8 @@
       void main(){
         vec2 p = pos * 1.125;
         float d = length(p);
+        // Leave a fully clear annulus before the square viewport ends at 1.125.
+        if (d >= 1.116) { gl_FragColor = vec4(0.); return; }
         vec3 n = vec3(p, sqrt(max(0., 1.-d*d)));
         vec3 sun = normalize(vec3(-.79,.62,.44));
         float light = dot(n, sun);
@@ -918,7 +792,8 @@
         if (d>1.) {
           float h = (d-1.)*100.;
           float glow = (.72*exp(-h*1.04)+.27*exp(-h*.28)) * (.28+.72*arc);
-          gl_FragColor = vec4(mix(edge,blue,smoothstep(0.,1.7,h)),glow);
+          glow *= 1. - smoothstep(6.5,11.6,h);
+          gl_FragColor = vec4(mix(edge,blue,smoothstep(0.,1.7,h))*glow,glow);
           return;
         }
         float lat = asin(clamp(n.y*cos(tilt) + n.z*sin(tilt), -1., 1.));
@@ -1072,12 +947,9 @@
     previous = now;
     const next = Math.max(0, Math.min(timeline.end, playhead + (targetOpen ? delta : -delta)));
     if (next !== playhead) {
-      const wasShrunken = progress.earth === 1;
       playhead = next;
       syncProgress();
-      if (!wasShrunken && progress.earth === 1) originsDirty = true;
     }
-    if (originsDirty && progress.earth === 1) measureOrigins();
     for (const name of ['air', 'ocean', 'exchange']) flowClocks[name] += delta * progress[name] / 1000;
     if (now - last >= 46) { render(elapsed / 1000); last = now; }
     frame = requestAnimationFrame(tick);
@@ -1091,7 +963,6 @@
         clearTimeout(hoverTimer);
         playhead = targetOpen ? timeline.end : 0;
         syncProgress();
-        if (progress.earth === 1 && originsDirty) measureOrigins();
         render(elapsed / 1000);
         renderSystems(true);
       }
@@ -1100,9 +971,6 @@
       frame = requestAnimationFrame(tick);
     }
   }
-  function invalidateOrigins() { originsDirty = true; }
-  window.addEventListener('resize', invalidateOrigins);
-  if ('ResizeObserver' in window) new ResizeObserver(invalidateOrigins).observe(subsystems);
   render(0);
   renderSystems(true);
   reduced.addEventListener('change', update);

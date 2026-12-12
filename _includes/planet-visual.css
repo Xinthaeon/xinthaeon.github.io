@@ -63,6 +63,7 @@
 #planetary-sphere { position: relative; overflow: visible; }
 .earth-disc {
   position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  border-radius: 50%; clip-path: circle(50%); background: transparent;
   width: 85.598%; height: 85.598%; pointer-events: none; opacity: 0;
 }
 .planet-toggle.textured .earth-disc { opacity: 1; }
@@ -71,7 +72,7 @@
 .planet-latitude-scale { opacity: calc(.92 - .92 * var(--earth-progress)); }
 .planet-latitude-scale line { stroke: #c6e7ff; }
 .planet-latitude { fill: #e6f5ff; font: 11px var(--mono); paint-order: stroke; stroke: #0b285689; stroke-width: 2px; }
-.planet-life { opacity: calc(1 - .37*var(--earth-progress)); }
+.planet-life { opacity: calc(1 - .15*var(--earth-progress)); }
 .planet-orbital-activity [data-satellite] { filter: drop-shadow(0px 1px 1px #051b38); }
 .planet-toggle:focus-visible { outline: 2px dashed #ffc59c; outline-offset: -3px; }
 .planetary-hero .atlas-flight {
@@ -95,26 +96,26 @@
 @keyframes glide { from { transform: translate(-1%,1%); } to { transform: translate(4%,-3%); } }
 .is-paused :is(.gull-drift,.atlas-gull) { animation-play-state: paused; }
 .planet-subsystems {
-  position: absolute; top: 51%; right: -5%; width: min(64%,var(--scene-h)*.44);
+  position: absolute; top: 50%; right: -5%; width: min(64%,var(--scene-h)*.48);
   display: grid; grid-template-columns: minmax(0,1fr); transform: translateY(-50%); pointer-events: none;
 }
 .planetary-hero[data-state="RESTING"] .planet-subsystems { visibility: hidden; }
-.subsystem-atmosphere {
-  opacity: var(--air-progress, 0);
-  transform: translate(calc(var(--air-origin-x,0px)*(1 - var(--air-progress,0))),calc(var(--air-origin-y,0px)*(1 - var(--air-progress,0)))) scale(calc(.48 + .52*var(--air-progress,0))) rotate(calc(-9deg*(1 - var(--air-progress,0))));
+.subsystem-atmosphere { --reveal: var(--air-progress,0); --rise: 26%; color: #c4e3ff; }
+.subsystem-ocean { --reveal: var(--ocean-progress,0); --rise: -26%; color: #77e4ff; }
+.subsystem-atmosphere,.subsystem-ocean {
+  opacity: var(--reveal);
+  transform-origin: 31% center;
+  transform: translate(calc(-16%*(1 - var(--reveal))),calc(var(--rise)*(1 - var(--reveal))))
+    scale(calc(.84 + .16*var(--reveal)));
 }
-.subsystem-ocean {
-  opacity: var(--ocean-progress,0);
-  transform: translate(calc(var(--ocean-origin-x,0px)*(1 - var(--ocean-progress,0))),calc(var(--ocean-origin-y,0px)*(1 - var(--ocean-progress,0)))) scale(calc(.6 + .4*var(--ocean-progress,0))) scaleY(calc(.55 + .45*var(--ocean-progress,0))) rotate(calc(5deg*(1 - var(--ocean-progress,0))));
-}
+.fluid-key { opacity: clamp(0,calc(1.65*var(--reveal) - .65),1); }
 .subsystem-exchange { position: relative; z-index: 1; opacity: var(--exchange-progress,0); overflow: visible; }
-.planet-subsystems .fluid-outline { filter: drop-shadow(0 0 10px #6cc8ff38); }
 .planet-subsystems text {
-  fill: #e2f6ff; font: 14px var(--x-font); paint-order: stroke;
-  stroke: #041933; stroke-width: 3px; stroke-linejoin: round;
+  fill: #e4f3ff; font: 14px var(--x-font); paint-order: stroke;
+  stroke: #04193380; stroke-width: 2px; stroke-linejoin: round;
 }
-.planet-subsystems .atlas-system-name { fill: #fff; font: 600 21px var(--display); }
-.planet-subsystems .atlas-exchange-label { fill: white; font-size: 15px; }
+.planet-subsystems .atlas-system-name { fill: #fff; font: 600 19px var(--display); letter-spacing: -.02em; }
+.planet-subsystems .atlas-exchange-label { fill: white; opacity: var(--exchange-label-progress,0); }
 .planet-subsystems .flow-direction { stroke-width: 1.5; }
 .scene-dock {
   position: absolute; inset: auto 0 4.35%; width: var(--spread); margin: auto;
@@ -167,6 +168,9 @@
     background-size: auto 104%; background-position: 72% top;
   }
   .home-hero::before { background: linear-gradient(0deg,#011327a3,transparent 18%,#041b3c24 40%,#030d2694 88%); }
+  .home-hero::after {
+    background: linear-gradient(0deg, #03152c42, #031731cc 22%, #01153166 46%, transparent 64%);
+  }
   .hero-copy header { align-items: center; }
   .hero-copy { width: var(--spread); text-align: center; }
   .hero-title { width: min(100%,515px); margin-inline: auto; font-size: min(16vw,96px); }
@@ -186,7 +190,10 @@
   }
   .planet-subsystems {
     position: relative; top: auto; right: auto; width: min(90%,360px); transform: none;
-    max-height: calc(580px * var(--earth-progress));
+    max-height: calc(444px * var(--earth-progress));
+  }
+  .subsystem-atmosphere,.subsystem-ocean {
+    transform: translateY(calc(-12%*(1 - var(--reveal)))) scale(calc(.93 + .07*var(--reveal)));
   }
   .planetary-hero .atlas-flight { height: min(90vw,max(335px,44svh)); }
   .gull-drift { translate: 0 calc(-29%*var(--earth-progress)); }
@@ -200,6 +207,27 @@
   .scene-dock .scene-layers { padding: .35rem .85rem; font-size: .8rem; gap: .45rem; }
   .atlas-caption { margin-right: .3rem; font-size: .68rem; }
   .atlas-caption span + span { font-size: .61rem; }
+}
+@media (600px <= width <= 850px) {
+  .planetary-hero {
+    width: min(94vw,660px);
+    min-height: calc(470px * var(--earth-progress));
+    align-items: center;
+  }
+  .planet-toggle {
+    left: calc(-28% * var(--earth-progress));
+    transform: scale(calc(1 - .51*var(--earth-progress)));
+  }
+  .planet-subsystems {
+    position: absolute; right: 0; top: 50%; width: 55%;
+    transform: translateY(-50%); max-height: none;
+  }
+  .planetary-hero .atlas-flight { top: 50%; transform: translateY(-50%); }
+  .gull-drift { translate: 0 calc(13%*var(--earth-progress)); }
+  .gull-leading {
+    --x: calc(81% - 54%*var(--earth-progress));
+    --size: calc(12% - 3%*var(--earth-progress));
+  }
 }
 @media (max-width: 365px) {
   .home-actions a { white-space: nowrap; gap: .45rem; padding-inline: .55rem; }

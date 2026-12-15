@@ -67,7 +67,8 @@
   width: 85.598%; height: 85.598%; pointer-events: none; opacity: 0;
 }
 .planet-toggle.textured .earth-disc { opacity: 1; }
-.textured #planetary-sphere > circle, .textured .planet-coast, .textured .planet-geometry circle { display: none; }
+/* Cached earlier documents must never paint a vector surface over the map. */
+#planetary-sphere > circle, .planet-coast, .planet-geometry circle { display: none; }
 .textured .planet-geometry path { stroke: #c4e4ff; stroke-opacity: .115; }
 .planet-latitude-scale { opacity: calc(.92 - .92 * var(--earth-progress)); }
 .planet-latitude-scale line { stroke: #c6e7ff; }

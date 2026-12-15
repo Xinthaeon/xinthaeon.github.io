@@ -18,6 +18,16 @@
   const separate = document.querySelector(".scene-layers");
   let paused = false;
   const still = () => paused || reduced.matches;
+  // Reuse the head preloads. Start all decoders before constructing the orbits.
+  const mapNames = ['surface', 'clouds', 'lights'];
+  const scriptURL = document.currentScript.src;
+  const mapsReady = Promise.all(mapNames.map(async name => {
+    const img = new Image();
+    img.fetchPriority = 'high';
+    img.src = new URL('earth-' + name + '.webp', scriptURL);
+    try { await img.decode(); return img; }
+    catch { return null; }
+  }));
 
   function element(name, attrs, parent = svg) {
     const node = document.createElementNS(ns, name);
@@ -25,7 +35,6 @@
     parent.appendChild(node);
     return node;
   }
-  const oceanColor = 'url(#earth-water)', landColor = 'url(#earth-continent)';
   // The latitude ticks intersect the limb of this tilted orthographic view.
   const latitudeScale = element('g', { class: 'planet-latitude-scale' });
   const latitudeMarks = [];
@@ -45,13 +54,7 @@
       node.textContent = Math.abs(latitude) + '°' + (latitude < 0 ? 'S' : latitude > 0 ? 'N' : '');
     }
   }
-  element('circle', { cx, cy, r: radius, fill: oceanColor });
-  const coastLayer = element('g', {
-    class: 'planet-coast', stroke: '#526d82', 'stroke-width': 0.65,
-    'stroke-linecap': 'round', 'stroke-linejoin': 'round'
-  });
   const geometryLayer = element('g', { class: 'planet-geometry', fill: 'none' });
-  element('circle', { cx, cy, r: radius, fill: 'url(#earth-limb-light)' }, geometryLayer);
   const lifeLayer = element('g', { class: 'planet-life' });
   function samples(fn, count = 100) {
     return Array.from({ length: count + 1 }, (_, i) => fn(i / count));
@@ -78,283 +81,6 @@
     }
     return d;
   }
-  // Original generalized coastline rings, in longitude/latitude degrees.
-  // Rings follow the shore with land on the right, including around the South Pole.
-  const shorelines = {
-    "North America": `-168,66 -164,69 -157,71 -150,71 -141,69 -136,69 -130,70 -125,69 -120,70 -114,69 -110,68
-      -108,70 -101,68 -97,68 -96,70 -94,69 -93,65 -90,65 -90,68 -86,68 -83,70 -82,68 -85,65
-      -90,63 -94,61 -94,59 -92,57 -89,57 -87,56 -84,55 -82,55 -82,53 -81,52 -79,52 -79,55 -77,56
-      -77,58 -78,60 -76,62 -73,62 -71,61 -70,58 -67,59 -64,61 -63,59 -62,57 -60,55 -57,54 -57,52
-      -60,51 -64,50 -67,49 -69,48 -65,49 -64,48 -65,46 -64,45 -61,46 -60,46 -62,45 -65,44 -67,45
-      -70,44 -71,43 -70,42 -72,41 -74,41 -74,39 -75,39 -75,38 -76,38 -76,37 -75,35 -77,34 -79,33
-      -81,31 -81.5,29.5 -80.5,27 -80.5,25 -81.5,25.3 -82.8,27.8 -82.6,29 -84.5,30 -87,30.4 -89,30
-      -89.2,29 -91,29.4 -94,29.6 -96,28.3 -97.4,26 -97.8,23 -96.5,20 -95,18.5 -92,18.5 -90.5,20
-      -90.3,21.1 -87,21.6 -87.4,19.4 -88.2,18.5 -88.4,16 -86,16 -84,15.8 -83.2,15 -83.5,12
-      -82.5,9.5 -81.4,8.8 -80,9.2 -79,9.5 -77.4,8.6 -77.8,8.1 -79,8.4 -80,7.5 -81,7.8 -82.4,8.3
-      -83.6,8.4 -84.3,9.7 -85.7,10 -85.8,11 -87.6,13 -90.2,13.8 -92.3,14.6 -94,16.2 -96,15.7
-      -99,16.6 -102,18 -104.6,19.3 -106,21.5 -108,24.3 -110.8,27.5 -113.1,29 -114.8,31.9
-      -114.5,29.8 -112.8,27.2 -111,25 -110,23 -111.5,24.1 -113,26 -114,27.7 -115,28 -115.5,30
-      -117,32.5 -119.8,34.4 -121,35 -122.5,37.5 -123.8,39 -124.4,40.4 -124.4,43 -124,46
-      -124.7,48.4 -123,48.2 -124.7,50 -127.5,51.5 -129,53 -130.8,54.5 -132.8,55.8 -135,58.4
-      -137,58.7 -140,60 -145,60 -148,61 -149,60 -151,59.3 -153,59 -152,60.6 -154.7,59.4
-      -156.5,58.3 -159.5,56.8 -162,55.4 -164.5,54.6 -162.1,56.4 -159,58 -157,58.8 -159,59
-      -161.5,58.8 -162,60.3 -165.5,60.4 -166,61.8 -164.5,63 -161.5,63.8 -164.5,64.7 -166,64.5
-      -168,65.6`,
-    "South America": `-77.4,8.6 -76.8,8.2 -76.2,9.3 -75.5,10.7 -73.6,11.4 -71.7,12.4 -71.2,11.4 -71.6,10 -71,9.3
-      -70.9,11.1 -69.7,11.6 -67.2,10.5 -64.5,10.5 -62.3,10.9 -62.6,9.9 -60.5,8.6 -58.4,7.3
-      -56,5.8 -53,5.4 -51.2,4.2 -50.1,1.7 -51.3,0.1 -49.3,-0.3 -48.5,-1.3 -46.2,-0.9 -44.4,-2.4
-      -42,-2.8 -40,-2.8 -38.5,-3.8 -36.5,-5 -35.2,-5.5 -34.8,-7.8 -35.4,-9 -37.5,-11.5
-      -38.9,-13.2 -39.2,-16.5 -39.8,-18.5 -40.2,-20 -41.1,-21.8 -41,-22.2 -43.2,-23 -44.5,-23.4
-      -45.5,-23.6 -47.4,-24.6 -48.6,-26 -48.5,-28.3 -49.8,-29.8 -50.6,-31.3 -52.5,-33.1
-      -53.4,-33.8 -54.6,-34.9 -56.2,-34.9 -58.4,-34.2 -57,-35.2 -56.7,-36.3 -57.5,-38 -59,-38.8
-      -62.1,-39 -62,-41 -64.7,-41.1 -65,-42.5 -64,-42.7 -65,-43.5 -65.6,-45 -67.6,-46 -66.7,-47.7
-      -65.8,-48 -67.7,-49.8 -69.1,-51.4 -68.5,-52.5 -67,-54.8 -69.8,-55 -71.5,-54.5 -73,-53.4
-      -74.7,-52.8 -74.4,-50.4 -75.6,-48.6 -74.1,-46.6 -74.8,-45.1 -72.9,-43 -73.5,-41.8
-      -73.7,-39.9 -73.2,-38.4 -73.7,-37.3 -72.1,-34.2 -71.5,-33 -71.4,-30 -70.6,-27 -70.5,-24
-      -70.2,-21 -70.4,-18.3 -72.5,-16.6 -75.4,-15 -76.3,-13.8 -77.4,-11.4 -78.5,-9.1 -80.1,-6.8
-      -81.1,-6 -81.2,-4.3 -80,-3.3 -79.7,-2.6 -81,-2.2 -80.6,-1 -80,0.7 -78.9,1.7 -78.5,2.6
-      -77.3,4 -77.4,5.5 -77.5,7.1`,
-    "Africa": `-5.5,35.9 -3,35.2 0,35.8 3,36.8 6.5,37 9.6,37.2 11,37 10.3,35.8 11.1,35.1 10.1,33.8
-      11.5,33.2 13,32.8 15.6,31.4 17.2,30.8 19.7,30.4 20.1,32.2 22,32.9 24,32.1 26,31.5 28.6,30.9
-      30.4,31.4 32,31.3 32.5,30 33.7,27.8 35,25.3 36.9,22.7 37.3,20.3 38.8,18 39.6,15.5 41.7,13.7
-      43.4,12.6 43,11.4 44.5,10.5 46,10.9 48.5,11.1 51.2,12 51.1,10.4 50.2,8.5 49.1,6.6 47.2,4.5
-      45.3,2.2 43.3,0.2 41.3,-1.6 40,-3.5 39.3,-6.5 39.5,-8.1 40.5,-10.5 40.6,-13.4 40.4,-15.3
-      39,-16.8 37.1,-17.8 35.5,-18.8 34.7,-19.7 35.3,-22.2 35.4,-23.7 34.8,-24.9 32.9,-25.8
-      32.9,-27.8 31.3,-29.8 29.3,-31.7 27.2,-33.5 25.6,-34 23.3,-34.1 20,-34.8 18.5,-34.4
-      17.9,-32.5 16.5,-29.1 15,-27 14.4,-24 14.5,-22.5 13,-20 12,-18.3 11.7,-16 12.6,-13.2
-      13.6,-12.2 13.8,-10.3 13,-8.7 12.9,-6 11.4,-4 9.5,-2.4 8.8,-0.6 9.6,1.1 9.8,3.4 9.1,4.1
-      8.2,4.5 7.1,4.3 6,4.3 5.2,5.3 4.5,6.3 2.8,6.4 0,5.6 -2.1,4.8 -4.8,5.1 -7.6,4.4 -9.7,5.7
-      -11.6,7.1 -13.4,8.4 -13.8,9.8 -15.8,11.6 -16.8,13.5 -17.5,14.7 -16.4,16.1 -16.1,18 -16.5,20
-      -17,21 -16.4,22.3 -15.8,23.7 -14.6,25.2 -13.4,26.6 -12.9,27.9 -11,28.6 -10,30.1 -9.8,31.4
-      -9.3,32.6 -7.6,33.7 -6.3,35.2`,
-    "Eurasia": `-5.5,36 -8.9,37 -9.5,38.7 -9.1,40 -8.7,42.2 -9.2,43 -7.9,43.7 -4,43.4 -1.6,43.4 -1.2,45.5
-      -1.1,46.4 -2,47.1 -4.7,48 -4.7,48.6 -2,48.7 -1.9,49.7 0.2,49.4 1.6,50.1 1.7,50.9 3.3,51.4
-      4.3,52.1 5.1,53.4 7.5,53.5 8.6,54 8.1,55.4 9.5,57.1 10.5,57.7 10.7,56.3 9.9,55 10.9,54.2
-      13.2,54.4 14.7,53.9 18.3,54.8 19.8,54.5 20.9,55.3 21,56.8 22.5,57.7 24.4,57.1 24.4,58.4
-      23.5,59.2 27.9,59.8 30,60 28.4,60.5 25,60.1 22.4,60.4 21.4,61.7 21,63.5 23.6,64.9 25.5,65.7
-      24,65.8 22,65.5 21.1,64.7 20.3,63.8 18.3,63.1 17.1,61.8 17.6,60.5 18.9,59.6 17,58.6
-      16.6,57.2 15.7,56.1 14.1,55.4 12.5,56.1 11.2,58.6 10.6,59.3 9.8,59 7.5,58 5.5,58.7 5,60.3
-      5.4,61.7 7,62.6 9.5,63.6 11.2,64.2 12.3,65.5 13.8,66.6 15.5,67.7 14.9,68.3 17,68.5
-      18.1,69.4 20.5,70.1 22.2,70.8 25.8,71.1 28,70.6 30,70.1 31.6,69.7 33.3,69.3 36.4,69
-      39.8,68.2 41.2,67 39,66.4 35,66.6 33.3,66.6 34.8,65 37,64.2 38,64.8 40.4,64.6 41.4,65.5
-      43.8,66.3 44.3,68.2 46,67.7 47.8,67.9 50.3,68.5 53.5,68.7 56,68.6 59,68.3 61,69.8 65,69.3
-      68.2,69 67,71 68.3,73 70.4,73.4 72,72.4 72.8,69 73.5,67.5 74.7,69 74.4,71.8 76,72.2
-      78.5,71.2 80.5,72.5 83.5,71.6 80.7,73.3 85,74.3 90.8,75.4 96.5,76 100.8,76.5 104,77.7
-      108,76.4 112.7,75.7 113.5,73.9 110,73.3 108.5,72.5 113,72.3 119.5,73.1 123,73.1 126.2,73.7
-      129.5,72.8 132,71.7 136.2,71.6 139.5,72.2 141,72.7 145,72.5 150,71.7 153.8,70.9 159.4,70.8
-      161.7,69.5 167,69 170.5,69.4 175,69.8 -178.8,68.8 -174.5,67.3 -170,66.3 -169.8,65.6
-      -172.5,64.5 -175.8,64.7 -178.8,66 177.2,64.8 179.3,63.3 174,61.7 171.3,60.2 169.3,60.5
-      165,59.8 162.2,57.8 163.2,56.8 162.1,55.2 160,53.1 157,51 156,52.4 155.6,55.3 156.7,57.3
-      158,59 160,60.6 163.8,62.6 160,61.4 155.5,59.3 151.5,59.5 148.5,59.4 144.7,59.4 141.6,58.7
-      138.2,56.3 135.2,54.6 136,53.8 139.1,54.2 141.3,53.2 140.2,50.8 140.5,49.2 139.3,47 137,45
-      134.7,43.4 131.9,43 130.8,42.5 129.6,41.8 129.3,40.6 127.5,39.5 129.4,37.7 129.4,36
-      128.3,34.8 126.4,34.4 126.6,36.3 126,37.6 125,38.9 125.3,39.7 124.1,39.8 122.2,39.3
-      121.2,38.7 121.6,40.1 120.5,40.5 119.1,39.1 117.8,39.1 118,38 119.3,37.1 120.2,37.8
-      122.6,37.4 122.3,36.8 120.2,35.9 119.3,35 120.7,32.5 121.8,31.4 121.6,30.9 120.2,30.3
-      121.8,29.9 121.5,28.4 120.4,27.3 119.3,26.1 118.5,24.9 117.1,23.6 114.6,22.6 113.6,22.2
-      112.6,21.8 110.5,21.3 110.3,20.1 109.8,20.3 109.7,21.5 108.1,21.6 106.7,20.8 105.9,19.4
-      106.5,17.7 108.3,16.1 109.4,13 109.1,11.4 107.1,10.4 105,8.6 104.8,10.2 103,10.8 101.1,12.7
-      100.1,13.5 99.7,11.4 99.3,10 100.3,8.6 101.5,6.8 103.4,5.1 103.9,2.1 103.5,1.4 102,2.6
-      100.4,4.2 99.7,6.5 98.3,8.3 98.5,10.8 98.8,12.8 97.8,14.5 97.6,16.6 96.5,16.4 95,15.9
-      94.2,16.2 94.3,18.7 93.5,20 92,21.3 91.1,22.6 89.9,21.7 88,21.6 86.8,20.2 85,19.5 83.5,17.8
-      81.4,16.3 80.2,15.8 80.3,13.1 79.8,11.1 79.9,10.3 79,9.2 77.6,8.1 76.5,9.2 75.2,12.1 74,15
-      73,17.4 72.8,19.3 72.8,21.5 72,22.2 71.4,21 70.1,21 68.9,22.4 70.1,22.8 68.5,23.6 67,24
-      66.2,25.4 63,25.3 60.6,25.3 58.3,25.6 57.1,26.7 56.2,27.1 54,26.6 52.2,27.5 50.8,28.2
-      49,30.3 47.8,30 48.7,28.3 49.9,26.7 50.5,25.3 51.4,26 51.5,24.5 53.8,24 55.3,25.2 56.3,26.3
-      56.5,24.7 58.6,23.6 59.8,22.4 58.4,20.4 57.7,19 55.4,17.9 54,17.1 51.5,15.7 48.2,14.1
-      45.2,12.8 43.4,12.7 42.5,15.2 41.4,17.1 40,19.9 38.8,21.8 37.6,24.4 35.4,27.9 34.8,29.5
-      34.4,28.1 33.7,27.7 32.4,29.9 32.2,31.1 34.2,31.3 35.5,33.1 35.9,34.4 35.9,36 34.4,36.7
-      32.5,36.1 30.5,36.3 29.1,36.6 27.5,36.8 26.3,38.3 26.7,39.5 26.2,40.1 27.4,40.4 29,41 28,41
-      26,40.7 24.5,40.9 23.3,40 22.8,40.5 22.4,39.8 24,38 23.2,37.8 22.9,36.4 21.7,36.7 21.2,38.2
-      20.3,39.4 19.5,40.6 19.4,41.7 18.4,42.5 16,43.6 14.5,45.2 13.8,44.8 13.6,45.5 12.4,45.5
-      12.3,44.6 13.7,43.5 15.1,41.9 16,41.6 18.5,40 18.3,39.8 16.9,40.5 16.6,39 15.7,38 15.6,39.4
-      14.8,40.3 13.1,41.2 11.5,42.4 10.3,43.8 9,44.4 7.5,43.7 6,43.1 4.8,43.4 3.1,42.5 2.9,41.8
-      0.8,40.7 -0.3,39.6 -0.7,38.6 -1.6,37.6 -3.8,36.7`,
-    "Greenland": `-73,76 -69,77 -71,79 -66,80 -63,81.2 -59,82 -50,82.6 -43,83.4 -34,83.1 -27,83.4 -20,82.1
-      -16,81.8 -18,80 -20.5,79.5 -18,78 -21.2,76.8 -20.2,75.2 -22.3,74 -22,72 -25.3,71 -22.2,70.3
-      -25,68.4 -30.6,68 -33,66.4 -37.4,65.6 -41.2,63 -43.8,60.1 -46,60.5 -48,61.5 -50.5,63.7
-      -52.6,66.5 -53.3,67.5 -50.8,69.1 -54.5,70 -53.5,71.5 -55.5,72.3 -56,74 -58.5,75.5 -64,76.1
-      -66.5,75.9`,
-    "Australia": `113.2,-22.3 114.1,-21.8 114.1,-22.5 115,-21.4 116.7,-20.6 119,-20 121,-19.6 122.2,-18.1
-      122.8,-16.6 123.8,-17.1 124,-16.2 125,-14.6 126.8,-14 128.5,-14.9 129.8,-15.4 130.5,-13.7
-      130.8,-12.4 132.4,-12.3 133,-11.7 135.2,-12.2 136.7,-12.1 136,-14 135.4,-14.8 137,-15.8
-      139.7,-17.8 140.8,-17.5 141.5,-15.5 141.7,-13.1 142.5,-10.7 143.5,-13.2 144,-14.4
-      144.7,-14.5 145.4,-16.3 146.1,-18.4 148.7,-20.3 149.2,-21.3 150.8,-22.6 151,-23.7
-      152.9,-25.2 153.6,-28.4 153,-30.4 152.4,-32.1 151.2,-33.8 150.6,-35.2 150,-37.4 148,-37.9
-      146.5,-38.9 145,-38.3 143.5,-38.8 141.7,-38.4 140.2,-37.5 139.5,-36.5 138.4,-35.6 138,-34.6
-      137.5,-35.2 137.5,-33.1 136.4,-34 135.8,-34.8 135,-34.5 133.8,-32.5 132.2,-32 129.4,-31.6
-      127,-32.1 124.5,-32.7 123.6,-33.8 121,-33.9 118,-35.1 116,-34.8 115,-34.1 115.6,-32.2
-      114.9,-30.1 113.9,-28.4 113.1,-26 113.8,-25.8 114,-25.6 113.4,-24.6`,
-    "Antarctica": `-180,-78 -169,-77 -159,-77 -156,-77.8 -149,-76 -144,-75.9 -139,-75 -133,-74.6 -127,-73.5
-      -122,-73.8 -117,-74.4 -112,-74.8 -108,-75.2 -103,-74.5 -101,-73.1 -96,-73.5 -91,-72.6
-      -84,-73.2 -80,-73 -75,-72.6 -74,-70 -71,-68.9 -68,-66.3 -63,-64.1 -58,-63.2 -56.7,-63.5
-      -60,-65.2 -62.5,-66.8 -63.8,-69 -61,-70.6 -61.4,-72.1 -59.4,-74 -57,-75.3 -52,-77.4
-      -48,-77.8 -44,-78.1 -38,-77.8 -33,-76.4 -29,-75.8 -27,-74.4 -24,-73.6 -21,-73 -17,-72.7
-      -13,-71.6 -10,-71 -6,-70.8 -1,-70.3 5,-70.2 12,-70.3 19,-70 25,-70.2 32,-69.5 39,-69.2
-      45,-67.7 51,-67 56,-66.5 59,-67.4 63,-67.5 68,-67.8 69,-69.7 71,-70 74,-69.5 77,-69.2
-      78,-68 83,-67.2 88,-66.7 92,-66.1 97,-66.6 102,-65.9 107,-66.4 112,-66 116,-66.6 121,-66.8
-      127,-66.2 132,-66.3 137,-66.1 142,-66.8 148,-68.4 153,-68.3 160,-70.1 165,-70.5 169,-71.5
-      170,-72.1 167,-73.2 164,-74.6 163,-76 164,-77.5 169,-78 174,-78.2`,
-    "Great Britain": `-4.2,51.2 -3,51.5 -4.1,51.6 -5.3,51.9 -4.4,52.1 -4,52.6 -4.8,52.8 -4.4,53.4 -2.9,53.4
-      -3.1,54.1 -3.5,54.9 -5,54.7 -4.4,55.2 -4.9,55.9 -5.6,55.4 -5.2,56.4 -6.1,56.8 -5.5,56.9
-      -5.9,57.4 -5.2,57.8 -5.1,58.6 -3.2,58.6 -3.8,57.6 -1.9,57.6 -2.1,56.5 -3,56 -2,55.8
-      -1.5,55.1 -0.7,54.5 0.3,53.6 0.1,52.9 1,52.9 1.6,52.5 0.6,51.5 1.4,51.3 0.9,50.9 -1.5,50.7
-      -2.9,50.5 -3.5,50.6 -4,50.2 -5.7,50.1`,
-    "Ireland": `-9.9,52.7 -9.4,53.2 -10.1,53.6 -10,54.2 -8.2,54.6 -8.3,55.1 -7.5,55.4 -7.1,55.2 -5.9,55.2
-      -5.4,54.4 -6.2,53.6 -6.1,53 -6.4,52.2 -8.4,51.7 -9.3,51.5 -10.4,51.6`,
-    "Iceland": `-24.2,65.6 -23.7,66.2 -22.3,66.5 -21.5,65.6 -20.4,66.1 -18.9,66.2 -18,66 -16.4,66.5
-      -14.5,66.2 -13.5,65.5 -14.5,64.4 -16.5,63.9 -18.8,63.4 -20.5,63.6 -21.9,63.8 -22.7,64
-      -21.9,64.4 -24,64.8 -22.7,65.1`,
-    "Madagascar": `49.2,-12 50.1,-13.4 49.8,-15.8 49.2,-16.6 48.9,-19.1 47.9,-22.6 47.3,-24.6 45.2,-25.6
-      43.8,-24.7 43.4,-22.6 44.2,-20 44,-18.5 44.5,-16.6 46,-15.6 47.4,-15.1 48.3,-13.7`,
-    "Cuba": `-84.9,21.9 -83.7,22.8 -82,23.2 -80.6,23.1 -79.2,22.5 -77.6,21.8 -75.5,20.9 -74.2,20.2
-      -75.5,19.9 -77.6,19.9 -77.5,20.4 -79.7,21.5 -81,22 -82.8,22.3`,
-    "Hispaniola": `-72.7,19 -73.4,19.8 -71.8,19.9 -70.1,19.6 -68.8,19.1 -68.3,18.5 -70.5,18.2 -71.7,17.8
-      -72.9,18.2 -74.4,18.5`,
-    "Sicily": `12.4,38 13.4,38.2 15.6,38.3 15.1,37.5 15.2,36.7 13.9,37.1`,
-    "Sardinia": `8.2,40.7 8.7,40.9 9.6,41.2 9.8,39.2 8.5,38.9`,
-    "Corsica": `8.6,42.6 9.4,43 9.5,42.1 9.2,41.4 8.7,41.5`,
-    "Newfoundland": `-59.4,47.6 -58.4,48.5 -58,49.8 -55.4,51.6 -56.3,49.7 -54.5,49.6 -53.6,48.6 -52.7,47.8
-      -53.1,46.7 -54.1,47.4 -55.7,46.9 -56,47.7 -57.5,47.6`,
-    "Baffin Island": `-89,73.1 -85,73.6 -81,73.9 -80,72.9 -77,73 -73,71.8 -71,71.3 -70.2,70.4 -67.3,69 -65.4,68
-      -63,67.5 -62,66.7 -64.7,65.7 -63.5,64.5 -65,63.2 -68,64 -66.9,62.7 -65.1,62.1 -67.7,62
-      -70,63 -74,64.4 -77.5,65 -77.8,66.5 -74,66.7 -73.3,68.1 -75,69.7 -78.9,70.6 -81.3,70.1
-      -85,70.1 -87.5,70 -89.5,71.6`,
-    "Ellesmere": `-90,81.5 -85,82.5 -74.5,83.1 -64,82.9 -61.5,82.3 -67,80.9 -69.8,79.6 -73.4,78.7 -75,76.7
-      -78.8,76.4 -82,76.7 -82.6,77.7 -86,78.3 -83.9,79.5 -86,79.8`,
-    "Victoria Island": `-116,71 -114,71.8 -118.8,72.6 -117,73.3 -114,73.4 -110,72.9 -107.8,73.2 -105.3,72 -104,70.5
-      -107.6,69.2 -112,68.5 -115,69.3`,
-    "Japan": `132.6,35.5 134.7,35.6 135.8,35.6 137.2,36.6 137,37.4 138.9,38 139.9,39 140,40.7 140.8,41.5
-      141.4,40.8 142.1,39.5 141.7,38.4 141,37.6 140.9,35.6 140.1,35 139.6,35.5 139,34.6
-      138.1,34.7 136.8,34.4 135.8,33.5 135.3,34.8 133.2,34.3 131.8,34.1 130,34.1`,
-    "Hokkaido": `140.4,43.1 141.5,43.3 141.5,45.1 142,45.6 144.2,44 145.2,44.4 145.7,43.3 144.4,43 143.3,42
-      141.7,42.6 141.2,41.9 140,41.6`,
-    "Sakhalin": `141.8,54.3 142.6,54.4 143.4,53.2 143.2,51.3 144.3,49 143.6,46.2 142.7,46.8 142.2,45.9
-      141.9,47.9 142.2,50.4`,
-    "Taiwan": `121.5,25.3 122,24.9 121.5,23.3 120.7,21.9 120.2,22.6 120.1,23.5`,
-    "Sri Lanka": `79.9,9.7 80.7,9.3 81.8,7.4 81.4,6.2 80.4,6 79.8,6.9`,
-    "Sumatra": `95.2,5.7 96.8,5.3 98.6,3.8 99.7,2.7 101.5,1.5 103.3,0.5 103.7,-0.8 105.7,-2.5 105.8,-5.8
-      104.7,-5.9 103,-4.6 101.6,-2.9 100.2,-0.6 99,1.6 97.4,2.4 96.5,4`,
-    "Java": `105.2,-6.4 106.7,-6 108.2,-6.3 109,-6.8 110.4,-6.8 111.2,-6.4 112.8,-6.9 114.5,-7.8
-      114.4,-8.7 112.7,-8.4 110.2,-8.2 108.5,-7.8 106.4,-7.4`,
-    "Borneo": `108.8,1.2 110.9,1.7 112.7,2.8 113.9,4.2 115.2,4.9 116.8,6.9 117.8,6.7 117.8,5.7 119.1,5.4
-      118.3,4.2 117.6,4.1 118,2.4 119.1,1.1 117.6,0.5 117.4,-1.2 116.2,-3.7 114.7,-4.2 113.2,-3.1
-      111.7,-3.6 110.5,-2.9 109.1,-1.9`,
-    "Sulawesi": `119.4,-5.6 119.5,-3.5 119,-2.9 119.8,-0.9 120,0.8 121,1.3 123.2,0.4 125,1.7 124.5,0.5
-      123,-0.9 121.4,-0.9 121,-1.4 122.3,-1.8 123.7,-0.7 123.3,-2.1 122.3,-2.7 123.1,-4.5
-      122.6,-5.5 121.6,-4.1 120.8,-2.8 120.4,-5.4`,
-    "New Guinea": `130.9,-0.9 132,-0.4 134.2,-0.7 134.3,-2.8 135.6,-3.3 136.8,-1.7 138.2,-1.6 140,-2.4
-      142.1,-2.8 144,-3.4 145.7,-4.7 146.4,-5.7 148,-5.8 147.6,-6.9 147.1,-7.6 148.3,-8.1
-      149.7,-9.6 150.9,-10.2 150.4,-10.7 148.2,-10.1 146.7,-9.5 145.2,-7.9 144,-7.6 143.3,-8.2
-      142.1,-9.1 140.7,-8.5 138.9,-8.3 137.8,-6.8 136.3,-5.3 134.8,-4.2 133,-4.1 132,-2.9
-      133.8,-2.6 132.4,-2.2`,
-    "New Zealand North Island": `172.7,-34.5 173.4,-34.9 174.6,-36.4 175.5,-37.2 175.6,-36.7 176.2,-37.6 177.7,-37.7
-      178.5,-37.5 178.3,-38.7 177,-39.1 176.9,-39.8 175.4,-41.6 174.6,-41.3 175.2,-40.3
-      174.4,-39.7 173.8,-39.3 174.6,-38.8 174.7,-37.8`,
-    "New Zealand South Island": `166.5,-46.2 167.1,-45 168.5,-44.1 169.3,-43.4 170.8,-42.7 171.5,-41.6 172.1,-40.6
-      173.2,-41.2 174.3,-41 174.1,-41.8 173.4,-42.5 172.9,-43.5 171.3,-44.3 170.8,-45.7
-      169.1,-46.6 167.9,-46.4`,
-    "Luzon": `119.9,18.5 122,18.5 122.5,17.1 121.8,16 121.6,14.7 122.6,14.2 124,13 123.3,12.8 121.6,13.8
-      120.6,13.9 120.8,14.6 120,15.5`,
-    "Mindanao": `121.9,7.1 122.3,8.1 123.4,8.6 124,8.2 124.7,8.9 125.5,9.8 126.3,9.3 126.5,7 125.6,6
-      125.2,6.9 124.3,6 124,7.5 123.3,7.8 122.1,6.8`,
-    "Caspian Sea": `48.2,46.6 50,47 52.1,46.6 51.5,45.4 50.1,44.6 51.2,44.4 51.4,43.2 52.8,42.8 52.7,41.8
-      53.1,40.7 52.8,40 53.8,38.4 53.6,36.9 51,36.7 49.4,37.4 48.8,38.5 49.2,39.1 50.3,40.2
-      49.6,40.6 48.3,42 47.5,43 47,44.6`,
-    "Black Sea": `27.4,41.4 28,42.5 27.8,43.2 28.6,43.7 29.7,45.1 30.6,46.3 32.1,46.6 33.5,46.1 32.5,45.5
-      33.4,45.1 33.5,44.5 34.1,44.4 35.5,45.1 36.5,45.3 35,45.9 34.9,46.4 36.5,46.7 38,47.1
-      39.2,47.2 38,46.1 37.7,45.5 36.6,45.1 38.1,44.5 39.8,43.5 40.9,43 41.7,42.5 41.5,41.5
-      40.1,41 38,40.9 36.3,41.3 35.2,42 33.5,42 32.3,41.7 31.2,41.1 29.2,41.2`,
-    "Lake Superior": `-92.1,46.7 -90,47.7 -88.3,48.2 -87.3,48.8 -85,47.9 -84.7,46.5 -85.9,46.7 -87.3,46.5
-      -88.5,47.2 -90.3,46.6`,
-    "Lake Michigan": `-87.9,45.8 -86.6,45.9 -85.1,45.6 -86.2,44.7 -86.4,43.4 -86.2,42.1 -87.1,41.6 -87.6,42.2
-      -87.9,43.4 -87.4,44.8`,
-    "Lake Huron": `-84.6,46.1 -83,46.2 -80,45.8 -79.8,44.9 -81.2,44.7 -81.7,45.2 -82.2,43.4 -82.8,44
-      -83.8,43.7 -83.2,44.6 -83.7,45.5`,
-    "Tasmania": `144.7,-40.7 146,-41.1 148.3,-40.8 148.3,-42.1 147.7,-43.1 146.7,-43.6 145.5,-42.9`,
-    "Banks Island": `-125.9,72 -123.3,74.2 -119.5,74.5 -116,74.1 -117.8,72.4 -120.4,71.5 -123.2,71`,
-    "Devon Island": `-92,74.6 -90,75.6 -86.5,75.6 -84,75.9 -79.5,75.7 -79.7,74.9 -83.5,74.5 -87.7,74.4`,
-    "Crete": `23.5,35.5 24.6,35.4 25.4,35.3 26.3,35.3 26.2,35 24.8,34.9 23.5,35.2`,
-    "Cyprus": `32.3,35.1 33.5,35.4 34.6,35.7 34,35 33.1,34.6 32.3,34.7`,
-  };
-  const inlandWater = new Set(['Caspian Sea', 'Black Sea', 'Lake Superior', 'Lake Michigan', 'Lake Huron']);
-  const landforms = Object.entries(shorelines).map(([name, ring]) => {
-    const vertices = ring.trim().split(/\s+/).map(pair => pair.split(',').map(Number));
-    const points = [];
-    for (let i = 0; i < vertices.length; i++) {
-      const [lon, lat] = vertices[i];
-      const [nextLon, nextLat] = vertices[(i + 1) % vertices.length];
-      const dLon = (nextLon - lon + 540) % 360 - 180;
-      const dLat = nextLat - lat;
-      const steps = Math.max(1, Math.ceil(Math.max(Math.abs(dLon), Math.abs(dLat)) / 2));
-      for (let j = 0; j < steps; j++) points.push([lon + dLon * j / steps, lat + dLat * j / steps]);
-    }
-    const water = inlandWater.has(name);
-    const node = element('path', {
-      'data-feature': name, fill: water ? oceanColor : landColor,
-      'stroke-width': water ? 0.38 : 0.66, 'vector-effect': 'non-scaling-stroke'
-    }, coastLayer);
-    return { points, node };
-  });
-
-  const pointText = point => point[0].toFixed(2) + ',' + point[1].toFixed(2);
-  function limbPoint(a, b) {
-    const t = a[2] / (a[2] - b[2]);
-    const x = a[0] + t * (b[0] - a[0]) - cx, y = a[1] + t * (b[1] - a[1]) - cy;
-    const scale = radius / Math.hypot(x, y);
-    return [cx + x * scale, cy + y * scale];
-  }
-  const limbAngle = p => Math.atan2(p[1] - cy, p[0] - cx);
-  const clockwise = (a, b) => (b - a + 2 * Math.PI) % (2 * Math.PI);
-
-  function visibleLand(points, rotation) {
-    const view = points.map(([lon, lat]) => project(lon, lat, rotation));
-    const behind = view.findIndex(p => p[2] <= 0);
-    if (behind < 0) return 'M' + view.map(pointText).join('L') + 'Z';
-
-    // Keep just the near-side coastline runs. Stitch their ends along the true
-    // spherical limb, so a skimming continent never closes with a straight chord.
-    const runs = [];
-    let a = view[behind], run;
-    for (let n = 1; n <= view.length; n++) {
-      const b = view[(behind + n) % view.length];
-      if (b[2] > 0) {
-        if (a[2] <= 0) {
-          run = [limbPoint(a, b)];
-          runs.push(run);
-        }
-        run.push(b);
-      } else if (a[2] > 0) {
-        run.push(limbPoint(a, b));
-      }
-      a = b;
-    }
-    const entries = runs.map(run => limbAngle(run[0]));
-    const used = new Set();
-    let shape = '';
-    for (let i = 0; i < runs.length; i++) {
-      if (used.has(i)) continue;
-      let index = i;
-      shape += 'M' + pointText(runs[i][0]);
-      while (!used.has(index)) {
-        used.add(index);
-        const slice = runs[index];
-        shape += 'L' + slice.slice(1).map(pointText).join('L');
-        const exit = limbAngle(slice[slice.length - 1]);
-        let next = i, span = Infinity;
-        for (let j = 0; j < runs.length; j++) {
-          const distance = clockwise(exit, entries[j]);
-          if (distance < span) { next = j; span = distance; }
-        }
-        shape += 'A' + radius + ',' + radius + ' 0 ' + (span > Math.PI ? '1' : '0')
-          + ' 1 ' + pointText(runs[next][0]);
-        index = next;
-      }
-      shape += 'Z';
-    }
-    return shape;
-  }
-
   // The graticule lies on the visible surface; its equator has a distinct weight.
   function gridLine(points, equator = false) {
     const node = element('path', {
@@ -367,8 +93,6 @@
     gridLine(samples(t => [lon, -90 + 180 * t]));
   for (let lat = -60; lat <= 60; lat += 30)
     gridLine(samples(t => [-180 + 360 * t, lat], 180), lat === 0);
-  element('circle', { cx, cy, r: radius, fill: 'none', stroke: 'url(#earth-rim)',
-    'stroke-width': 1.2, 'vector-effect': 'non-scaling-stroke' }, geometryLayer);
   // Tracks and satellites share the same tilted orbital plane and depth.
   const defs = element('defs', {});
   const halo = element('radialGradient', {id:'craft-halo'}, defs);
@@ -440,7 +164,6 @@
     return [boat.lon + 4 * Math.cos(angle), boat.lat + 2 * Math.sin(angle)];
   }
   // Original conceptual fluid atlas; these are visual periods, not model data.
-  const flowInk = { air: '#f1f9ff', ocean: '#a7f6ff' };
   const exchangeInk = { momentum: '#eaf5ff', heat: '#ffad70', moisture: '#62e6ff' };
   function path(d, attrs, parent) {
     return element('path', { d, fill: 'none', stroke: 'currentColor', 'stroke-width': 1,
@@ -470,205 +193,535 @@
   }
   const exchangeLayer = element('g', { class: 'atlas-exchange' }, exchangeSvg);
   const atlasRoutes = [];
-  const channels = {};
-  function trace(points) {
-    return points.map(([x, y], i) => (i ? 'L' : 'M') + x.toFixed(2) + ' ' + y.toFixed(2)).join('');
-  }
-  function measureRoute(item) {
-    item.lengths = [0];
-    for (let i = 1; i < item.points.length; i++) {
-      const a = item.points[i - 1], b = item.points[i];
-      item.lengths.push(item.lengths[i - 1] + Math.hypot(b[0] - a[0], b[1] - a[1]));
-    }
-    item.length = item.lengths[item.lengths.length - 1];
-    item.base.setAttribute('d', trace(item.points));
-  }
-  function pointAt(item, distance) {
-    const d = Math.max(0, Math.min(item.length, distance));
-    let lo = 1, hi = item.lengths.length - 1;
-    while (lo < hi) {
-      const mid = (lo + hi) >> 1;
-      if (item.lengths[mid] < d) lo = mid + 1; else hi = mid;
-    }
-    const a = item.points[lo - 1], b = item.points[lo];
-    const f = (d - item.lengths[lo - 1]) / (item.lengths[lo] - item.lengths[lo - 1] || 1);
-    return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
-  }
-  function flow(id, points, parent, system, layer, period, seed, options = {}) {
-    const group = element('g', { class: 'atlas-flow', 'data-flow': id,
-      'data-system': system, 'data-layer': layer, 'data-period': period }, parent);
-    const ink = system === 'exchange' ? exchangeInk[options.channel] : flowInk[system];
-    const base = path('', { stroke: ink, 'stroke-opacity': options.opacity ?? 0.55,
-      'stroke-width': options.width ?? 1.05, ...options.attrs }, group);
-    const trail = path('', { class: 'flow-trail', stroke: ink,
-      'stroke-width': options.trailWidth ?? 1.4, 'stroke-opacity': 0.88 }, group);
-    const dot = element('circle', { class: 'flow-node', r: options.radius ?? 1.15,
-      fill: ink }, group);
-    const vector = path('', { class: 'flow-direction', stroke: ink,
-      'stroke-width': 1.15 }, group);
-    const item = { base, trail, dot, vector, points, system, period, seed,
-      brightness: options.brightness ?? 0.93, response: options.response };
-    measureRoute(item);
-    atlasRoutes.push(item);
-    return item;
-  }
-  // The two sections use the same oblique projection. Depth z runs from the
-  // front to the back of each box. The sea surface and lower air face match.
+  // World coordinates x, y and z run across, down, and into each control volume.
+  // Only the interface is exploded. Water parcels keep a continuous vertical
+  // coordinate spanning air, the enlarged gap, and the moving ocean surface.
+  const smooth = (lo,hi,x) => phase(x,lo,hi);
   const tau = 2 * Math.PI;
-  const projectBox = (x, y, z) => [8 + 156 * x + 48 * z, 29 + 140 * y - 23 * z];
-  function volume(parent, system, names) {
-    const ocean = system === 'ocean';
-    const box = element('g', { class: 'fluid-volume' }, parent);
-    path('M8 29L56 6H212V146L164 169H8Z',
-      { fill: 'url(#' + system + '-column)', stroke: 'none' }, box);
-    path('M56 6V146H212M56 146L8 169', { opacity: .36, 'stroke-dasharray': '2 3' }, box);
-    const cuts = ocean ? [0.28, 0.59] : [1/3, 2/3];
-    for (const y of cuts) {
-      const plane = [[0,y,0],[1,y,0],[1,y,1],[0,y,1],[0,y,0]];
-      path(trace(plane.map(p => projectBox(...p))), { opacity: .31, 'stroke-width': .85 }, box);
+  const { sin, cos, abs } = Math;
+  const wrap = x => x - Math.floor(x);
+  const projectBox = (x,y,z) => [8 + 156*x + 48*z, 29 + 140*y - 23*z];
+  const airHeight = airSvg.viewBox.baseVal.height;
+  const gap = exchangeSvg.viewBox.baseVal.height;
+  const seaOrigin = airHeight + gap;
+  const compact = matchMedia('(max-width: 850px), (pointer: coarse)').matches;
+  const cloudMaps = [];
+  const outline = new Path2D('M8 29L56 6H212V146L164 169H8Z');
+  function field(svg) {
+    // An older cached homepage contains SVGs without the positioning wrappers.
+    if (svg.parentNode === subsystems) {
+      const wrap = document.createElement('div');
+      wrap.className = svg.getAttribute('class');
+      svg.removeAttribute('class');
+      svg.before(wrap);
+      wrap.append(svg);
+      if (svg===exchangeSvg) svg.style.overflow = 'visible';
     }
-    // A sparse upper reference grid becomes a rippled free surface over water.
-    const top = (x, z) => projectBox(x, ocean ?
-      .025 * Math.sin(x * tau * 2 - 4 * z) * Math.sin(Math.PI * x) * Math.sin(Math.PI * z) : 0, z);
-    let mesh = '';
-    const rows = ocean ? 13 : 4;
-    for (let i = 1; i < rows; i++) mesh += trace(samples(x => top(x, i / rows), 48));
-    for (let i = 1; i < 13; i++) mesh += trace(samples(z => top(i / 13, z), 16));
-    path(mesh, { opacity: ocean ? .54 : .3, 'stroke-width': .6 }, box);
-    path('M8 29H164L212 6H56Z', { fill: ocean ? 'url(#ocean-surface)' : 'currentColor',
-      stroke: 'none', opacity: ocean ? 1 : .055 }, box);
-    const interior = element('g', { class: 'fluid-streams' }, box);
-    path('M8 29L56 6H212V146L164 169H8ZM8 29H164L212 6M164 29V169',
-      { 'stroke-width': 1, opacity: .8 }, box);
-    path(ocean ? 'M8 29H164L212 6' : 'M8 169H164L212 146',
-      { stroke: flowInk[system], 'stroke-width': 1.45 }, box);
-    path('M8 35V29H14M158 29H164V35M206 6H212V12M8 163V169H14M158 169H164V163M212 140V146L207 148.4',
-      { stroke: flowInk[system], 'stroke-width': 1.45 }, box);
+    const canvas = document.createElement('canvas');
+    canvas.className = 'fluid-field';
+    canvas.setAttribute('aria-hidden', 'true');
+    const scale = compact ? 1.5 : 2;
+    canvas.width = 220*scale;
+    canvas.height = svg.viewBox.baseVal.height*scale;
+    // Match the SVG viewBox even when a previous stylesheet is still cached.
+    canvas.style.cssText = 'position:absolute;left:0;top:0;width:61.11111%;height:100%';
+    svg.style.position = 'relative';
+    svg.before(canvas);
+    const ctx = canvas.getContext('2d');
+    ctx.scale(scale,scale);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    return ctx;
+  }
+  const air = field(airSvg), sea = field(oceanSvg), contact = field(exchangeSvg);
+
+  function volume(parent, ocean, names) {
+    const box = element('g', { class: 'fluid-volume' }, parent);
+    path(ocean ? 'M8 29V169H164L212 146V6M164 29V169' :
+      'M8 29L56 6H212V146L164 169H8ZM8 29H164L212 6M164 29V169',
+      { 'stroke-width': .8, opacity: ocean ? .4 : .46 }, box);
+    if (!ocean) path('M56 6V146H212M56 146L8 169',
+      { opacity: .18, 'stroke-dasharray': '2 3' }, box);
     const key = element('g', { class: 'fluid-key' }, parent);
     label(ocean ? 'Ocean' : 'Atmosphere', 239, 22, key, 'atlas-system-name');
     names.forEach((name, i) => {
       const y = [46, 90, 136][i];
-      path('M195 ' + y + 'h35', { opacity: .67, 'stroke-width': .8 }, key);
-      element('circle', { cx: 195, cy: y, r: 1.7, fill: 'currentColor' }, key);
+      path('M195 ' + y + 'h35', { opacity: .65, 'stroke-width': .8 }, key);
+      element('circle', { cx: 195, cy: y, r: 1.55, fill: 'currentColor' }, key);
       label(name, 239, y + 5, key);
     });
-    return interior;
   }
-  const air = volume(airSvg, 'air', ['Upper', 'Middle', 'Lower']);
-  const sea = volume(oceanSvg, 'ocean', ['Surface', 'Thermocline', 'Deep ocean']);
+  volume(airSvg, false, ['Upper', 'Middle', 'Lower']);
+  volume(oceanSvg, true, ['Surface', 'Thermocline', 'Deep ocean']);
 
-  // Each ribbon is a family of 3-D streamlines, with one moving tracer.
-  function ribbon(layer, field, count, period, seed, backwards = false) {
-    const system = field === air ? 'air' : 'ocean';
-    const shape = (x, u) => {
-      const w = tau * x;
-      const z = .5 + .41 * u;
-      switch (layer) {
-        case 'upper': return [x, .17 + .056 * Math.sin(w + 1.1*u) - .004*u, z];
-        case 'middle': return [x, .5 + .074 * Math.cos(w + 1.32*u) - .023*u, z + .06*Math.sin(w)];
-        case 'lower': return [x, .855 - .047*Math.sin(w*1.4 - u) + .006*u, z];
-        case 'surface': return [x, .14 + .026*Math.sin(w*2 - u) + .008*u, z];
-        case 'thermocline': return [x, .442 + .069*Math.cos(w*.88 + .41*u) - .009*u, z];
-        case 'deep': return [x, .8 - .071*Math.sin(w + 1.4*u) + .004*u, z + .045*Math.sin(w)];
-      }
-    };
-    const point = (t, u) => projectBox(...shape(backwards ? 1-t : t, u));
-    let strands = '';
-    for (let j = -count; j <= count; j++) {
-      if (j !== 0) strands += trace(samples(t => point(t, j / count), 56));
-    }
-    path(strands, { opacity: .47, 'stroke-width': .7 }, field);
-    flow(layer, samples(t => point(t, 0)), field, system, layer, period, seed,
-      { opacity: .78, trailWidth: 1.65, response: layer === 'surface' });
-  }
-  ribbon('upper', air, 5, 21, .66);
-  ribbon('middle', air, 5, 30, .61, true);
-  ribbon('lower', air, 4, 25, .51);
-  ribbon('surface', sea, 4, 28, .28);
-  ribbon('thermocline', sea, 6, 41, .28, true);
-  ribbon('deep', sea, 5, 58, .43);
-
-  // These lines connect processes across an exploded interface. They are not
-  // vertical force vectors or scaled fluxes. Wind stress is tangential.
-  const gap = exchangeSvg.viewBox.baseVal.height;
-  const airBase = projectBox(0, 1, .5)[1] - airSvg.viewBox.baseVal.height;
-  const seaTop = gap + projectBox(0, 0, .5)[1];
+  // Illustrative, reversible wind. Integral gives parcel displacement so a
+  // gust alters speed without teleporting the tracers. The surface lags.
+  const wind = t => .78*cos(.19*t) + .22*cos(.48*t);
+  const drift = t => .78/.19*sin(.19*t) + .22/.48*sin(.48*t);
+  const evaporation = t => .18 + .65*abs(wind(t)) + .17*smooth(-1,1,cos(.47*t));
+  const ascent = 4.6, maturation = 1.25;
+  const condensate = t => evaporation(t-ascent);
+  const rainfall = t => .16 + .84*smooth(.28,.87,condensate(t-maturation));
+  const cloudX = t => 147 + 2.6*drift(t-1);
+  const cloudBase = t => 94 + 3*sin(.45*t);
+  const gustLag = .85;
+  const heatUp = t => .25 + .39*evaporation(t) + .35*smooth(-1,1,cos(.35*t));
+  const heatDown = t => .18 + .72*smooth(-1,1,-cos(.35*t));
+  const airBase = projectBox(0,1,.5)[1] - airHeight;
+  const seaTop = gap + projectBox(0,0,.5)[1];
+  const channels = [];
   function channel(name, title, row, dash) {
     const ink = exchangeInk[name];
     const group = element('g', { class: 'exchange-channel', 'data-channel': name }, exchangeLayer);
-    const y = 16 + 25 * row;
+    const y = 16 + 25*row;
     path('M216 ' + y + 'h15', { stroke: ink, 'stroke-width': 1.75, 'stroke-dasharray': dash }, group);
     label(title, 239, y + 5, group, 'atlas-exchange-label');
-    channels[name] = { group, begin: .16 * row, finish: .68 + .16 * row };
-    return (id, start, end, up, period, seed) => {
+    channels.push({group,row});
+    return (id, start, end, up, strength) => {
+      const track = element('g', { class: 'atlas-flow', 'data-flow': id, 'data-layer': name }, group);
+      const line = path('', { stroke: ink, 'stroke-width': 1.32, 'stroke-dasharray': dash }, track);
+      const arrow = path('', { class: 'flow-direction', stroke: ink }, track);
+      const marker = element('circle', { r: 1.45, fill: ink }, track);
+      const stress = name === 'momentum';
+      if (stress) line.setAttribute('vector-effect','non-scaling-stroke');
       const a = up ? seaTop : airBase, b = up ? airBase : seaTop;
-      const wind = name === 'momentum';
-      const points = samples(t => {
-        const u = 1-t;
-        // Flatten the momentum trajectory along the interface at both ends.
-        const x = wind ? start + (end - start) * (t + .075*Math.sin(tau*t)) :
-          start + (end - start)*t + (up ? -3 : 3)*Math.sin(Math.PI*t);
-        return [x, a + (b - a)*(wind ? t*t*(1 + 2*u) : t)];
-      }, 64);
-      for (const [cx, cy] of [[start,a], [end,b]]) {
-        element('circle', { cx, cy, r: 1.8, fill: ink }, group);
-      }
-      return flow(id, points, group, 'exchange', name, period, seed, {
-        channel: name, width: 1.5, opacity: .9, trailWidth: 1.85,
-        radius: 1.45, attrs: { 'stroke-dasharray': dash }
+      // Only the connecting line crosses the gap. Its arrow is tangential
+      // to the sea surface, contracting through zero as the wind reverses.
+      line.setAttribute('d', stress ?
+        `M${start} ${a} C53 ${a} 53 ${a} 53 12 V76 Q53 ${b} ${end-8} ${b} H${end}` :
+        `M${start} ${a} C${start+3} 40 ${end-3} 46 ${end} ${b}`);
+      const x = (start+end)/2, sign = up ? -1 : 1;
+      arrow.setAttribute('d', stress ? `M${end-6} ${b-3}L${end} ${b}l-6 3` :
+        `M${x-3} ${43-sign*6}L${x} 43l3 ${-sign*6}`);
+      let points;
+      atlasRoutes.push(t => {
+        if (!points) {
+          const len = line.getTotalLength();
+          points = samples(p => line.getPointAtLength(len*p),128);
+        }
+        const amount = strength(t);
+        if (stress) {
+          const scale = Math.tanh(6*wind(t));
+          track.setAttribute('transform',`translate(53 0) scale(${scale} 1) translate(-53 0)`);
+        }
+        const f = 128*wrap(t/[3.4,4.3,up ? 3.12 : 1.5][row] + start*.13);
+        const i = Math.floor(f);
+        for (const axis of ['x','y']) marker.setAttribute('c'+axis,
+          points[i][axis]+(points[i+1][axis]-points[i][axis])*(f-i));
+        marker.style.opacity = Math.min(1,f/6,(128-f)/6).toFixed(2);
+        track.style.opacity = (.55+.45*amount).toFixed(2);
+        line.style.opacity = (.65+.26*amount).toFixed(2);
       });
     };
   }
-  const wind = channel('momentum', 'Wind stress', 0, 'none');
-  const heat = channel('heat', 'Heat', 1, '5 4');
-  const water = channel('moisture', 'Moisture', 2, '.5 4');
-  const stress = wind('wind-stress', 37, 70, false, 26, .12);
-  heat('heat-to-ocean', 91, 86, false, 24, .28);
-  heat('heat-to-air', 112, 117, true, 28, .66);
-  water('evaporation', 148, 151, true, 21, .3);
-  water('precipitation', 173, 176, false, 18, .7);
-  // Evaporation links moisture and latent heat. Rain is freshwater return, not a
-  // symmetric downward latent-heat branch; two heat paths do not imply net zero.
-  function channelProgress(name) {
-    const { begin, finish } = channels[name];
-    const t = Math.max(0, Math.min(1, (progress.exchange - begin) / (finish - begin)));
-    return t * t * (3 - 2 * t);
+  channel('momentum','Wind stress',0,'none')('wind-stress',32,74,false,t=>abs(wind(t)));
+  const heat = channel('heat','Heat',1,'5 4');
+  heat('heat-to-ocean',85,87,false,heatDown);
+  heat('heat-to-air',106,105,true,heatUp);
+  const water = channel('moisture','Moisture',2,'.6 4');
+  water('evaporation',125,123,true,evaporation);
+  water('precipitation',163,164,false,t=>rainfall(t-.7));
+
+  // Deterministic parcel seeds also yield a complete still composition.
+  let seed = 241;
+  const random = () => ((seed = Math.imul(seed,1664525)+1013904223 >>> 0)/4294967296);
+  const parcels = Array.from({length: 256}, () => ({
+    u:random(), v:random(), z:random(), s:random(), a:random()*tau
+  }));
+  function stroke(ctx, ink, alpha, width) {
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = width;
+    ctx.stroke();
   }
-  function renderSystems(force = false) {
-    for (const name of Object.keys(channels)) {
-      channels[name].group.style.opacity = channelProgress(name).toFixed(4);
+  function streak(ctx, ink, alpha, width, point, segments = 8) {
+    ctx.beginPath();
+    for (let j=0; j<=segments; j++) {
+      const [x,y] = point(j/segments);
+      if (j) ctx.lineTo(x,y); else ctx.moveTo(x,y);
     }
-    for (const item of atlasRoutes) {
-      if (!force && progress[item.system] === 0) continue;
-      const seconds = flowClocks[item.system];
-      const t = (seconds / item.period + item.seed) % 1;
-      const distance = t * item.length;
-      const head = pointAt(item, distance);
-      // Clamp at the inlet; never join the outlet and inlet across open space.
-      const tailStart = Math.max(0, distance - item.length * 0.16);
-      item.trail.setAttribute('d', trace(samples(u =>
-        pointAt(item, tailStart + (distance - tailStart) * u), 12)));
-      const fade = Math.min(1, t / 0.08, (1 - t) / 0.08);
-      let brightness = item.brightness * Math.max(0, fade);
-      if (item.response) {
-        const arrival = (flowClocks.exchange / stress.period + stress.seed) % 1;
-        brightness += 0.14 * channelProgress('momentum') * Math.max(0, fade)
-          * Math.exp(-Math.pow((arrival - 0.92) / 0.11, 2));
+    stroke(ctx,ink,alpha,width);
+  }
+  function gradient(ctx, y, bottom, stops) {
+    const g = ctx.createLinearGradient(0,y,0,bottom);
+    for (const [position,color] of stops) g.addColorStop(position,color);
+    return g;
+  }
+  function wash(ctx, x,y,w,h, color, alpha) {
+    ctx.save();
+    ctx.translate(x,y); ctx.scale(w,h);
+    const light = ctx.createRadialGradient(0,0,0,0,0,1);
+    light.addColorStop(0,color); light.addColorStop(1,'transparent');
+    ctx.globalAlpha = alpha; ctx.fillStyle = light; ctx.fillRect(-1,-1,2,2);
+    ctx.restore();
+  }
+
+  function makeCloud(index) {
+    // Bake a shallow volume once. The inclined light ray and view ray cross
+    // different parts of the turbulent density before reaching each voxel.
+    const cloud = document.createElement('canvas');
+    const w = cloud.width = 200, h = cloud.height = 90;
+    const ctx = cloud.getContext('2d',{willReadFrequently:true}), pixels = ctx.createImageData(w,h);
+    const thin = index === 2;
+    const cells = [
+      [[39,64,29,11],[61,55,24,21],[83,64,27,11],[100,44,32,31],[128,51,29,25],[160,62,31,12]],
+      [[32,52,27,10],[61,39,22,20],[93,50,32,14],[147,48,23,24],[172,54,18,10]],
+      [[56,51,49,16],[103,41,61,20],[156,42,39,14]]
+    ][index];
+    let seed = [214,239,245][index];
+    const field = new Float32Array(4096);
+    for (let i = 0; i < field.length; i++) {
+      seed = (Math.imul(seed,1664525) + 1013904223) >>> 0;
+      field[i] = seed / 2147483648 - 1;
+    }
+    function noise(x,y) {
+      const i = x|0, j = y|0, k = (j*71+i) & 4095;
+      const a = x-i, b = y-j;
+      return (1-b)*((1-a)*field[k]+a*field[(k+1)&4095]) +
+        b*((1-a)*field[(k+71)&4095]+a*field[(k+72)&4095]);
+    }
+    const light = new Float32Array(w*h).fill(1);
+    const alpha = new Float32Array(w*h), radiance = new Float32Array(w*h);
+    const density = new Float32Array(w*h).fill(-2);
+    for (const [cx,cy,rx,ry] of cells) {
+      const left = Math.max(0,cx-2*rx), right = Math.min(w,cx+2*rx);
+      for (let y = Math.max(0,cy-2*ry); y < Math.min(h,cy+2*ry); y++) {
+        const profile = 1-((y-cy)/ry)**2;
+        for (let x = left; x < right; x++) {
+          const p = y*w+x;
+          density[p] = Math.max(density[p],profile-((x-cx)/rx)**2);
+        }
       }
-      item.dot.setAttribute('cx', head[0].toFixed(2));
-      item.dot.setAttribute('cy', head[1].toFixed(2));
-      item.dot.setAttribute('opacity', brightness.toFixed(3));
-      item.trail.setAttribute('opacity', Math.max(0, fade).toFixed(3));
-      // Keep transfer directions legible at all phases, including paused frames.
-      const transfer = item.system === 'exchange';
-      if (transfer && !force) continue;
-      const tip = transfer ? pointAt(item, item.length * .53) : head;
-      const behind = pointAt(item, (transfer ? item.length * .53 : distance) - 1);
-      const angle = Math.atan2(tip[1] - behind[1], tip[0] - behind[0]);
-      const size = transfer ? 6.3 : 4.6;
-      const wing = a => [tip[0] - size * Math.cos(a), tip[1] - size * Math.sin(a)];
-      item.vector.setAttribute('d', trace([wing(angle - .5), tip, wing(angle + .5)]));
-      item.vector.setAttribute('opacity', transfer ? '1' : brightness.toFixed(3));
+    }
+    for (let y = 0, p = 0; y < h; y++) for (let x = 0; x < w; x++, p++) {
+      const base = density[p];
+      if (base < -.95) continue;
+      const u = x*(thin ? .017 : .062), v = y*(thin ? .19 : .083)+u*.26;
+      density[p] = base*.68 - index*.17 + .43*noise(u,v) + .3*noise(2*u,2*v) +
+        .2*noise(4*u,4*v) + .14*noise(8*u,8*v) + .09*noise(16*u,16*v);
+    }
+    for (let z = 0; z <= 14; z++) {
+      for (let y = h-1; y >= 0; y--) for (let x = w-1; x >= 0; x--) {
+        const p = y*w+x;
+        const sun = x < 3 || y < 4 ? 1 : light[p-4*w-3];
+        const d = density[p] - ((z-7)/8)**2;
+        if (d < -.55) { light[p] = sun; continue; }
+        const u = x*.13+z*.37, v = y*.14+z*.21;
+        const a = Math.min(.61, Math.max(0,d+.49*noise(u,v)+.21*noise(3*u,3*v))*(thin ? .19 : .65));
+        light[p] = sun*(1-a*.54);
+        radiance[p] += a*(sun-radiance[p]);
+        alpha[p] += a*(1-alpha[p]);
+      }
+    }
+    for (let p = 0; p < alpha.length; p++) {
+      if (!alpha[p]) continue;
+      const l = radiance[p]/alpha[p];
+      const x = p%w, y = (p/w)|0;
+      pixels.data[p*4] = 85+178*l;
+      pixels.data[p*4+1] = 121+152*l;
+      pixels.data[p*4+2] = 165+119*l;
+      pixels.data[p*4+3] = 255*alpha[p]*Math.min(1,x/9,y/8,(w-1-x)/9,(h-1-y)/8);
+    }
+    ctx.putImageData(pixels,0,0);
+    return cloud;
+  }
+
+  // The upper jet, return flow, and boundary layer have different shear.
+  // A vertical recirculation turns up over the moisture source and subsides
+  // downstream. Fade at open boundaries instead of drawing wraparound lines.
+  function atmosphere(t) {
+    air.save();
+    air.clip(outline);
+    air.fillStyle = gradient(air,6,169,[[0,'#457abe52'],[.43,'#477ab942'],[1,'#78c1fd55']]);
+    air.fill(outline);
+    air.fillStyle = '#a3ddff17';
+    air.fill(new Path2D('M8 29L56 6H212L164 29Z'));
+    air.fillStyle = '#02163722';
+    air.fill(new Path2D('M164 29L212 6V146L164 169Z'));
+    wash(air,64,64,82,90,'#74b5ff',.23);
+    wash(air,150,117,42,65,'#76cfff',.14+.2*rainfall(t));
+    const n = compact ? 74 : 106;
+    for (let i=0; i<n; i++) {
+      const {u,v,z,s,a} = parcels[i], layer = i%3;
+      const w = [t*.152, -t*.09, drift(t)*.185][layer];
+      const head = wrap(u+w*(.84+.3*s));
+      const length = .06+.27*s;
+      const alpha = (.18+.48*v)*smooth(0,.15,head)*smooth(0,.15,1-head);
+      const offset = layer===2 ? -.04 : .02;
+      streak(air,'#def3ff',alpha,.35+.48*s,f=>{
+        const x = head+(f-.5)*length;
+        const wave = sin(6*x + 2*z - .61*w);
+        const y = [.14,.46,.84][layer]+offset + (v-.5)*.106 +
+          .046*wave + .012*sin(13*x+a+.38*t) + (layer===1 ? .051*cos(x*8-z+t*.23) : 0);
+        return projectBox(x,y,z);
+      });
+    }
+    for (let i=118; i<166; i++) {
+      const {u,v,z,s} = parcels[i];
+      const angle = tau*u+t*(.54+.18*v);
+      streak(air,'#cbeaff',.13+.31*s,.45+.38*s,f=>{
+        const theta = angle-1.28*(1-f), r = .69+.31*v;
+        return projectBox(.36+.28*r*cos(theta)+.043*sin(t*.76+z*3+theta*2),
+          .635-.261*r*sin(theta)+.036*sin(3*theta+z*4+t*.36), z);
+      },14);
+    }
+    function bank(index,x,base,w,h,opacity) {
+      air.globalAlpha = opacity;
+      air.drawImage(cloudMaps[index],x-w/2,base-h*.8,w,h);
+    }
+    // Wind shear advects distinct wisps past the main convective column.
+    for (let i=0; i<4; i++) {
+      const q = wrap(i/4+t/39);
+      bank(2,300*q-40,44+8*cos(i*4+t*.29),112,23,.72*(1-cos(tau*q))*.5);
+    }
+    const mass = condensate(t), x = cloudX(t), base = cloudBase(t);
+    bank(1,68+10*cos(.32*t),78+3*sin(.35*t),105,37,.76);
+    bank(2,112+6*sin(.4*t),61,142,26,.49);
+    bank(0,x-8+5*cos(t*.5),base-4,117,39+24*mass,.61+.32*mass);
+    bank(1,x+4*sin(.85*t),base+5,86,28+9*mass,.68);
+    // Newly condensed filaments grow into the illuminated upwind edge.
+    for (let i=0; i<6; i++) {
+      const f = wrap(i/6+t/6.8), v = parcels[i].v;
+      bank(i%2,122+f*(x-120)+(v-.5)*33,base+10-f*20,24+f*37,12+22*f,
+        sin(Math.PI*f)*(.2+.57*mass));
+    }
+    bank(1,42+4*drift(t),121+3*cos(.46*t),78,26,.65);
+    air.restore();
+  }
+
+  // Short waves respond to the wind, swell continues across reversals.
+  // Integrate the signed wind rather than multiplying a changing speed by t.
+  function surfaceAt(t) {
+    const velocity = wind(t-gustLag);
+    const chop = .24+.76*abs(velocity), travel = drift(t-gustLag);
+    const short = travel*4.6, fine = travel*7.8;
+    return (x,z) => {
+      const swell = sin(.089*x+4*z-t*1.72 + .53*cos(6*z-.031*x+t*.42));
+      const cross = cos(.159*x-7*z-t*2.1+.71*swell);
+      const wrinkle = sin(.231*x+11*z-short+.64*cross+.31*cos(.13*x-5*z+t));
+      return 1.19*swell + .79*cross + chop*(1.17*wrinkle +
+        .38*sin(.43*x-17*z-fine+1.23*swell)+.27*cos(.55*x+27*z-fine*1.16+1.7*cross));
+    };
+  }
+  // Rasterize a height mesh from back to front. Resolve occlusion and shade
+  // each patch by its slope, with small capillary glints on the sunlit side.
+  const surface = document.createElement('canvas');
+  const meshScale = compact ? 1.5 : 2;
+  surface.width = meshScale*220; surface.height = meshScale*36;
+  const surf = surface.getContext('2d');
+  const mesh = surf.createImageData(surface.width,surface.height);
+  const ridge = new Int16Array(surface.width);
+  function drawWaves(level, t) {
+    const bytes = mesh.data, width = mesh.width;
+    const rows = compact ? 44 : 64;
+    bytes.fill(0);
+    ridge.fill(-1);
+    for (let j=rows; j>=0; j--) {
+      const z = j/rows;
+      const left = Math.round((8+48*z)*meshScale), end = left+156*meshScale;
+      let previous = level((left-1)/meshScale,z);
+      for (let i=left; i<end; i++) {
+        const x = i/meshScale, h = level(x,z);
+        const y = Math.round((29-23*z+h)*meshScale);
+        const slope = (h-previous)*meshScale;
+        previous = h;
+        const flicker = sin(1.71*x+53*z-t*3.2+h)+cos(1.17*x-85*z+t*3.7-2*h);
+        const skylight = smooth(-.53,.43, slope+.09*flicker);
+        const glint = smooth(.41,.92,slope+.17*flicker-.046*h);
+        const foam = smooth(1.42,3.2,-h+.26*flicker);
+        const light = Math.max(glint,.78*foam);
+        const r = 5+36*skylight+189*light;
+        const g = 67+99*skylight+91*light;
+        const b = 130+82*skylight+54*light;
+        const top = ridge[i]<0 ? y : Math.min(y,ridge[i]);
+        for (let k=top; k<=y; k++) {
+          const p = 4*(i+k*width);
+          bytes[p] = r; bytes[p+1] = g; bytes[p+2] = b; bytes[p+3] = 250;
+        }
+        ridge[i] = y;
+      }
+    }
+    surf.putImageData(mesh,0,0);
+    sea.globalAlpha = 1;
+    sea.drawImage(surface,0,0,220,36);
+    streak(sea,'#b2f7ff',.77,.8,f=>{
+      const x = 8 + 156*f;
+      return [x,29+level(x,0)];
+    },96);
+  }
+
+  // Depth-dependent stratification, tilted eddies and slow overturning.
+  // z also changes along an eddy so the far side recedes behind the core.
+  function ocean(t, level) {
+    sea.save();
+    sea.clip(outline);
+    sea.fillStyle = gradient(sea,8,169,[
+      [0,'#25b5dae8'],[.21,'#057cbeec'],[.46,'#0b478ad9'],[.71,'#0a336bdc'],[1,'#041836ee']
+    ]);
+    sea.fill(outline);
+    const transmission = gradient(sea,22,125,[[0,'#8cffff75'],[1,'#519aff00']]);
+    sea.fillStyle = transmission;
+    for (let i=0; i<36; i++) {
+      const {u,v,s,a} = parcels[i];
+      const x = 8+u*185 + 4*sin(t*1.28+a);
+      sea.globalAlpha = .12+.29*v;
+      sea.beginPath();
+      sea.moveTo(x,17);
+      sea.lineTo(x+2+6*s,17);
+      sea.lineTo(x+55+22*s,135);
+      sea.lineTo(x+41,135);
+      sea.fill();
+    }
+    // Internal waves displace closely spaced density layers together.
+    function depth(x,z) {
+      return .37+.052*sin(6*x+.7*z-t*.4)+.019*sin(13*x-2*z+t*.58);
+    }
+    for (let i=0; i<25; i++) {
+      const z = parcels[i].z;
+      const y = (i/24-.5)*.26;
+      const point = x => projectBox(x,depth(x,z)+y,z);
+      streak(sea,'#62eaff',.05+.16*(1-abs(y)*6),.48+parcels[i].s,point,40);
+    }
+    // Wind-driven mixed layer above a return flow and an abyssal cell.
+    const shift = drift(t-gustLag);
+    for (let i=0; i<(compact ? 135 : 205); i++) {
+      const {u,v,z,s,a} = parcels[i];
+      const top = i%3===0, deep = i%3===1;
+      const head = wrap(u + (top ? .124*shift : deep ? .019*t : -.041*t)*(.75+.45*v));
+      const alpha = (.11+.52*s)*smooth(0,.12,head)*smooth(0,.12,1-head);
+      streak(sea,deep ? '#90cffe' : '#abfaff',alpha,.38+.59*v,f=>{
+        const x = head + (f-.5)*(.045+.21*s);
+        const y = top ? .12+.114*(v-.5)+.017*sin(x*19+3*z-t*1.6) :
+          deep ? .827+.066*sin(7*x-2*z-t*.26)+.099*(v-.5) :
+          depth(x,z)+.046*sin(a+t*.39)+.01*cos(x*20+3*z);
+        return projectBox(x,y,z+.031*sin(x*5+a+t*.35));
+      });
+    }
+    for (let i=0; i<63; i++) {
+      const {u,z,s,v,a} = parcels[i];
+      const angle = tau*u+t*(.16+.09*v);
+      streak(sea,'#7be0ff',.14+.39*v,.42+.46*s,f=>{
+        const p = angle-1.07*(1-f);
+        const x = .5+(.36+.105*s)*cos(p);
+        const y = .56+(.24+.087*s)*sin(p)+.022*sin(x*10+t*.31+a);
+        return projectBox(x,y,z);
+      },14);
+    }
+    for (let k=0; k<2; k++) {
+      const dir = k ? -1 : 1;
+      const cx = (k ? .69 : .305) + .036*sin(.31*t+k*2);
+      const cy = (k ? .35 : .52) + .043*cos(.35*t+k);
+      const size = (k ? .16 : .21)*(1+.12*sin(.54*t+k));
+      const [px,py] = projectBox(cx,cy,.52);
+      wash(sea,px,py,45,26,'#26dbee',.25);
+      wash(sea,px,py,19,11,'#051947',.64);
+      for (let i=0; i<(compact ? 52 : 73); i++) {
+        const {u,v,s,z} = parcels[79*k+i];
+        const angle = tau*u+dir*t*(.53+.41*(1-v));
+        const radius = size*(.15+.88*v);
+        streak(sea,i%4 ? '#85efff' : '#d1faff',.16+.47*s,.36+.59*s,f=>{
+          const q = angle-dir*(1-f)*(.44+1.64*s);
+          const r = radius*(1.18-.35*f+.064*sin(3*q+t*.48));
+          return projectBox(cx+r*cos(q), cy+.4*r*sin(q)+.09*r*cos(q)+.021*(z-.5),
+            .5-1.48*r*sin(q)+.09*(z-.5));
+        },13);
+      }
+    }
+    for (const {u,v,z,a} of parcels) {
+      sea.globalAlpha = .07+.46*v;
+      sea.fillStyle = '#bcefff';
+      const [x,y] = projectBox(wrap(u+.022*t*cos(a)),.09+.87*wrap(z+.017*sin(t*.42+a)),v);
+      sea.fillRect(x,y,.5+v*.53,.5+v*.53);
+    }
+    sea.globalAlpha = 1;
+    sea.fillStyle = '#0015374d';
+    sea.fill(new Path2D('M164 29L212 6V146L164 169Z'));
+    sea.restore();
+    drawWaves(level,t);
+  }
+
+  // The same parcels cross all three canvases. At contact each falling
+  // streak becomes a short, expanding capillary ring at its actual landing.
+  function waterCycle(t, level) {
+    const layers = [[air,0,airHeight],[contact,airHeight,gap],[sea,seaOrigin,36]];
+    function segment(x,y,dx,dy,ink,alpha,width) {
+      for (const [ctx,offset,h] of layers) {
+        if (y+Math.max(0,dy)<offset || y+Math.min(0,dy)>offset+h) continue;
+        ctx.beginPath();
+        ctx.moveTo(x,y-offset);
+        ctx.lineTo(x+dx,y-offset+dy);
+        stroke(ctx,ink,alpha,width);
+      }
+    }
+    for (const [ctx,y] of layers) {
+      wash(ctx,123,seaOrigin+16-y,24,41,'#8bffff',.35*evaporation(t));
+      wash(ctx,105,seaOrigin+19-y,16,21,'#ffae78',.44*heatUp(t));
+      wash(ctx,87,seaOrigin+17-y,14,20,'#ffc297',.37*heatDown(t));
+      wash(ctx,cloudX(t-.6),164-y,21,80,'#79ccff',.17*rainfall(t-.6));
+    }
+    for (let i=0; i<(compact ? 74 : 106); i++) {
+      const {u,v,z,s,a} = parcels[i];
+      const f = wrap(u+t/ascent);
+      const release = t-ascent*f;
+      const y = seaOrigin + 29 - z*23;
+      const x = 123+(v-.5)*16;
+      const height = y+level(x,z);
+      const rise = q => [
+        x+sin(7*q+a+t*.79)*(1+3*q) + (cloudX(t)-x)*q**4,
+        height+(cloudBase(t)-height)*q
+      ];
+      const [px,py] = rise(f), [tx,ty] = rise(f*.976);
+      if (i%8===0) {
+        for (const [ctx,offset,h] of layers) {
+          if (py>offset-15 && py<offset+h+15) {
+            wash(ctx,px,py-offset,5+f*6,15,'#79ecff',.14*evaporation(release));
+          }
+        }
+      }
+      segment(px,py,tx-px,ty-py,'#a2fdff',(.15+.49*s)*evaporation(release)*smooth(0,.12,1-f),.52+.5*s);
+    }
+    for (let i=0; i<(compact ? 110 : 166); i++) {
+      const {u,v,z,s} = parcels[i];
+      const fall = 1.26+.44*s;
+      const age = wrap(u+t/(fall+.79))*(fall+.79);
+      const release = t-age;
+      const strength = rainfall(release);
+      const base = cloudBase(release) - v*4;
+      const x0 = cloudX(release)+(v+u-1)*34;
+      const x1 = x0 + 9*wind(release);
+      const d = Math.max(z,.08,(x1-163)/48);
+      const f = Math.min(1,age/fall);
+      const y = 29-23*d+level(x1,d);
+      const alpha = (.18+.5*s)*strength;
+      if (f<1) {
+        segment(x0+(x1-x0)*f,base+(seaOrigin+y-base)*f,
+          (x0-x1)*.031,-Math.min(4+5*s,age*110),'#bfefff',alpha,.42+.34*s);
+      } else if (s>.64) {
+        const q = (age-fall)/.79;
+        sea.beginPath();
+        sea.ellipse(x1,y,.55+q*7,.31+q*2.1,0,0,tau);
+        stroke(sea,'#e5ffff',Math.min(1,1.6*alpha)*(1-q),.95-.42*q);
+      }
+    }
+  }
+
+  function renderSystems() {
+    if (progress.air<=0) return;
+    const t = fluidTime;
+    while (cloudMaps.length<3) cloudMaps.push(makeCloud(cloudMaps.length));
+    for (const ctx of [air,contact,sea]) {
+      ctx.globalAlpha = 1;
+      ctx.clearRect(0,0,220,airHeight);
+    }
+    const level = surfaceAt(t);
+    atmosphere(t);
+    if (progress.ocean>0) ocean(t,level);
+    waterCycle(t,level);
+    if (progress.exchange>0) {
+      for (const {group,row} of channels) {
+        group.style.opacity = phase(progress.exchange,.16*row,.68+.16*row).toFixed(3);
+      }
+      for (const updateRoute of atlasRoutes) updateRoute(t);
     }
   }
 
@@ -676,7 +729,7 @@
   const timeline = { earthEnd: 850, airEnd: 1410, oceanEnd: 1630, end: 2320 };
   const layout = hero.closest('main.content') || hero;
   const progress = { earth: 0, air: 0, ocean: 0, exchange: 0 };
-  const flowClocks = { air: 0, ocean: 0, exchange: 0 };
+  let fluidTime = 3.3;
   let playhead = 0, targetOpen = false, hoverTimer = null;
   let state = 'RESTING', hovering = false, suppressHover = false;
   function phase(time, start, end) {
@@ -708,7 +761,7 @@
     targetOpen = open;
     if (still()) playhead = open ? timeline.end : 0;
     syncProgress();
-    if (still()) { render(elapsed / 1000); renderSystems(true); }
+    if (still()) render(elapsed / 1000);
     else update();
   }
   function open() { requestDirection(true); }
@@ -759,14 +812,87 @@
 
   // Orthographic ray/sphere intersection, with the same tilt and meridian as
   // project(). NASA Blue Marble composites are illustrative, never live weather.
-  // The vector globe remains functional if WebGL or the maps are unavailable.
+  // A smaller CPU projection uses the same maps if WebGL is unavailable.
+  // Precompute the view and illumination once. Only longitude changes per frame.
+  function softwareEarth(canvas, maps) {
+    const size = canvas.width = canvas.height = 384;
+    const ctx = canvas.getContext('2d');
+    const image = ctx.createImageData(size, size);
+    const [surface, clouds, lights] = maps.map(img => {
+      const temp = document.createElement('canvas');
+      temp.width = 1024; temp.height = 512;
+      const sample = temp.getContext('2d');
+      if (img) sample.drawImage(img, 0, 0, 1024, 512);
+      return sample.getImageData(0, 0, 1024, 512).data;
+    });
+    const uv = new Int32Array(size * size).fill(-1);
+    const daylight = new Float32Array(uv.length), limb = new Float32Array(uv.length);
+    const scale = 2.25 / size;
+    for (let i = 0; i < uv.length; i++) {
+      const x = (i % size + .5) * scale - 1.125;
+      const y = 1.125 - (Math.floor(i / size) + .5) * scale;
+      const z2 = 1 - x*x - y*y;
+      if (z2 < 0) continue;
+      const z = Math.sqrt(z2);
+      const lat = Math.asin(y*Math.cos(tilt) + z*Math.sin(tilt));
+      const lon = Math.atan2(x, z*Math.cos(tilt) - y*Math.sin(tilt));
+      uv[i] = (Math.min(511, Math.floor(256-lat*512/Math.PI)) << 10) |
+        (Math.floor(512+lon*512/Math.PI) & 1023);
+      daylight[i] = smooth(-.21, .64, -.79*x+.62*y+.44*z);
+      limb[i] = (1-z)**3;
+    }
+    let last = -Infinity;
+    return (rotation, seconds) => {
+      if (seconds - last < .09) return;
+      last = seconds;
+      const offset = Math.round(rotation * 1024/360), drift = Math.round(seconds*1024/720);
+      const pixels = image.data;
+      for (let i = 0; i < uv.length; i++) {
+        const p = uv[i];
+        if (p < 0) continue;
+        const k = 4*((p & ~1023) | ((p-offset) & 1023));
+        const c = clouds[4*((p & ~1023) | ((p-offset-drift) & 1023))]/255;
+        const d = daylight[i], glow = limb[i], day = .085+.96*d;
+        const city = Math.max(0,lights[k]-27)*(1-d)*(1-.8*c);
+        const land = day*(1-c)*.84, cloud = day*c*240;
+        pixels[4*i] = surface[k]*land + cloud + 4 + city*1.5 + glow*92;
+        pixels[4*i+1] = surface[k+1]*land + cloud + 10 + 22*d + city*.85 + glow*164;
+        pixels[4*i+2] = surface[k+2]*land + cloud + 26 + 52*d + city*.3 + glow*238;
+        pixels[4*i+3] = 255;
+      }
+      ctx.putImageData(image,0,0);
+    };
+  }
+
   function createGlobe() {
-    const canvas = toggle.querySelector('canvas');
-    const root = new URL('.', document.currentScript.src);
+    const canvas = toggle.querySelector('.earth-disc');
     const gl = canvas.getContext('webgl', { alpha: true, antialias: false,
       depth: false, preserveDrawingBuffer: false, premultipliedAlpha: true });
-    if (!gl) return null;
-    let program, orientation, drift, ready = false, longitude = 0, time = 0;
+    let program, orientation, drift, ready = false, longitude = -121, time = 0;
+    let fallback, observer;
+    function reveal(renderer) {
+      if (!reduced.matches) toggle.style.transition = 'opacity .42s ease-out';
+      toggle.dataset.renderer = renderer;
+      toggle.classList.add('textured');
+      toggle.style.removeProperty('opacity');
+      // Warm one small volume per idle callback, after the globe's first draw.
+      function warm() {
+        if (cloudMaps.length===3) return;
+        cloudMaps.push(makeCloud(cloudMaps.length));
+        if (cloudMaps.length<3) requestIdleCallback(warm);
+      }
+      if ('requestIdleCallback' in window) requestIdleCallback(warm);
+    }
+    async function useSoftware() {
+      const maps = await mapsReady;
+      if (fallback || !maps.some(Boolean)) return;
+      observer?.disconnect();
+      const next = canvas.cloneNode(false);
+      fallback = softwareEarth(next, maps);
+      fallback(longitude, time);
+      canvas.replaceWith(next);
+      reveal('2d');
+    }
     const vertex = `
       attribute vec2 point;
       varying vec2 pos;
@@ -831,6 +957,7 @@
     }
     function renderGlobe(rotation, seconds) {
       longitude = rotation; time = seconds;
+      if (fallback) return fallback(rotation, seconds);
       if (!ready) return;
       gl.uniform1f(orientation, (rotation % 360) * rad);
       gl.uniform1f(drift, seconds / 720);
@@ -844,13 +971,7 @@
       renderGlobe(longitude,time);
     }
     async function setup() {
-      const names = ['surface','clouds','lights'];
-      const maps = await Promise.all(names.map(async name => {
-        const img = new Image();
-        img.src = new URL('earth-'+name+'.webp', root);
-        await img.decode();
-        return img;
-      }));
+      if (!gl) return useSoftware();
       program = gl.createProgram();
       gl.attachShader(program,shader(gl.VERTEX_SHADER,vertex));
       gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fragment));
@@ -862,6 +983,8 @@
       const point = gl.getAttribLocation(program,'point');
       gl.enableVertexAttribArray(point);
       gl.vertexAttribPointer(point,2,gl.FLOAT,false,0,0);
+      const maps = await mapsReady;
+      if (fallback || !maps.every(Boolean) || gl.isContextLost()) return useSoftware();
       maps.forEach((map,i) => {
         gl.activeTexture(gl.TEXTURE0+i);
         gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
@@ -869,37 +992,33 @@
         gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
         gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
         gl.generateMipmap(gl.TEXTURE_2D);
-        gl.uniform1i(gl.getUniformLocation(program,names[i]),i);
+        gl.uniform1i(gl.getUniformLocation(program,mapNames[i]),i);
       });
       orientation = gl.getUniformLocation(program,'angle');
       drift = gl.getUniformLocation(program,'shift');
       resize();
       ready = true;
       renderGlobe(longitude,time);
-      toggle.classList.add('textured');
+      if (gl.getError() !== gl.NO_ERROR || gl.isContextLost()) return useSoftware();
+      reveal('webgl');
     }
-    function start() { setup().catch(() => toggle.classList.remove('textured')); }
     canvas.addEventListener('webglcontextlost', e => {
-      e.preventDefault(); ready = false; toggle.classList.remove('textured');
+      e.preventDefault();
+      ready = false;
+      useSoftware();
     });
-    canvas.addEventListener('webglcontextrestored', start);
-    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
-    start();
+    if (gl && 'ResizeObserver' in window) {
+      observer = new ResizeObserver(resize);
+      observer.observe(canvas);
+    }
+    setup().catch(useSoftware);
     return renderGlobe;
   }
   const projection = createGlobe();
-  let lastCoast = -Infinity;
 
   function render(seconds) {
     const rotation = -121 + seconds * 360 / 134;
-    projection?.(rotation,seconds);
-    // Refresh the standby vector map at low cadence while the GPU is active.
-    if (!toggle.classList.contains('textured') || seconds-lastCoast >= .8) {
-      for (const feature of landforms) {
-        feature.node.setAttribute('d', visibleLand(feature.points, rotation));
-      }
-      lastCoast = seconds;
-    }
+    projection(rotation,seconds);
     for (const item of paths) {
       item.node.setAttribute('d', drawSurface(item.points, rotation));
     }
@@ -950,8 +1069,8 @@
       playhead = next;
       syncProgress();
     }
-    for (const name of ['air', 'ocean', 'exchange']) flowClocks[name] += delta * progress[name] / 1000;
-    if (now - last >= 46) { render(elapsed / 1000); last = now; }
+    if (progress.air>0) fluidTime += delta/1000;
+    if (now - last >= (compact ? 45 : 33)) { render(elapsed / 1000); last = now; }
     frame = requestAnimationFrame(tick);
   }
   function update() {
@@ -964,7 +1083,6 @@
         playhead = targetOpen ? timeline.end : 0;
         syncProgress();
         render(elapsed / 1000);
-        renderSystems(true);
       }
     } else if (!frame) {
       previous = null;
@@ -972,7 +1090,6 @@
     }
   }
   render(0);
-  renderSystems(true);
   reduced.addEventListener('change', update);
   document.addEventListener('visibilitychange', update);
   if ('IntersectionObserver' in window) {

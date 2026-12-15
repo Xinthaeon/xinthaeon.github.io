@@ -58,6 +58,10 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script defer="" fetchpriority="high" src="planetary-sphere.js?v=living-1"></script>
+<link rel="preload" as="image" fetchpriority="high" href="earth-surface.webp">
+<link rel="preload" as="image" fetchpriority="high" href="earth-clouds.webp">
+<link rel="preload" as="image" fetchpriority="high" href="earth-lights.webp">
 <link rel="alternate" hreflang="en" href="./">
 <link rel="alternate" hreflang="zh-CN" href="./zh/">
 <link rel="icon" href="./mark.svg" type="image/svg+xml">
@@ -118,59 +122,21 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="home-atlas">
 <div class="planetary-hero" data-state="RESTING">
-  <button class="planet-toggle" type="button" aria-label="Expand or restore the conceptual atmosphere and ocean systems" aria-expanded="false" aria-controls="planetary-subsystems">
+  <button class="planet-toggle" style="opacity:0" type="button" aria-label="Expand or restore the conceptual atmosphere and ocean systems" aria-expanded="false" aria-controls="planetary-subsystems">
     <canvas class="earth-disc" width="720" height="720" aria-hidden="true"></canvas>
     <svg id="planetary-sphere" viewbox="24 24 552 552" aria-hidden="true">
-      <defs>
-        <!-- A single light field is fixed to the view as shorelines rotate through it. -->
-        <radialgradient id="earth-water" gradientunits="userSpaceOnUse" cx="248" cy="219" r="354" fx="210" fy="188">
-          <stop stop-color="#d8e9f2"></stop><stop offset=".36" stop-color="#adcadd"></stop>
-          <stop offset=".63" stop-color="#83a9c3"></stop><stop offset=".84" stop-color="#557c9b"></stop>
-          <stop offset="1" stop-color="#34536d"></stop>
-        </radialgradient>
-        <radialgradient id="earth-land" gradientunits="userSpaceOnUse" cx="248" cy="219" r="354" fx="210" fy="188">
-          <stop stop-color="#fafdff"></stop><stop offset=".44" stop-color="#eaf0f3"></stop>
-          <stop offset=".72" stop-color="#c8d6df"></stop><stop offset="1" stop-color="#8da2b4"></stop>
-        </radialgradient>
-        <pattern id="earth-paper-grain" width="4.5" height="4.5" patternunits="userSpaceOnUse">
-          <circle cx="1.2" cy="1.2" r=".59" fill="#647e94" opacity=".38"></circle>
-        </pattern>
-        <pattern id="earth-continent" width="600" height="600" patternunits="userSpaceOnUse">
-          <rect width="600" height="600" fill="url(#earth-land)"></rect>
-          <rect width="600" height="600" fill="url(#earth-paper-grain)"></rect>
-        </pattern>
-        <radialgradient id="earth-limb-light" gradientunits="userSpaceOnUse" cx="300" cy="300" r="210">
-          <stop offset=".73" stop-color="#25405d" stop-opacity="0"></stop>
-          <stop offset=".95" stop-color="#243b54" stop-opacity=".09"></stop>
-          <stop offset=".992" stop-color="#294158" stop-opacity=".25"></stop>
-          <stop offset="1" stop-color="#cfdeea" stop-opacity=".38"></stop>
-        </radialgradient>
-        <lineargradient id="earth-rim" x2=".78" y2="1" gradientunits="objectBoundingBox">
-          <stop stop-color="#c0d8e9"></stop><stop offset=".48" stop-color="#829db1"></stop><stop offset="1" stop-color="#405a70"></stop>
-        </lineargradient>
-      </defs>
     </svg>
   </button>
   <div id="planetary-subsystems" class="planet-subsystems" aria-hidden="true">
-    <svg id="atmosphere-system" class="subsystem-atmosphere" viewbox="0 0 360 176" role="img">
-      <defs><lineargradient id="air-column" x2="0" y2="1">
-        <stop stop-color="#96cdff" stop-opacity=".12"></stop>
-        <stop offset=".65" stop-color="#538fff" stop-opacity=".04"></stop>
-        <stop offset="1" stop-color="#90ceff" stop-opacity=".19"></stop>
-      </lineargradient></defs>
-    </svg>
-    <svg id="energy-exchange" class="subsystem-exchange" viewbox="0 0 360 86" role="img"></svg>
-    <svg id="ocean-system" class="subsystem-ocean" viewbox="0 0 360 176" role="img">
-      <defs><lineargradient id="ocean-column" x2="0" y2="1">
-        <stop stop-color="#46dfff" stop-opacity=".22"></stop>
-        <stop offset=".35" stop-color="#147bd6" stop-opacity=".15"></stop>
-        <stop offset="1" stop-color="#041938" stop-opacity=".56"></stop>
-      </lineargradient><lineargradient id="ocean-surface" x2="1" y2=".4">
-        <stop stop-color="#c6fbff" stop-opacity=".18"></stop>
-        <stop offset=".45" stop-color="#7ee8ff" stop-opacity=".29"></stop>
-        <stop offset="1" stop-color="#3aaaff" stop-opacity=".1"></stop>
-      </lineargradient></defs>
-    </svg>
+    <div class="subsystem-atmosphere">
+      <svg id="atmosphere-system" viewbox="0 0 360 176" role="img"></svg>
+    </div>
+    <div class="subsystem-exchange">
+      <svg id="energy-exchange" viewbox="0 0 360 86" role="img" style="overflow:visible"></svg>
+    </div>
+    <div class="subsystem-ocean">
+      <svg id="ocean-system" viewbox="0 0 360 176" role="img"></svg>
+    </div>
   </div>
   <div class="atlas-flight" aria-hidden="true">
     <div class="gull-drift">
@@ -217,7 +183,6 @@ ul.task-list li input[type="checkbox"] {
 <p>My research explores how climate change influences ocean stratification, water-mass structure, and the redistribution of mechanical energy.</p>
 <p>I investigate how energy is stored, transported, and transformed across oceanic and coupled atmosphere–ocean systems, with a broader interest in developing a unified energetic framework for planetary fluids.</p>
 </div>
-<script src="planetary-sphere.js" defer=""></script>
 <ul class="discipline-rail" aria-label="Scientific disciplines">
   <li><a href="research.html#ocean-energy-reservoir"><svg viewbox="0 0 32 28" width="32" height="28" aria-hidden="true" focusable="false"><path d="M1 9q5-4 10 0t10 0 10 0M1 15q5-4 10 0t10 0 10 0M1 21q5-4 10 0t10 0 10 0"></path></svg>Physical Oceanography</a></li>
   <li><a href="research.html#energy-pathways"><svg viewbox="0 0 32 28" width="32" height="28" aria-hidden="true" focusable="false"><path d="M1 19c9 0 8-16 20-16 6 0 10 4 10 8 0 7-12 11-15 7-2-3 1-8 6-8m-21 14c11 0 13-6 16-10m6-8c4 0 5 3 4 5"></path></svg>Geophysical Fluid Dynamics</a></li>

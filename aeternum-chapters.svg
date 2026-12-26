@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="50" viewBox="0 0 720 50" fill="none" stroke="#2359a2" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Six equally spaced chapter illustrations. -->
+  <g>
+    <path fill="#bfdcff" stroke="none" d="M3 30Q18 24 32 29T60 29T88 29T117 29V46H3Z"/>
+    <path d="M3 30Q18 24 32 29T60 29T88 29T117 29M3 37Q18 31 32 36T60 36T88 36T117 36M3 44Q18 38 32 43T60 43T88 43T117 43"/>
+    <path stroke="#c35c24" d="M43 26a16 16 0 0 1 32 0M59 2v4M41 8l4 4M78 8l-4 4M33 22h5m42 0h5"/>
+  </g>
+  <g transform="translate(120)">
+    <circle cx="58" cy="25" r="20.5" fill="#bfdcff"/>
+    <g transform="rotate(-18 58 25)">
+      <ellipse cx="58" cy="25" rx="10" ry="20.5"/>
+      <path d="M38 25h40M41 14q17 5 34 0M41 36q17-5 34 0"/>
+      <path stroke="#c35c24" d="M38 16C-3 17-9 39 58 39S119 17 78 16" stroke-dasharray="3 3"/>
+    </g>
+    <circle cx="101" cy="18" r="2.6" fill="#f4f7fb" stroke="#c35c24"/>
+  </g>
+  <g transform="translate(240)">
+    <circle cx="22" cy="31" r="15" fill="#bfdcff"/>
+    <ellipse cx="22" cy="31" rx="15" ry="5" transform="rotate(-18 22 31)"/>
+    <circle cx="102" cy="13" r="8" fill="#bfdcff"/>
+    <path d="M99 7q-2 10 8 10M30 14Q56-3 89 9m-6-5 6 5-8 2"/>
+    <path d="M92 23Q75 46 42 36m5 6-5-6 8-2" stroke="#c35c24"/>
+    <path d="m42 26 48-11" stroke-dasharray="2 4"/>
+  </g>
+  <g transform="translate(360)">
+    <path d="M9 4v39h103"/>
+    <path d="M10 9C24 10 26 24 43 24S68 36 108 36V43H10Z" fill="#bfdcff" stroke="none"/>
+    <path d="M10 9C24 10 26 24 43 24S68 36 108 36M11 40Q34 38 50 26T109 9" />
+    <path d="M49 5v37" stroke="#c35c24" stroke-dasharray="2 3"/>
+    <circle cx="49" cy="25" r="3.3" stroke="#c35c24" fill="#f4f7fb"/>
+  </g>
+  <g transform="translate(480)">
+    <path d="M3 27q9-15 18 0t18 0 18 0" stroke="#c35c24"/>
+    <circle cx="64" cy="27" r="4" fill="#bfdcff"/>
+    <ellipse cx="64" cy="27" rx="24" ry="9" transform="rotate(53 64 27)"/>
+    <ellipse cx="64" cy="27" rx="24" ry="9" transform="rotate(-53 64 27)"/>
+    <path d="M74 23l37-15-5 6m5-6-8-1M79 29l32 10" stroke="#c35c24"/>
+  </g>
+  <g transform="translate(600)">
+    <path d="M4 41Q50 14 116 40v6H4Z" fill="#bfdcff" stroke="none"/>
+    <path d="M4 41Q50 14 116 40M22 42l14-5 23 1 13-3 25 6"/>
+    <path d="M52 29v-6a9 9 0 0 1 18 0v6ZM61 14v-8m-4 16h8M42 28v-9m-6-5q3 9 12 3"/>
+    <circle cx="97" cy="11" r="7" fill="#bfdcff"/>
+    <path d="M97 4q-8 7 0 14M68 11q12-10 19-3" stroke="#c35c24" stroke-dasharray="2 3"/>
+  </g>
+</svg>

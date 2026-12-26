@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#040912">
+<title>AETERNUM · 行星能量调节模拟器</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="back" id="backV2" href="../index.html?lang=zh">← 返回 V2</a>
+  <div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="13.8"/><ellipse cx="22" cy="22" rx="23" ry="5.9" transform="rotate(-34 22 22)"/><path d="m14 31 8-20 8 20M17 25h10"/></svg>AETERNUM</div>
+  <span class="title" data-l="title"></span>
+  <div class="tools">
+    <button id="save" data-i="save" data-l="save"></button>
+    <button id="export" data-i="export" data-l="export"></button>
+    <button id="help" data-i="help" data-tip="help"></button>
+    <button id="lang">EN</button>
+  </div>
+</header>
+<main>
+<section id="space">
+  <div id="sky">
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <canvas id="globe" tabindex="0" data-tip="drag"></canvas>
+    <div id="status" class="telemetry">
+      <span class="eyebrow"><b class="dot"></b><span data-l="heat"></span></span>
+      <div class="mainNum"><span id="gap"></span> <small>ZJ</small></div>
+      <span id="relative"></span>
+      <div class="readings">
+        <span data-l="net"></span><strong><span id="net"></span> <small>W/m²</small></strong>
+        <span data-l="s"></span><strong><span id="temp"></span> <small>K</small></strong>
+        <span data-l="shadeNow"></span><strong class="gold"><span id="shade"></span> <small>%</small></strong>
+      </div>
+    </div>
+    <div id="zoomTools" class="stack">
+      <button id="zoomIn" data-i="plus" data-tip="zoomIn"></button>
+      <button id="zoomOut" data-i="minus" data-tip="zoomOut"></button>
+      <button id="home" data-i="home" data-tip="home"></button>
+      <button id="spin" data-i="spin" data-tip="spin" aria-pressed="true"></button>
+      <button id="flows" data-i="flow" data-tip="flows" aria-pressed="true"></button>
+    </div>
+    <div id="layerData" hidden></div>
+    <div id="camera">
+      <button data-view="orbit" data-l="orbit" data-i="orbit" aria-pressed="true"></button>
+      <button data-view="ocean" data-l="ocean" data-i="ocean"></button>
+      <button data-view="polar" data-l="polar" data-i="polar"></button>
+      <button data-view="inside" data-l="inside" data-i="inside"></button>
+    </div>
+    <div id="note"></div>
+  </div>
+  <section id="timeline">
+    <div class="row chartBar">
+      <select id="metric" data-tip="metric"></select>
+      <span id="cursor"></span>
+      <button id="pin" data-i="pin" data-l="pin"></button>
+      <select id="compare" data-tip="compare"></select>
+    </div>
+    <canvas id="chart" data-tip="seek"></canvas>
+    <div class="row playBar">
+      <button id="play"></button><button id="rewind" data-i="rewind" data-tip="rewind"></button>
+      <select id="speed" data-tip="speed"><option value=".5">0.5</option><option value="1">1</option><option selected value="2">2</option><option value="5">5</option><option value="10">10</option></select>
+      <span id="year"></span><input id="time" type="range" min="0" max="120" step="0.020833333333333332" value="0" data-tip="seek">
+      <span id="endYear"></span>
+    </div>
+  </section>
+</section>
+<aside>
+  <div class="setup">
+    <div class="row"><label class="eyebrow" for="scenario" data-l="experiment"></label><button id="reset" data-i="reset" data-l="reset"></button></div>
+    <select id="scenario"></select>
+  </div>
+  <nav id="tabs">
+    <button data-tab="reg" data-l="reg" aria-pressed="true"></button>
+    <button data-tab="flow" data-l="flow"></button>
+    <button data-tab="hist" data-l="hist"></button>
+    <button data-tab="bank" data-l="bank"></button>
+  </nav>
+  <div id="panel"></div>
+  <div id="footer"><span data-l="ideal"></span><span>V1.0</span></div>
+</aside>
+</main>
+<dialog id="dialog"><div class="row"><h2 id="dialogTitle"></h2><button id="close" data-i="close" data-tip="close"></button></div><div id="body"></div></dialog>
+<output id="toast" role="status" hidden></output>
+<noscript>请启用 JavaScript · Enable JavaScript</noscript>
+<script src="data/inventory.js"></script>
+<script src="js/model.js"></script>
+<script src="js/chart.js"></script>
+<script src="assets/textures.js"></script>
+<script src="js/globe.js"></script>
+<script src="js/fallback.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -88,6 +88,48 @@ body.research-page {
 .research-page:lang(zh) .research-copy h1 { font-size: clamp(4rem, 6.45vw, 7rem); letter-spacing: .02em; line-height: 1.16; }
 .research-page:lang(zh) .research-focus { letter-spacing: .025em; }
 .research-page:lang(zh) .research-lead { line-height: 1.85; }
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem clamp(.7rem, 1.4vw, 1.5rem);
+  margin-top: clamp(.9rem, 1.6vw, 1.5rem);
+}
+.project-actions .research-project {
+  display: inline-flex;
+  gap: .9em;
+  align-items: center;
+  min-height: 44px;
+  color: white;
+  font-size: .97rem;
+  text-decoration: none;
+  border-bottom: 1px solid #eaf3fd66;
+}
+.project-actions .research-project:is(:hover,:focus-visible),
+.project-actions .research-project span { color: #ffdba3; outline-color: #ffdba3; }
+.project-actions .research-project span { font-size: 1.3em; }
+.project-actions a.project-simulator {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  min-height: 44px;
+  padding: 0 1em;
+  color: #ffe1ac;
+  text-decoration: none;
+  background: #02163080;
+  border: 1px solid #ffdc9b88;
+  border-radius: 2em;
+  font-size: .9rem;
+  font-weight: 550;
+}
+.project-actions a.project-simulator svg { width: .85em; height: .85em; fill: currentColor; stroke: none; }
+.project-actions a.project-simulator:is(:hover,:focus-visible) { background: #49351b; border-color: currentColor; }
+.project-actions a:focus-visible { outline: 2px solid #ffdba3; outline-offset: 3px; }
+.exploration-page .project-actions + .exploration-meta { margin-top: .6rem; }
+@media (max-width: 540px) {
+  .project-actions .research-project { gap: .45em; font-size: .87rem; }
+  .project-actions a.project-simulator { font-size: .85rem; padding: 0 .85em; }
+}
 .research-page .current-caption:not([hidden]) {
   position: absolute;
   bottom: 1.35rem;

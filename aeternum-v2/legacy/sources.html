@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AETERNUM V1 · V1 科学依据与参数来源</title><link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;background:#070d16;color:#e6f1fc;font:16px/1.8 system-ui,sans-serif}
+body{max-width:54rem;margin:auto;padding:clamp(1rem,4vw,3rem);overflow-wrap:anywhere}
+a{color:#71e6ed}h1,h2{line-height:1.4}h2{color:#eac894;margin-top:2em}
+table,math[display=block]{display:block;overflow:auto;max-width:100%;margin-block:1rem}
+td,th{border-bottom:1px solid #304659;text-align:left;padding:.6em;min-width:7em}
+nav{display:flex;flex-wrap:wrap;gap:1rem}
+</style>
+<nav><a href="index.html">← V1</a><a href="equations.html">方程 · Equations</a>
+<a href="sources.html">来源 · Sources</a><a href="data/provenance.html">数据 · Inventory</a>
+<a href="credits.html">纹理 · Credits</a></nav>
+<main><h1 id="v1-科学依据与参数来源">V1 科学依据与参数来源</h1>
+<p>V1 用历史清单确定全球气候系统的<strong>储热差</strong>。默认基准为 1991–2020 年的等权年均值，2025 年均储热估计比它高约 <strong>312.1 ZJ</strong>。此后的温度、能流和控制轨迹来自假设情景。即使储热差归零，也无法据此判断气候是否恢复。</p>
+<h2 id="进入计算的数据">进入计算的数据</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>输入</th>
+<th>原始依据</th>
+<th>V1 的处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1971–2020 年储热</td>
+<td><a href="https://doi.org/10.5281/zenodo.20499280">Smith 等，IGCC v2026.06.02</a> 的<a href="https://github.com/ClimateIndicator/data/blob/v2026.06.02/data/earth_energy_imbalance/earth_energy_imbalance.csv">年度清单</a></td>
+<td>以 <code>timebound_lower</code> 定年，用 <code>total</code> 减去 1971 年值。全深海洋已含三个深度层，合计时只计一次。</td>
+</tr>
+<tr>
+<td>2021–2024 年代理值</td>
+<td><a href="https://essd.copernicus.org/articles/18/3889/2026/#section6">Forster 等（2026）第 6 节</a></td>
+<td>在 2020 年总量上加全深海洋储热增量除以 0.91。海洋占比沿用原文假设。缺少同期大气、陆地和冰冻圈分项，原表无时间标签的末行排除。</td>
+</tr>
+<tr>
+<td>2025 年重建值</td>
+<td><a href="https://essd.copernicus.org/articles/18/3889/2026/essd-18-3889-2026.pdf#page=15">同文表 4，This Study 栏，第 3903 页</a></td>
+<td>用 1978–2025 年平均净吸热 0.72 W m⁻² 反推。两年中点相隔 47 年，故 <code>H₂₀₂₅ = H₁₉₇₈ + 47 × 0.72 × K</code>。不再叠加代理期增量。</td>
+</tr>
+<tr>
+<td>背景参数 <code>bg</code></td>
+<td><a href="https://essd.copernicus.org/articles/18/3889/2026/essd-18-3889-2026-t04.png">表 4 的 2013–2025 年均值</a></td>
+<td>取 1.12 W m⁻² 为默认参考态净入射。将它固定为长波公式的背景项是建模选择。实际模拟净入射随状态和设置变化。</td>
+</tr>
+<tr>
+<td>太阳辐照度和反照率</td>
+<td><a href="https://ceres.larc.nasa.gov/data/general-product-info/">NASA CERES 全球平均方法</a>及 <a href="https://www.nasa.gov/centers-and-facilities/langley/what-is-earths-energy-budget-five-questions-with-a-guy-who-knows/">NASA Langley 反射比例说明</a></td>
+<td>球体截面积与表面积之比为 1/4。默认全球平均入射为 1361/4 = 340.25 W m⁻²，行星反照率取近似值 0.30。未引入 CERES 逐时或格点产品。</td>
+</tr>
+</tbody>
+</table>
+<p>取球半径 6371 km、每年 365.25 天。换算系数 <code>K = 4πR² × 365.25 × 86400 / 10²¹ ≈ 16.0964</code>，即全球平均 1 W m⁻² 持续一年对应 16.0964 ZJ。原始数据和论文采用 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。重设零点、反推端点和选择基准均为本项目处理。可查<a href="data/provenance.html">本地快照说明</a>及<a href="data/provenance.html">字段与生成方法</a>。</p>
+<h2 id="储热库与模拟状态">储热库与模拟状态</h2>
+<p>按 IGCC 第 6 节口径，2020 年相对默认基准的 <strong>204.0 ZJ</strong> 中，海洋约占 186.3 ZJ，大气 3.4 ZJ，陆地 8.1 ZJ，冰冻圈 6.3 ZJ（分项独立取整）。冰冻圈包括融冰吸热。IGCC 未另计永久冻土、内陆湖泊和水库项。<a href="https://essd.copernicus.org/articles/15/1675/2023/">von Schuckmann 等（2023）</a> 用于解释各储热库，不叠加其清单。2020–2025 年约 108.1 ZJ 的增量仅列总额。</p>
+<p><a href="https://gmd.copernicus.org/articles/14/3007/2021/gmd-14-3007-2021.pdf#page=9">Leach 等（2021）第 2.4 节式 9</a> 提供用热容、层间交换和辐射反馈表示多时间尺度响应的三箱模型示例。V1 的<a href="js/model.js">实际方程</a>将大气与快速响应表面合为一箱，另外两箱代表混合层和深海。陆地和冰冻圈没有独立演化方程。三个温度异常不能逐项还原历史储热库。</p>
+<p>本项目的情景假设包括有效热容 (0.5, 8, 100) W yr m⁻² K⁻¹、默认反馈与深层交换系数 (1.2, 0.7) W m⁻² K⁻¹、内部通量偏置及短波分配。上述参数未针对真实地球拟合。遮挡上限、额外长波、冬季扰动、外输、储存和回送效率也均为设定值。模型没有验证装置可行性。</p>
+<h2 id="不确定性如何读">不确定性如何读</h2>
+<ul>
+<li><strong>历史重建。</strong> 表 4 给出的 90% 区间分别为 1978–2025 年 0.55–0.90、2013–2025 年 0.78–1.46 W m⁻²。仅改变前一通量，默认储热差约为 183.5–448.3 ZJ。该敏感性范围未计入起点、基准及其协方差，不能当作储热差的 90% 置信区间。表值保留两位小数，舍入本身可带来约 ±3.8 ZJ 的差异。</li>
+<li><strong>模拟响应。</strong> 参数试验逐个情景组合反馈、深海交换和初始垂向分配各三档。结果表列出每个指标在 27 组设定下的极值。不同列极值可能来自不同试验，表中未赋予概率，也未传播历史清单误差。</li>
+</ul>
+</main></html>

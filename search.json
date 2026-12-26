@@ -35,67 +35,151 @@
     "text": "研究入口\n\n\n研究\n\n当前研究问题与长期方向。\n\nPFEA\n\n行星流体能量学的物理定义与科学验证。\n\n行星与卫星探测\n\n探测任务及其为研究提供的观测资料。"
   },
   {
-    "objectID": "zh/pfea.html",
-    "href": "zh/pfea.html",
-    "title": "PFEA",
+    "objectID": "zh/aeternum-lab.html",
+    "href": "zh/aeternum-lab.html",
+    "title": "永恒计划 V2.0 · 地月能量循环模拟器",
     "section": "",
-    "text": "科学计算 × 行星物理\n    行星流体能量学分析\n    多少能量穿过流体边界，熵又在哪里产生？PFEA 从这两个问题出发，将热力学、观测和科学计算联系起来。\n    \n      Python 与 MATLAB\n      实验室规划\n    \n  \n  \n    \n    \n    \n      概念示意图\n      双层热交换示意\n      科学框架"
+    "text": "永恒计划 V2.0 · 地月能量循环模拟器\n从海洋取出 1 ZJ 热量，地球少存多少，月球存下多少，百年后还有多少可用功？"
   },
   {
-    "objectID": "zh/pfea.html#scientific-foundations",
-    "href": "zh/pfea.html#scientific-foundations",
-    "title": "PFEA",
-    "section": "01 科学基础",
-    "text": "01 科学基础\n热力学势给出流体的平衡物性。描述流体系统的能量收支时，必须同时满足总能量守恒和熵平衡。\n质量、动量与总能量守恒。收支分析首先要界定控制体及其边界。质量与动量收支约束流动，总能量收支则将控制体内储能的变化与穿过边界的能量输运及给定的源项联系起来。\n熵与不可逆过程。熵可以进出控制体。熵平衡还须计入控制体内部由热传导、黏性耗散等过程产生的熵。内部熵产生必须非负。\n热力学势与本构关系。吉布斯函数等热力学势将比容、熵等平衡性质与流体状态联系起来。输运本构关系则描述通量如何响应温度梯度等条件。这两类关系都必须与能量守恒和熵平衡相容。\n可用能与参考态。要定义可供转换的能量，需要选定参考态，并说明流体可在怎样的约束条件下达到该状态。"
-  },
-  {
-    "objectID": "zh/pfea.html#energy-diagnostics",
-    "href": "zh/pfea.html#energy-diagnostics",
-    "title": "PFEA",
-    "section": "02 能量诊断",
-    "text": "02 能量诊断\nPFEA 旨在追踪能量在给定控制体中的去向，并检验现有观测能够在多大程度上解释其能量收支。\n\n\n储存与输运\n\n在同一时段内，追踪控制体中的储能及穿过其边界的能量。\n\n转换与界面交换\n\n区分不同能量形式之间的转换和相邻流体之间的能量交换。在统一的符号约定下，同一界面通量应以相反的符号计入两侧的收支。\n\n熵产生与收支闭合\n\n区分随通量进出的熵和控制体内部产生的熵。将储量变化与已计入的各收支项进行比较，并保留残差。\n\n\n\n\n已验证的本地算例\n两层流体仅在彼此之间交换热量，与外界没有热量或功的交换。两层内能的变化相加为零，不可逆热传递则可使系统总熵增加。\nΔU1+ΔU2=0,ΔS1+ΔS2≥0.\n\\Delta U_1 + \\Delta U_2 = 0, \\qquad \\Delta S_1 + \\Delta S_2 \\geq 0.\n\n其中，UU 为内能，SS 为熵。本地 Python 原型将解析解与独立数值积分的结果相比较，并校核各层及整体的能量收支和熵收支。\n\n开放问题：能量路径的可识别性。不同的能量传递过程可能引起相同的储能净变化。哪些路径可以通过观测区分？即使收支闭合，哪些路径仍难以判别？"
-  },
-  {
-    "objectID": "zh/pfea.html#planetary-modules",
-    "href": "zh/pfea.html#planetary-modules",
-    "title": "PFEA",
-    "section": "03 行星流体系统",
-    "text": "03 行星流体系统\n能量储存在哪里，又穿过哪一道边界？地球海洋与大气接触，木卫二的海洋上方则覆盖着冰壳。两者都遵循能量守恒，但各自需要适用于当地介质的状态方程、边界条件和验证算例。探测观测为下列研究问题提供依据。现已通过本地验证的算例针对理想化的双层热交换。\n\n地球能量分析（EEA）\n地表的液态水海洋与大气交换热量、水分和动量。海气耦合收支可分别核算风对洋流所做的功、海洋内部的机械能转换，以及洋流在不同海区之间输运的热量。NASA 地球资料 · 地球观测任务\n规划模块\n\n\neea_o\n\n地球海洋能量学\n\neea_a\n\n地球大气能量学\n\neea_c\n\n地球海气耦合\n\n\n\n\n\n木星及其冰质卫星\n木星是气态巨行星，大气急流可延伸至云层深处。大气同时接收太阳辐射和来自行星内部的热量。规划中的木星能量分析（JEA）模块将研究对流如何向外输送内部热量，以及急流如何在大气中重新分配能量。NASA 木星资料 · 木星系统探测任务\n\n\njea_a\n\n木星大气能量学 · 规划中\n\n\n\n三颗天然卫星的研究设想\n\n\n木卫二（Europa）\n\n磁场测量为冰壳下的液态水海洋提供了有力证据。木卫二沿轨道运行时，木星引力使其发生周期性形变。潮汐能主要在哪里耗散？有多少热量从海洋传入冰壳？NASA 木卫二资料\n\n木卫三（Ganymede）\n\n极光观测支持冰下咸水海洋的推断。内部结构模型允许多层液态水由高压冰隔开。测量潮汐形变有助于推断冰与海洋的界面位置，进而研究内部热量如何穿过这些界面。NASA 木卫三资料 · ESA 木卫三内部结构\n\n木卫四（Callisto）\n\n伽利略号的测量结果与冰下可能存在海洋相符。研究木卫四的热演化，可以检验冰壳下需要保留多少热量，才能使液态水层长期存在。NASA 木卫四资料\n\n\n\n\n\n土星的天然卫星\n土卫六（Titan）· 研究设想。在富氮大气中，甲烷凝结成云、降为雨，再从地表蒸发。液态甲烷和乙烷在地表形成湖泊与海洋。要估算蒸发引起的热交换，需要采用适用于土卫六温压条件的烃类混合物状态方程和相变物性参数。NASA 土卫六资料\n以下三个候选模块按收支对象暂定名称。\n\n\ntea_a\n\n大气 · 研究设想\n\ntea_l\n\n地表液体 · 研究设想\n\ntea_c\n\n大气与地表液体耦合 · 研究设想\n\n\n\n土卫二（Enceladus）· 研究设想。冰壳下方存在咸水海洋。潮汐形变在卫星内部产生热量，水蒸气和冰颗粒从南极裂隙喷出。羽流带走多少质量和能量？又有多少热量从海洋传入冰壳？NASA 土卫二资料 · 土星系统探测任务\n\n\n火星\n研究设想。今天的火星大气稀薄，以 CO₂ 为主，风在大气中输送热量。古河道与湖相沉积记录了不同于今天的气候。北部低地是否曾有海洋，仍是开放问题。将现代大气能量输运与维持地表液态水所需的条件相比较，有助于解释这些地质记录。NASA 火星资料 · 火星探测任务\n\n\n金星\n研究设想。金星云顶附近的大气环绕行星一周所用的时间，远短于固体行星的自转周期，这种现象称为大气超旋转。浓密的 CO₂ 大气通过温室效应维持高温地表。太阳辐射的吸收、红外辐射冷却与大气超旋转引起的输运，如何影响金星的能量平衡和长期气候演化？NASA 金星资料 · 金星探测任务"
-  },
-  {
-    "objectID": "zh/pfea.html#scientific-software",
-    "href": "zh/pfea.html#scientific-software",
-    "title": "PFEA",
-    "section": "04 科学软件",
-    "text": "04 科学软件\n\n同一物理框架，两套科学计算库\n两套库计划采用同一组数学定义，统一物理单位、符号、通量正方向和控制体边界，并通过相同的解析解与验证基准核查两种语言的实现。\n\nPython 已有本地原型。双层热交换算例提供了第一个解析基准。\nMATLAB 等价实现列入后续计划。首项基准将以同一双层解析解为参照，核对各层能量、熵变化与收支残差。\n\n\n\nPFEA 交互实验室\n实验室计划首先接入双层热交换解析算例，让读者对照一层失去的能量、另一层获得的能量，以及整个系统的熵变化。\n\n\n规划中的软件文档\n文档按以下六个主题组织。\n\n\n入门指南\n\n介绍所需输入和计算约定，并说明如何复现第一个收支算例。\n\nAPI 参考\n\n接口发布后，说明调用约定、单位和输出。\n\n数学定义\n\n给出能量储库、通量符号、参考态与残差的定义。\n\n验证算例\n\n记录各算例的假设，并提供独立对照。\n\n使用文档\n\n说明如何选取控制体、解读诊断结果。\n\n源代码\n\n源码仓库及其许可证信息经核实后，在此列出。"
-  },
-  {
-    "objectID": "zh/pfea.html#research-development",
-    "href": "zh/pfea.html#research-development",
-    "title": "PFEA",
-    "section": "05 研究与开发",
-    "text": "05 研究与开发\nPFEA 的长期目标是建立统一、符合热力学原理且可验证的框架，用于诊断不同行星流体系统中的能量储存、输运、转换与不可逆性。研究工作围绕五个方向展开。\n\n统一守恒框架。为相互耦合的流体确定彼此相容的控制体、边界与通量约定。\n符合热力学原理的诊断。明确每项诊断所依据的收支关系、物性与参考态。\n能量与熵收支验证。扩充可独立核验的算例，并说明各项残差能够反映哪些问题。\n地球海洋与大气应用。探索如何在海洋与大气各自的收支中一致地计入同一界面交换过程。\n行星流体应用。考察哪些定义可以沿用于木星，哪些假设需要借助新的物理模型重新审视。"
-  },
-  {
-    "objectID": "zh/index.html",
-    "href": "zh/index.html",
-    "title": "Xinthaeon",
+    "objectID": "zh/exploration.html",
+    "href": "zh/exploration.html",
+    "title": "行星与卫星探测",
     "section": "",
-    "text": "物理海洋学\n  从海洋动力学到行星流体能量学。\n\n\n  研究概览\n  PFEA 研究框架\n\n\n\n\n  \n    \n    \n    \n  \n  \n    \n      \n    \n    \n      \n    \n    \n      \n    \n  \n  \n    \n      \n        \n          \n            \n            \n          \n          \n            \n            \n          \n        \n        \n      \n      \n      \n      \n    \n  \n\n\n\n  向下探索\n  \n    地球系统概念示意\n    \n      \n      海气分解还原地球"
+    "text": "行星系统\n      从探测任务理解行星流体、海洋、大气与能量系统。\n      \n        任务时间线 \n        资料核实于 2026 年 12 月 4 日\n      \n    \n    \n      \n        \n      \n      \n        \n        \n          木星系统\n          云带与冰卫星，大小及间距为示意。\n        \n        \n      \n    \n  \n  \n    地球地表水体\n    金星浓厚大气\n    火星古湖泊\n    木星深层急流与冰壳\n    土星烃湖与羽流"
   },
   {
-    "objectID": "zh/index.html#research-interests",
-    "href": "zh/index.html#research-interests",
-    "title": "Xinthaeon",
-    "section": "研究兴趣",
-    "text": "研究兴趣\n\n气候变化与海洋能量学\n海洋层结与水团转化\n能量储存、转换与输运\n海气相互作用\n地球流体动力学\n行星流体能量学"
+    "objectID": "zh/exploration.html#earth",
+    "href": "zh/exploration.html#earth",
+    "title": "行星与卫星探测",
+    "section": "地球系统",
+    "text": "地球系统\n\n地表的水\n海面坡度留下海流的线索。海色、气溶胶与云则帮助研究光在海气系统中的传输。\n海洋里的热量有多少能离开地球？试试永恒计划 V2.0 模拟器。\n\n\n\nSWOT任务状态 · 执行中\n\n  航天机构NASA / CNES探测目标地球的海洋、河流与湖泊任务类型对地观测雷达测高卫星发射日期2022 年 12 月 16 日抵达日期／预计抵达发射当日进入地球轨道\n  科学目标宽幅测量海面高度，跟踪内陆水体的水位和水域面积变化。与 PFEA 的关联在远离赤道的海域，可由海面坡度估算表层地转流及其动能。\n  官方资料 · NASA · NASA / JPL最近核实 2026-12-04\n\n\nPACE任务状态 · 执行中\n\n  航天机构NASA探测目标地球海洋表层与大气任务类型对地观测卫星发射日期2024 年 2 月 8 日抵达日期／预计抵达发射当日进入地球轨道\n  科学目标通过海色识别浮游植物群落的差异，同时观测大气气溶胶和云的光学性质。与 PFEA 的关联气溶胶和云的性质有助于估算到达海面的太阳辐射。海色观测则为估算光在上层海洋中的吸收提供依据。\n  官方资料 · NASA · NASA Science最近核实 2026-12-04"
   },
   {
-    "objectID": "zh/index.html#current-research",
-    "href": "zh/index.html#current-research",
-    "title": "Xinthaeon",
-    "section": "当前研究",
-    "text": "当前研究\n我从地理坐标和密度坐标考察全球海洋机械能储库及其长期变化。在海洋表面，我也在探索如何用一致的界面能量交换定义衔接海洋与大气的收支。"
+    "objectID": "zh/exploration.html#venus",
+    "href": "zh/exploration.html#venus",
+    "title": "行星与卫星探测",
+    "section": "金星",
+    "text": "金星\n\n岩石表面与浓厚大气\n大气垂直剖面与雷达地形观测从不同角度探查金星的浓厚大气、岩石表面及内部如何共同演化。\n\n\n\nDAVINCI任务状态 · 研制中\n\n  航天机构NASA探测目标金星阿尔法高地上空的大气任务类型飞掠航天器与大气下降探测器发射日期工程团队 2026 年方案以 2031 年末发射为目标抵达日期／预计抵达首次飞掠日期待定。探测器计划于 2034 年中进入大气下降。\n  科学目标在下降途中测量气体成分、温度和气压，并拍摄下方高地，追溯金星大气与水的演化历史。与 PFEA 的关联深层大气的温压剖面有望揭示云层以下层结如何随高度变化，为研究垂向传热提供约束。\n  官方资料 · NASA · NASA · NTRS (2026)最近核实 2026-12-04\n\n\nVERITAS任务状态 · 研制中\n\n  航天机构NASA探测目标金星地表和内部任务类型雷达与红外测绘轨道器发射日期计划不早于 2031 年发射抵达日期／预计抵达按规划轨道，预计发射约六个月后抵达\n  科学目标绘制地形和地表发射率分布，寻找地表形变，并利用重力观测研究金星内部。与 PFEA 的关联地表高程的变化可揭示活动地壳的位置。结合重力场和地形资料，可进一步研究金星如何散失内部热量。\n  官方资料 · NASA最近核实 2026-12-04\n\n\nEnVision任务状态 · 研制中\n\n  航天机构ESA / NASA探测目标金星内部、地表和大气任务类型雷达与光谱观测轨道器发射日期发射目标为 2031 年 11 月抵达日期／预计抵达预计发射约 15 个月后抵达，再经约 11 个月气动制动进入科学观测轨道\n  科学目标用雷达探测地表与地下结构，绘制痕量气体分布并测量重力场，研究金星内部与大气如何相互影响。与 PFEA 的关联将可能的火山源区与大气气体分布对照，有望解释金星内部如何向具有强温室效应的大气输送物质。\n  官方资料 · ESA · ESA · EnVision最近核实 2026-12-04"
+  },
+  {
+    "objectID": "zh/exploration.html#mars",
+    "href": "zh/exploration.html#mars",
+    "title": "行星与卫星探测",
+    "section": "火星",
+    "text": "火星\n\n岩石中的水环境记录\n湖相沉积物保存着古代水环境的证据。大气中的痕量气体与水，则记录着今天仍在发生的过程。\n\n\n\nPerseverance任务状态 · 执行中\n\n  航天机构NASA探测目标火星杰泽罗陨石坑任务类型地表巡视器发射日期2020 年 7 月 30 日抵达日期／预计抵达2021 年 2 月 18 日着陆\n  科学目标从岩石中重建古湖泊和河流三角洲的历史，寻找古代微生物活动的痕迹，并采集岩芯。与 PFEA 的关联车载 MEDA 传感器记录温度、风和辐射。利用这些量的昼夜变化，可以研究着陆区地表如何加热近地面空气。\n  官方资料 · NASA · NASA · MEDA最近核实 2026-12-04\n\n\nExoMars Trace Gas Orbiter任务状态 · 执行中\n\n  航天机构ESA / Roscosmos探测目标火星大气和浅层地下环境任务类型大气观测轨道器发射日期2016 年 3 月 14 日抵达日期／预计抵达2016 年 10 月 19 日进入火星轨道\n  科学目标测量大气中的痕量气体、水汽和气溶胶，并绘制浅层地下氢的分布，寻找可能的水冰沉积。与 PFEA 的关联沙尘如何影响水汽上升的高度？比较气溶胶、温度和水汽的垂直剖面，有助于区分加热和垂向输运的作用。\n  官方资料 · ESA · ESA · TGO最近核实 2026-12-04\n\n\nRosalind Franklin Rover任务状态 · 研制中\n\n  航天机构ESA / NASA探测目标火星奥克夏平原（Oxia Planum）任务类型配备地下钻具的巡视器发射日期计划于 2028 年发射抵达日期／预计抵达预计 2030 年着陆\n  科学目标在富含黏土矿物的区域向下钻取最深约两米的样品，分析受表层屏蔽的物质，寻找过去或现存生命的迹象。与 PFEA 的关联在水中形成的矿物可约束古火星水与岩石相互作用时的温度和化学条件。\n  官方资料 · ESA · NASA最近核实 2026-12-04"
+  },
+  {
+    "objectID": "zh/exploration.html#jupiter",
+    "href": "zh/exploration.html#jupiter",
+    "title": "行星与卫星探测",
+    "section": "木星系统",
+    "text": "木星系统\n\n深厚大气与冰卫星\n一组观测探查木星云层下的环流，另一组则追问水与热如何在木卫二、木卫三和木卫四的冰层之下迁移。\n\n\n\nJuno任务状态 · 执行中\n\n  航天机构NASA探测目标木星大气与内部任务类型木星极轨探测器发射日期2011 年 8 月 5 日抵达日期／预计抵达2016 年 7 月进入木星轨道\n  科学目标用微波探测木星云顶之下的大气，并测绘重力场和磁场，研究深层大气与内部结构。与 PFEA 的关联重力观测约束纬向风向下延伸的深度，为估算急流动能时选取大气积分范围提供依据。\n  官方资料 · NASA最近核实 2026-12-04\n\n\nEuropa Clipper任务状态 · 执行中 · 巡航\n\n  航天机构NASA探测目标木星的天然卫星木卫二任务类型木星轨道器，多次飞掠木卫二发射日期2024 年 10 月 14 日抵达日期／预计抵达预计 2030 年 4 月抵达木星\n  科学目标考察木卫二的冰壳、冰下海洋的证据、物质组成与地质特征，评估其是否具备适宜生命存在的环境。与 PFEA 的关联冰壳厚度和潮汐形变可为估算热量如何从内部穿过冰壳提供约束。\n  官方资料 · NASA最近核实 2026-12-04\n\n\nJuice任务状态 · 执行中 · 巡航\n\n  航天机构ESA探测目标木星、木卫二、木卫三及木卫四任务类型木星系统探测器，计划进入木卫三轨道发射日期2023 年 4 月 14 日抵达日期／预计抵达预计 2031 年 7 月抵达木星\n  科学目标探测木星周围环境，比较三颗冰卫星的表面和内部结构，随后进入木卫三轨道开展专门观测。与 PFEA 的关联比较三颗卫星的冰层结构及其对木星潮汐的响应，有助于研究它们的内部为何以不同速率蓄热或散热。\n  官方资料 · ESA最近核实 2026-12-04"
+  },
+  {
+    "objectID": "zh/exploration.html#saturn",
+    "href": "zh/exploration.html#saturn",
+    "title": "行星与卫星探测",
+    "section": "土星系统",
+    "text": "土星系统\n\n两颗卫星，两种液体环境\n土卫六上的甲烷在大气与地表之间循环。土卫二上的羽流则把冰下咸水海洋的物质带入太空。\n\n\n\nCassini–Huygens任务状态 · 已完成\n\n  航天机构NASA / ESA / ASI探测目标土星及其卫星，包括土卫六与土卫二任务类型土星轨道器与土卫六大气探测着陆器发射日期1997 年 10 月 15 日抵达日期／预计抵达2004 年 7 月 1 日（UTC）进入土星轨道。惠更斯号于 2005 年 1 月 14 日着陆土卫六。\n  科学目标卡西尼号探测土星、土星环及其卫星，测绘土卫六表面的液态烃湖泊，并穿越土卫二羽流取样。惠更斯号在下降途中测量了土卫六大气。与 PFEA 的关联土卫六的湖泊地图显示了液态烃在地表的汇集位置。在土卫二，羽流样品为冰下海洋与水汽、冰粒向太空的输送提供了联系。\n  官方资料 · NASA · NASA Science最近核实 2026-12-04\n\n\nDragonfly任务状态 · 研制中\n\n  航天机构NASA探测目标土星的天然卫星土卫六任务类型旋翼着陆探测器发射日期计划不早于 2028 年 7 月抵达日期／预计抵达预计 2034 年末抵达土卫六\n  科学目标在土卫六多个固体地表地点之间飞行，采集有机物质，研究前生命化学并观测当地天气。与 PFEA 的关联近地表温度与风的观测可为研究土卫六低层大气与陆面之间的热量和动量交换提供约束。\n  官方资料 · NASA · NASA Science最近核实 2026-12-04"
+  },
+  {
+    "objectID": "zh/exploration.html#timeline",
+    "href": "zh/exploration.html#timeline",
+    "title": "行星与卫星探测",
+    "section": "任务时间线",
+    "text": "任务时间线\n每项任务选取一个节点。点击任务名可查看发射、抵达及出处。未来节点按机构公布的计划列示。\n\n2016ExoMars Trace Gas Orbiter进入火星环绕轨道\n2016Juno进入环绕木星的极轨道。\n2017Cassini–Huygens卡西尼号进入土星大气，任务结束。\n2021Perseverance在杰泽罗陨石坑着陆\n2022SWOT发射升空，测量地球海洋与内陆水体的水面高度。\n2024PACE发射升空，开展海色、气溶胶和云的联合观测。\n2028Dragonfly计划最早于 7 月发射，前往土卫六。\n2028Rosalind Franklin Rover计划发射前往火星\n2030Europa Clipper预计进入木星轨道，随后多次近距离飞掠木卫二。\n2031DAVINCI工程方案以年末发射为目标\n2031EnVision计划于 11 月发射前往金星\n2031Juice预计抵达木星，开展冰卫星巡测。\n2031VERITAS计划发射年份的下限"
+  },
+  {
+    "objectID": "zh/exploration.html#energetics",
+    "href": "zh/exploration.html#energetics",
+    "title": "行星与卫星探测",
+    "section": "从探测观测到 PFEA",
+    "text": "从探测观测到 PFEA\n海面高度图可用来估算压力梯度。羽流样品能揭示从冰卫星内部逸出的物质。要进一步估算输运率，还需要界定边界、选取物性关系并描述流动过程。PFEA 的行星流体系统按天体列出了这些问题及相应的研究设想。"
+  },
+  {
+    "objectID": "zh/exploration.html#sources",
+    "href": "zh/exploration.html#sources",
+    "title": "行星与卫星探测",
+    "section": "官方资料",
+    "text": "官方资料\n每条任务记录均附用于核对状态和日期的官方出处。任务计划调整后，按这些来源更新记录与核实日期。项目动态可查阅 NASA 任务目录和 ESA 空间科学。"
+  },
+  {
+    "objectID": "zh/research.html",
+    "href": "zh/research.html",
+    "title": "研究",
+    "section": "",
+    "text": "01气候与层结\n    02能量储库与路径\n    \n03海气耦合系统\n    04行星流体"
+  },
+  {
+    "objectID": "zh/research.html#ocean-energy-reservoir",
+    "href": "zh/research.html#ocean-energy-reservoir",
+    "title": "研究",
+    "section": "01 气候变化与海洋能量学",
+    "text": "01 气候变化与海洋能量学\n当前核心研究\n\n我关注温度、盐度和层结的变化如何关联全球上层海洋储存的动能和势能。我从地理坐标、密度坐标和温盐坐标三个角度研究水团结构及其转化。\n哪些区域的储能变化与水团移动有关，哪些区域的变化发生在水团内部？"
+  },
+  {
+    "objectID": "zh/research.html#energy-pathways",
+    "href": "zh/research.html#energy-pathways",
+    "title": "研究",
+    "section": "02 能量储库与能量路径",
+    "text": "02 能量储库与能量路径\n当前研究方向\n\n我研究海洋机械能的生成、输运、转换与耗散，关注平均流与涡旋之间的能量交换、正压与斜压过程，以及表面强迫所做的功。\n能量收支有助于区分海区之间的再分配与不同储库之间的能量转换。我关注已知收支项能够辨别哪些路径，以及仍有多少变化无法解释。"
+  },
+  {
+    "objectID": "zh/research.html#unified-energetic-framework",
+    "href": "zh/research.html#unified-energetic-framework",
+    "title": "研究",
+    "section": "03 海气耦合系统能量学",
+    "text": "03 海气耦合系统能量学\n探索中的理论方向\n\n我正在探索如何用一致的能量守恒和熵平衡描述海气界面。风、热量与淡水交换连接着两个系统，要识别其中的能量路径，需要明确各自的边界、参考态和通量符号。\n当不同交换过程引起相同的储能变化，观测能在多大程度上区分这些过程？这一理论问题也构成 PFEA 能量诊断的出发点。"
+  },
+  {
+    "objectID": "zh/research.html#planetary-fluid-energetics",
+    "href": "zh/research.html#planetary-fluid-energetics",
+    "title": "研究",
+    "section": "04 行星流体能量学",
+    "text": "04 行星流体能量学\n长期研究目标\n\n我的长期目标是发展可用于不同行星流体系统比较的能量诊断方法。地球的海洋与大气、土卫六的液态烃湖泊、冰卫星的冰下海洋，各自具有不同的物性、外部强迫和边界条件。\n行星流体系统研究分别说明了这些问题，行星探测则将它们与探测任务的观测联系起来。\n永恒计划——地月能量循环系统是我的长期独立研究项目。在 V2.0 模拟器中，追踪从海洋取出的 1 ZJ 热量，看看百年后还剩多少可用功。"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About Xinthaeon",
+    "section": "",
+    "text": "I am a master’s student in physical oceanography. I study how climate change affects the structure and energetics of the ocean."
+  },
+  {
+    "objectID": "about.html#research-philosophy",
+    "href": "about.html#research-philosophy",
+    "title": "About Xinthaeon",
+    "section": "Research Philosophy",
+    "text": "Research Philosophy\n\nI refuse to confine scientific exploration to established theories, disciplinary boundaries, or a single world. The purpose of knowledge is not merely to explain what is known, but to transcend the limits of understanding, uncover undiscovered principles, and create new possibilities.\nI begin with first principles, use mathematics as my language, ground my reasoning in physical laws, and regard evidence as the ultimate criterion. I respect the wisdom of those who came before me, without treating any existing achievement as the final frontier.\nFrom oceans to atmospheres, from Earth to other worlds, I seek a deeper unity in nature and aspire to translate scientific understanding into a force for human progress."
+  },
+  {
+    "objectID": "about.html#scientific-vision",
+    "href": "about.html#scientific-vision",
+    "title": "About Xinthaeon",
+    "section": "Scientific Vision",
+    "text": "Scientific Vision\n\nMy pursuit is not only to advance existing knowledge, but also to continually transcend my own limitations. Science should serve more than individual achievement; it should belong to everyone and benefit generations yet to come.\n\nBeyond the known.\nBeyond oneself.\nIn pursuit of the extraordinary, for all humanity."
+  },
+  {
+    "objectID": "about.html#research-perspective",
+    "href": "about.html#research-perspective",
+    "title": "About Xinthaeon",
+    "section": "Research Perspective",
+    "text": "Research Perspective\nHow does a change in ocean stratification affect where mechanical energy is stored and how it moves? That question links my work on water masses to a wider interest in the exchange of energy between the ocean and the atmosphere.\nXinthaeon is where I trace these questions across scales, from the Earth’s ocean to other planetary fluids. I distinguish current research, theoretical ideas under exploration and long-term goals. I return to the underlying assumptions as new evidence becomes available."
+  },
+  {
+    "objectID": "about.html#on-this-site",
+    "href": "about.html#on-this-site",
+    "title": "About Xinthaeon",
+    "section": "Research Links",
+    "text": "Research Links\n\n\nResearch\n\nQuestions guiding my current work and longer-term research.\n\nPFEA\n\nPhysical definitions and verification in planetary fluid energetics.\n\nPlanetary Exploration\n\nSpace missions and the observations they bring to these questions."
+  },
+  {
+    "objectID": "aeternum-lab.html",
+    "href": "aeternum-lab.html",
+    "title": "AETERNUM V2.0 · Earth–Moon Energy Experiment",
+    "section": "",
+    "text": "AETERNUM V2.0 · Earth–Moon Energy Experiment\nTrack 1 ZJ of ocean heat to see what leaves Earth, what the Moon stores and how much work remains after a century."
   },
   {
     "objectID": "exploration.html",
@@ -109,7 +193,7 @@
     "href": "exploration.html#earth",
     "title": "Planetary Exploration",
     "section": "Earth system",
-    "text": "Earth system\n\nWater at the surface\nSea-surface slopes reveal currents. The colour of the ocean and the particles above it tell a different part of the energy story.\n\n\n\nSWOTStatus · Active\n\n  Space agencyNASA / CNESTargetEarth’s oceans, rivers and lakesMission typeRadar altimetry satelliteLaunch date16 December 2022Arrival / expected arrivalEntered Earth orbit on launch day\n  Scientific objectivesMap sea-surface height across a wide swath and measure how the level and extent of inland waters change.PFEA relevanceAway from the equator, sea-surface slopes can be used to estimate geostrophic currents and their surface kinetic energy.\n  Official sources · NASA · NASA / JPLLast verified 2026-12-04\n\n\nPACEStatus · Active\n\n  Space agencyNASATargetEarth’s ocean surface and atmosphereMission typeEarth observation satelliteLaunch date8 February 2024Arrival / expected arrivalEntered Earth orbit on launch day\n  Scientific objectivesObserve ocean colour to distinguish phytoplankton communities, and measure properties of aerosols and clouds in the atmosphere.PFEA relevanceAerosol and cloud properties help explain how much sunlight reaches the sea. Ocean colour helps estimate how that light is absorbed in the upper ocean.\n  Official sources · NASA · NASA ScienceLast verified 2026-12-04"
+    "text": "Earth system\n\nWater at the surface\nSea-surface slopes reveal currents. The colour of the ocean and the particles above it tell a different part of the energy story.\nHow much ocean heat could leave Earth? Try the AETERNUM V2.0 simulator.\n\n\n\nSWOTStatus · Active\n\n  Space agencyNASA / CNESTargetEarth’s oceans, rivers and lakesMission typeRadar altimetry satelliteLaunch date16 December 2022Arrival / expected arrivalEntered Earth orbit on launch day\n  Scientific objectivesMap sea-surface height across a wide swath and measure how the level and extent of inland waters change.PFEA relevanceAway from the equator, sea-surface slopes can be used to estimate geostrophic currents and their surface kinetic energy.\n  Official sources · NASA · NASA / JPLLast verified 2026-12-04\n\n\nPACEStatus · Active\n\n  Space agencyNASATargetEarth’s ocean surface and atmosphereMission typeEarth observation satelliteLaunch date8 February 2024Arrival / expected arrivalEntered Earth orbit on launch day\n  Scientific objectivesObserve ocean colour to distinguish phytoplankton communities, and measure properties of aerosols and clouds in the atmosphere.PFEA relevanceAerosol and cloud properties help explain how much sunlight reaches the sea. Ocean colour helps estimate how that light is absorbed in the upper ocean.\n  Official sources · NASA · NASA ScienceLast verified 2026-12-04"
   },
   {
     "objectID": "exploration.html#venus",
@@ -193,7 +277,7 @@
     "href": "research.html#planetary-fluid-energetics",
     "title": "Research",
     "section": "04 Planetary Fluid Energetics",
-    "text": "04 Planetary Fluid Energetics\nLong-term research goal\n\nMy long-term goal is to develop energy diagnostics that can be compared across planetary fluids. Earth’s ocean and atmosphere, the hydrocarbon lakes of Titan, and the oceans beneath icy moons each bring different materials, forcing, and boundary conditions.\nThe planetary fluid systems programme sets out these questions. Exploration connects them to mission observations."
+    "text": "04 Planetary Fluid Energetics\nLong-term research goal\n\nMy long-term goal is to develop energy diagnostics that can be compared across planetary fluids. Earth’s ocean and atmosphere, the hydrocarbon lakes of Titan, and the oceans beneath icy moons each bring different materials, forcing, and boundary conditions.\nThe planetary fluid systems programme sets out these questions. Exploration connects them to mission observations.\nAETERNUM — Earth–Moon Energy Circulation System is my independent, long-term research project. In the V2.0 simulator, follow 1 ZJ of ocean heat and find out how much work might remain a century later."
   },
   {
     "objectID": "index.html",
@@ -259,136 +343,234 @@
     "text": "05 Research & Development\nThe long-term goal is to establish a unified, thermodynamically consistent and verifiable framework for diagnosing energy storage, transfer, conversion, and irreversibility across planetary fluid systems. The research agenda has five directions.\n\nUnified conservation framework. Specify compatible control volumes, boundaries, and flux conventions for coupled fluids.\nThermodynamically consistent diagnostics. Connect each diagnostic to its governing balance, material properties, and reference state.\nEnergy and entropy budget verification. Extend the set of independently checkable cases and document what each residual can resolve.\nEarth ocean and atmosphere applications. Explore how ocean and atmosphere budgets can account for the same exchanges at their interface.\nPlanetary fluid applications. Examine which definitions carry over to Jupiter and which assumptions require new physical models."
   },
   {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About Xinthaeon",
+    "objectID": "aeternum.html",
+    "href": "aeternum.html",
+    "title": "AETERNUM — Earth–Moon Energy Circulation System",
     "section": "",
-    "text": "I am a master’s student in physical oceanography. I study how climate change affects the structure and energetics of the ocean."
+    "text": "01The vision\n  02The Earth\n  03The system\n  04The simulator\n  05The research\n  06The future"
   },
   {
-    "objectID": "about.html#research-philosophy",
-    "href": "about.html#research-philosophy",
-    "title": "About Xinthaeon",
-    "section": "Research Philosophy",
-    "text": "Research Philosophy\n\nI refuse to confine scientific exploration to established theories, disciplinary boundaries, or a single world. The purpose of knowledge is not merely to explain what is known, but to transcend the limits of understanding, uncover undiscovered principles, and create new possibilities.\nI begin with first principles, use mathematics as my language, ground my reasoning in physical laws, and regard evidence as the ultimate criterion. I respect the wisdom of those who came before me, without treating any existing achievement as the final frontier.\nFrom oceans to atmospheres, from Earth to other worlds, I seek a deeper unity in nature and aspire to translate scientific understanding into a force for human progress."
+    "objectID": "aeternum.html#vision",
+    "href": "aeternum.html#vision",
+    "title": "AETERNUM — Earth–Moon Energy Circulation System",
+    "section": "The vision",
+    "text": "The vision\n\nCould energy drawn from a warm ocean be put to work on the Moon a century later? AETERNUM is my long-term, independent investigation of that question. I follow the energy across two boundaries, first out of the Earth system, then into a lunar store.\nThe winter ocean can give back heat it absorbed months earlier. That seasonal exchange led me to a question on a much longer timescale. If we could choose where to store energy and when to release it, how much of today’s warmth would we set aside for another generation?"
   },
   {
-    "objectID": "about.html#scientific-vision",
-    "href": "about.html#scientific-vision",
-    "title": "About Xinthaeon",
-    "section": "Scientific Vision",
-    "text": "Scientific Vision\n\nMy pursuit is not only to advance existing knowledge, but also to continually transcend my own limitations. Science should serve more than individual achievement; it should belong to everyone and benefit generations yet to come.\n\nBeyond the known.\nBeyond oneself.\nIn pursuit of the extraordinary, for all humanity."
+    "objectID": "aeternum.html#earth",
+    "href": "aeternum.html#earth",
+    "title": "AETERNUM — Earth–Moon Energy Circulation System",
+    "section": "The Earth",
+    "text": "The Earth\n\n  \n  \n    Share of heat gain stored in the ocean\n    ≈ 89%\n    1971 — 2020\n    Global mean energy imbalance\n    1.12 W/m²\n    2013 — 2025\n  \n  \n    Transfer schematic\n    \n      \n    \n  \n\n\nEarth gains heat when it absorbs more sunlight than it radiates back to space. The ocean took up about 89% of the heat gained by the Earth system in 1971–2020. For 2013–2025, the estimated global mean energy imbalance was 1.12 W/m². V2 holds that rate fixed as a background scenario.\nMoving heat into deeper water can cool the surface while leaving the heat on Earth. How would we tell the difference between that redistribution and a genuine loss of energy to space?"
   },
   {
-    "objectID": "about.html#research-perspective",
-    "href": "about.html#research-perspective",
-    "title": "About Xinthaeon",
-    "section": "Research Perspective",
-    "text": "Research Perspective\nHow does a change in ocean stratification affect where mechanical energy is stored and how it moves? That question links my work on water masses to a wider interest in the exchange of energy between the ocean and the atmosphere.\nXinthaeon is where I trace these questions across scales, from the Earth’s ocean to other planetary fluids. I distinguish current research, theoretical ideas under exploration and long-term goals. I return to the underlying assumptions as new evidence becomes available."
+    "objectID": "aeternum.html#system",
+    "href": "aeternum.html#system",
+    "title": "AETERNUM — Earth–Moon Energy Circulation System",
+    "section": "The system",
+    "text": "The system\n\nIn the B1 thought experiment, a heat engine works between warm surface water and cold deep water. It returns most of the heat to the ocean. Pumps use part of the work. A transmitter sends a fraction of what remains towards the Moon, where a receiver converts it to electricity for storage.\nAfter storage comes a choice. Use the energy to do work on the Moon, or send a fraction back to Earth. Each conversion changes how much reaches its destination.\n\n\n  Explore four scalesConcept illustration · Not to scale\n  \n  \n  PhotonsOcean arrayOrbital linkLunar storage\n  Which part of the energy carried by light came from the water? B2.3 asks the question for a single joule.An imagined ring of collectors on the equatorial ocean. Its form and scale are speculative.An imagined orbital relay links Earth to the Moon. The B1 example below uses a direct link.A lunar store would have to survive the long lunar night. How much work could it deliver a century later?"
   },
   {
-    "objectID": "about.html#on-this-site",
-    "href": "about.html#on-this-site",
-    "title": "About Xinthaeon",
-    "section": "Research Links",
-    "text": "Research Links\n\n\nResearch\n\nQuestions guiding my current work and longer-term research.\n\nPFEA\n\nPhysical definitions and verification in planetary fluid energetics.\n\nPlanetary Exploration\n\nSpace missions and the observations they bring to these questions."
+    "objectID": "aeternum.html#experiments",
+    "href": "aeternum.html#experiments",
+    "title": "AETERNUM — Earth–Moon Energy Circulation System",
+    "section": "The simulator",
+    "text": "The simulator\n\nStart with 1 ZJ (10²¹ joules) of heat collected over a year. The warm stream enters at 300 K and cools by 3 K. The cold stream enters at 280 K and warms by 3 K. Set the pump head to 3 m. The direct link uses no external power or solar shading. The clock starts when the thermochemical store finishes charging.\n\n\n  \n    B1 · Single batch\n    1 ZJ drawn from the ocean → 2.712 EJ leave Earth → 271.24 PJ stored\n  \n  \n    \n      Years in lunar storage\n      100 years\n      \n        \n        050100150200\n      \n    \n    \n      Energy left in storage222.08 PJ\n      Work available on the Moon45.08 PJ\n      Or absorbed back on Earth10.82 PJ\n    \n  \n  Lunar use and return to Earth are alternative outcomes. 1 ZJ = 1,000 EJ = 1,000,000 PJ.\n  \n    In the full simulator, rotate Earth, vary the pump head and freeze a run for comparison. Export the results as CSV or reopen a saved JSON experiment.\n    Launch simulator V2.0\n    ⛶　Full-screen experiment\n  \n\n\n  AETERNUM　/　Earth–Moon energyClose experiment　×\n\n\nA heat export can coincide with a gain in stored heat. In a separate experiment, the atmosphere, upper ocean and deep ocean change temperature. In year one, B1 exports 0.002718 ZJ. Changes in stratification and radiative feedback add 0.042497 ZJ of net radiation relative to a run without the device. Earth ends the year with 0.039779 ZJ more heat than the control. Turning off the radiative feedback reverses the sign.\nThe destination matters for future use. With the same outgoing power, sending energy towards a lunar receiver and emitting it directly into space give identical Earth histories before any return. Only the receiver makes lunar storage possible.\nI developed the energy balances, compared seven routes and tested charging, leakage and return delays. Eight cases were cross-checked against MATLAB. These are results from idealized numerical experiments. The model has yet to establish whether the hardware could work or how the real climate would respond."
   },
   {
-    "objectID": "zh/research.html",
-    "href": "zh/research.html",
-    "title": "研究",
+    "objectID": "aeternum.html#next",
+    "href": "aeternum.html#next",
+    "title": "AETERNUM — Earth–Moon Energy Circulation System",
+    "section": "The research",
+    "text": "The research\n\nCan a seawater heat engine power its own pumps? I plan to test this with a two-circuit bench experiment and a bypass control. Regional ocean models could then test the sensitivity to water intake and discharge. On the Moon, the first storage test would need to account for heat loss and maintenance over a single lunar night.\nA separate theoretical study asks whether light could carry a traceable joule of heat away from seawater.\n\n\n\n  B1Ocean heat enginesNumerical experiments\n  Can the engine power its own pumps? Change the pump head and compare pumping costs with work available for export. # B1\n\n  B2Infrared pathwaysModel comparison\n  Rerouting infrared radiation that would already have escaped adds no cooling. The model compares rerouting with opening an additional radiative channel. # B2\n\n  B2.3　/　Theoretical researchONE JOULEA glass of seawater. One joule.\n  \n\n  B3Further researchReserved\n  This release does not specify a research question or simulation results for B3. # B3"
+  },
+  {
+    "objectID": "aeternum.html#future",
+    "href": "aeternum.html#future",
+    "title": "AETERNUM — Earth–Moon Energy Circulation System",
+    "section": "The future",
+    "text": "The future\n\n  \n  Lunar energy store　/　Concept illustration\n  Before a century, try one lunar night.\n  Imagine a store at the edge of a lunar mare. Energy that arrived a century ago is being drawn down to light an observatory through the long night.\n\n\nIf a future civilization could move energy between worlds, who would pay the cost of storage, maintenance and return before the next generation takes over?\n\nModel equations ↓Data & references ↓"
+  },
+  {
+    "objectID": "aeternum.html#equations",
+    "href": "aeternum.html#equations",
+    "title": "AETERNUM — Earth–Moon Energy Circulation System",
+    "section": "Model equations",
+    "text": "Model equations\n\nHeat engine. In B1, the warm and cold inlet temperatures are ThT_h and TcT_c in kelvin. Each stream changes temperature by δ\\delta. For a positive temperature difference at the outlets, the model sets gross efficiency to a fraction ff of the Carnot limit for that pair of temperatures.\nη=f(1−Tc+δTh−δ).\n\\eta=f\\left(1-\\frac{T_c+\\delta}{T_h-\\delta}\\right).\n\nWith f=0.45f=0.45 the example gives 2.12% before pumping. The engine stops if the outlet temperatures meet or cross.\nEarth’s heat budget. Let HH be stored heat in the device run and HcH_c the corresponding control value. Before any return, the difference at time tt is\nHc(t)−H(t)=Eexport(t)−ΔErad(t).\nH_c(t)-H(t)=E_{\\mathrm{export}}(t)-\\Delta E_{\\mathrm{rad}}(t).\n\nEexportE_{\\mathrm{export}} is cumulative outward energy after subtracting external power inputs. ΔErad\\Delta E_{\\mathrm{rad}} is the extra net inward radiation in the device run relative to the control. All terms are energies in ZJ. Heat moved between ocean layers cancels in the global sum.\nA single lunar batch. With no further charging or discharge during the holding time τ\\tau,\nE(τ)=E0exp⁡(−ℓτ).\nE(\\tau)=E_0\\,\\exp(-\\ell\\tau).\n\nE0E_0 is energy at the end of charging. The example assumes ℓ=0.002\\ell=0.002 per year and measures τ\\tau in years. The fraction available for work depends on the storage medium, sink temperature and conversion losses. The continuous experiment also counts leakage during charging and discharge."
+  },
+  {
+    "objectID": "aeternum.html#sources",
+    "href": "aeternum.html#sources",
+    "title": "AETERNUM — Earth–Moon Energy Circulation System",
+    "section": "Data & references",
+    "text": "Data & references\n\nThe annual inventory uses 1971 as zero. It covers the full climate system through 2020. For 2021–2024, V2 estimates total changes from ocean increments assuming a 91% share. It reconstructs 2025 separately from the 1978 value and the 1978–2025 average imbalance. The 1991–2020 mean is the default reference.\n\nvon Schuckmann et al. (2023). Heat stored in the Earth system 1960–2020. Earth System Science Data, 15.\nForster et al. (2026). Indicators of Global Climate Change 2025. Earth System Science Data, 18, section 6 and Table 4.\nSmith et al. (2026). IGCC v2026.06.02. Energy series by Matthew Palmer and Karina von Schuckmann. CC BY 4.0.\n\n\nThe ocean array and lunar storage facility are AI-generated concept illustrations for this project. The Earth animation in Chapter 02 adapts NASA Earth Observatory, Blue Marble by Reto Stöckli and Robert Simmon. Lunar relief and paths are schematic. The simulator textures are by Solar System Scope, CC BY 4.0."
+  },
+  {
+    "objectID": "one-joule.html",
+    "href": "one-joule.html",
+    "title": "B2.3 — ONE JOULEPhoton-Mediated Heat Transfer from Seawater",
     "section": "",
-    "text": "01气候与层结\n    02能量储库与路径\n    \n03海气耦合系统\n    04行星流体"
+    "text": "Suppose an illuminated crystal draws heat from seawater and emits fluorescent light. How much of the energy reaching a receiver comes from the water, and how much comes from the light source?\nONE JOULE is an independent theoretical study within AETERNUM. It asks whether one joule of heat removed from seawater could be identified at a receiver one metre away and still be accounted for after one hour. The distance, time and energy define the question. No experimental demonstration has been reported by this project."
   },
   {
-    "objectID": "zh/research.html#ocean-energy-reservoir",
-    "href": "zh/research.html#ocean-energy-reservoir",
-    "title": "研究",
-    "section": "01 气候变化与海洋能量学",
-    "text": "01 气候变化与海洋能量学\n当前核心研究\n\n我关注温度、盐度和层结的变化如何关联全球上层海洋储存的动能和势能。我从地理坐标、密度坐标和温盐坐标三个角度研究水团结构及其转化。\n哪些区域的储能变化与水团移动有关，哪些区域的变化发生在水团内部？"
-  },
-  {
-    "objectID": "zh/research.html#energy-pathways",
-    "href": "zh/research.html#energy-pathways",
-    "title": "研究",
-    "section": "02 能量储库与能量路径",
-    "text": "02 能量储库与能量路径\n当前研究方向\n\n我研究海洋机械能的生成、输运、转换与耗散，关注平均流与涡旋之间的能量交换、正压与斜压过程，以及表面强迫所做的功。\n能量收支有助于区分海区之间的再分配与不同储库之间的能量转换。我关注已知收支项能够辨别哪些路径，以及仍有多少变化无法解释。"
-  },
-  {
-    "objectID": "zh/research.html#unified-energetic-framework",
-    "href": "zh/research.html#unified-energetic-framework",
-    "title": "研究",
-    "section": "03 海气耦合系统能量学",
-    "text": "03 海气耦合系统能量学\n探索中的理论方向\n\n我正在探索如何用一致的能量守恒和熵平衡描述海气界面。风、热量与淡水交换连接着两个系统，要识别其中的能量路径，需要明确各自的边界、参考态和通量符号。\n当不同交换过程引起相同的储能变化，观测能在多大程度上区分这些过程？这一理论问题也构成 PFEA 能量诊断的出发点。"
-  },
-  {
-    "objectID": "zh/research.html#planetary-fluid-energetics",
-    "href": "zh/research.html#planetary-fluid-energetics",
-    "title": "研究",
-    "section": "04 行星流体能量学",
-    "text": "04 行星流体能量学\n长期研究目标\n\n我的长期目标是发展可用于不同行星流体系统比较的能量诊断方法。地球的海洋与大气、土卫六的液态烃湖泊、冰卫星的冰下海洋，各自具有不同的物性、外部强迫和边界条件。\n行星流体系统研究分别说明了这些问题，行星探测则将它们与探测任务的观测联系起来。"
-  },
-  {
-    "objectID": "zh/exploration.html",
-    "href": "zh/exploration.html",
-    "title": "行星与卫星探测",
+    "objectID": "one-joule.html#question",
+    "href": "one-joule.html#question",
+    "title": "B2.3 — ONE JOULEPhoton-Mediated Heat Transfer from Seawater",
     "section": "",
-    "text": "行星系统\n      从探测任务理解行星流体、海洋、大气与能量系统。\n      \n        任务时间线 \n        资料核实于 2026 年 12 月 4 日\n      \n    \n    \n      \n        \n      \n      \n        \n        \n          木星系统\n          云带与冰卫星，大小及间距为示意。\n        \n        \n      \n    \n  \n  \n    地球地表水体\n    金星浓厚大气\n    火星古湖泊\n    木星深层急流与冰壳\n    土星烃湖与羽流"
+    "text": "Suppose an illuminated crystal draws heat from seawater and emits fluorescent light. How much of the energy reaching a receiver comes from the water, and how much comes from the light source?\nONE JOULE is an independent theoretical study within AETERNUM. It asks whether one joule of heat removed from seawater could be identified at a receiver one metre away and still be accounted for after one hour. The distance, time and energy define the question. No experimental demonstration has been reported by this project."
   },
   {
-    "objectID": "zh/exploration.html#earth",
-    "href": "zh/exploration.html#earth",
-    "title": "行星与卫星探测",
-    "section": "地球系统",
-    "text": "地球系统\n\n地表的水\n海面坡度留下海流的线索。海色、气溶胶与云则帮助研究光在海气系统中的传输。\n\n\n\nSWOT任务状态 · 执行中\n\n  航天机构NASA / CNES探测目标地球的海洋、河流与湖泊任务类型对地观测雷达测高卫星发射日期2022 年 12 月 16 日抵达日期／预计抵达发射当日进入地球轨道\n  科学目标宽幅测量海面高度，跟踪内陆水体的水位和水域面积变化。与 PFEA 的关联在远离赤道的海域，可由海面坡度估算表层地转流及其动能。\n  官方资料 · NASA · NASA / JPL最近核实 2026-12-04\n\n\nPACE任务状态 · 执行中\n\n  航天机构NASA探测目标地球海洋表层与大气任务类型对地观测卫星发射日期2024 年 2 月 8 日抵达日期／预计抵达发射当日进入地球轨道\n  科学目标通过海色识别浮游植物群落的差异，同时观测大气气溶胶和云的光学性质。与 PFEA 的关联气溶胶和云的性质有助于估算到达海面的太阳辐射。海色观测则为估算光在上层海洋中的吸收提供依据。\n  官方资料 · NASA · NASA Science最近核实 2026-12-04"
+    "objectID": "one-joule.html#evidence",
+    "href": "one-joule.html#evidence",
+    "title": "B2.3 — ONE JOULEPhoton-Mediated Heat Transfer from Seawater",
+    "section": "What would count as evidence?",
+    "text": "What would count as evidence?\n\nThree quantities need separate estimates. How much enthalpy did the water lose? How much of that loss did the light carry? How much of the water-derived energy remained in the receiver after losses?\nA comparison at equal optical input would have to account for heating by the light source, heat exchanged with the surroundings and energy lost in transit. A temperature drop alone cannot identify the origin of a joule at the receiver.\nExplore the wider Earth–Moon system"
   },
   {
-    "objectID": "zh/exploration.html#venus",
-    "href": "zh/exploration.html#venus",
-    "title": "行星与卫星探测",
-    "section": "金星",
-    "text": "金星\n\n岩石表面与浓厚大气\n大气垂直剖面与雷达地形观测从不同角度探查金星的浓厚大气、岩石表面及内部如何共同演化。\n\n\n\nDAVINCI任务状态 · 研制中\n\n  航天机构NASA探测目标金星阿尔法高地上空的大气任务类型飞掠航天器与大气下降探测器发射日期工程团队 2026 年方案以 2031 年末发射为目标抵达日期／预计抵达首次飞掠日期待定。探测器计划于 2034 年中进入大气下降。\n  科学目标在下降途中测量气体成分、温度和气压，并拍摄下方高地，追溯金星大气与水的演化历史。与 PFEA 的关联深层大气的温压剖面有望揭示云层以下层结如何随高度变化，为研究垂向传热提供约束。\n  官方资料 · NASA · NASA · NTRS (2026)最近核实 2026-12-04\n\n\nVERITAS任务状态 · 研制中\n\n  航天机构NASA探测目标金星地表和内部任务类型雷达与红外测绘轨道器发射日期计划不早于 2031 年发射抵达日期／预计抵达按规划轨道，预计发射约六个月后抵达\n  科学目标绘制地形和地表发射率分布，寻找地表形变，并利用重力观测研究金星内部。与 PFEA 的关联地表高程的变化可揭示活动地壳的位置。结合重力场和地形资料，可进一步研究金星如何散失内部热量。\n  官方资料 · NASA最近核实 2026-12-04\n\n\nEnVision任务状态 · 研制中\n\n  航天机构ESA / NASA探测目标金星内部、地表和大气任务类型雷达与光谱观测轨道器发射日期发射目标为 2031 年 11 月抵达日期／预计抵达预计发射约 15 个月后抵达，再经约 11 个月气动制动进入科学观测轨道\n  科学目标用雷达探测地表与地下结构，绘制痕量气体分布并测量重力场，研究金星内部与大气如何相互影响。与 PFEA 的关联将可能的火山源区与大气气体分布对照，有望解释金星内部如何向具有强温室效应的大气输送物质。\n  官方资料 · ESA · ESA · EnVision最近核实 2026-12-04"
+    "objectID": "zh/index.html",
+    "href": "zh/index.html",
+    "title": "Xinthaeon",
+    "section": "",
+    "text": "物理海洋学\n  从海洋动力学到行星流体能量学。\n\n\n  研究概览\n  PFEA 研究框架\n\n\n\n\n  \n    \n    \n    \n  \n  \n    \n      \n    \n    \n      \n    \n    \n      \n    \n  \n  \n    \n      \n        \n          \n            \n            \n          \n          \n            \n            \n          \n        \n        \n      \n      \n      \n      \n    \n  \n\n\n\n  向下探索\n  \n    地球系统概念示意\n    \n      \n      海气分解还原地球"
   },
   {
-    "objectID": "zh/exploration.html#mars",
-    "href": "zh/exploration.html#mars",
-    "title": "行星与卫星探测",
-    "section": "火星",
-    "text": "火星\n\n岩石中的水环境记录\n湖相沉积物保存着古代水环境的证据。大气中的痕量气体与水，则记录着今天仍在发生的过程。\n\n\n\nPerseverance任务状态 · 执行中\n\n  航天机构NASA探测目标火星杰泽罗陨石坑任务类型地表巡视器发射日期2020 年 7 月 30 日抵达日期／预计抵达2021 年 2 月 18 日着陆\n  科学目标从岩石中重建古湖泊和河流三角洲的历史，寻找古代微生物活动的痕迹，并采集岩芯。与 PFEA 的关联车载 MEDA 传感器记录温度、风和辐射。利用这些量的昼夜变化，可以研究着陆区地表如何加热近地面空气。\n  官方资料 · NASA · NASA · MEDA最近核实 2026-12-04\n\n\nExoMars Trace Gas Orbiter任务状态 · 执行中\n\n  航天机构ESA / Roscosmos探测目标火星大气和浅层地下环境任务类型大气观测轨道器发射日期2016 年 3 月 14 日抵达日期／预计抵达2016 年 10 月 19 日进入火星轨道\n  科学目标测量大气中的痕量气体、水汽和气溶胶，并绘制浅层地下氢的分布，寻找可能的水冰沉积。与 PFEA 的关联沙尘如何影响水汽上升的高度？比较气溶胶、温度和水汽的垂直剖面，有助于区分加热和垂向输运的作用。\n  官方资料 · ESA · ESA · TGO最近核实 2026-12-04\n\n\nRosalind Franklin Rover任务状态 · 研制中\n\n  航天机构ESA / NASA探测目标火星奥克夏平原（Oxia Planum）任务类型配备地下钻具的巡视器发射日期计划于 2028 年发射抵达日期／预计抵达预计 2030 年着陆\n  科学目标在富含黏土矿物的区域向下钻取最深约两米的样品，分析受表层屏蔽的物质，寻找过去或现存生命的迹象。与 PFEA 的关联在水中形成的矿物可约束古火星水与岩石相互作用时的温度和化学条件。\n  官方资料 · ESA · NASA最近核实 2026-12-04"
+    "objectID": "zh/index.html#research-interests",
+    "href": "zh/index.html#research-interests",
+    "title": "Xinthaeon",
+    "section": "研究兴趣",
+    "text": "研究兴趣\n\n气候变化与海洋能量学\n海洋层结与水团转化\n能量储存、转换与输运\n海气相互作用\n地球流体动力学\n行星流体能量学"
   },
   {
-    "objectID": "zh/exploration.html#jupiter",
-    "href": "zh/exploration.html#jupiter",
-    "title": "行星与卫星探测",
-    "section": "木星系统",
-    "text": "木星系统\n\n深厚大气与冰卫星\n一组观测探查木星云层下的环流，另一组则追问水与热如何在木卫二、木卫三和木卫四的冰层之下迁移。\n\n\n\nJuno任务状态 · 执行中\n\n  航天机构NASA探测目标木星大气与内部任务类型木星极轨探测器发射日期2011 年 8 月 5 日抵达日期／预计抵达2016 年 7 月进入木星轨道\n  科学目标用微波探测木星云顶之下的大气，并测绘重力场和磁场，研究深层大气与内部结构。与 PFEA 的关联重力观测约束纬向风向下延伸的深度，为估算急流动能时选取大气积分范围提供依据。\n  官方资料 · NASA最近核实 2026-12-04\n\n\nEuropa Clipper任务状态 · 执行中 · 巡航\n\n  航天机构NASA探测目标木星的天然卫星木卫二任务类型木星轨道器，多次飞掠木卫二发射日期2024 年 10 月 14 日抵达日期／预计抵达预计 2030 年 4 月抵达木星\n  科学目标考察木卫二的冰壳、冰下海洋的证据、物质组成与地质特征，评估其是否具备适宜生命存在的环境。与 PFEA 的关联冰壳厚度和潮汐形变可为估算热量如何从内部穿过冰壳提供约束。\n  官方资料 · NASA最近核实 2026-12-04\n\n\nJuice任务状态 · 执行中 · 巡航\n\n  航天机构ESA探测目标木星、木卫二、木卫三及木卫四任务类型木星系统探测器，计划进入木卫三轨道发射日期2023 年 4 月 14 日抵达日期／预计抵达预计 2031 年 7 月抵达木星\n  科学目标探测木星周围环境，比较三颗冰卫星的表面和内部结构，随后进入木卫三轨道开展专门观测。与 PFEA 的关联比较三颗卫星的冰层结构及其对木星潮汐的响应，有助于研究它们的内部为何以不同速率蓄热或散热。\n  官方资料 · ESA最近核实 2026-12-04"
+    "objectID": "zh/index.html#current-research",
+    "href": "zh/index.html#current-research",
+    "title": "Xinthaeon",
+    "section": "当前研究",
+    "text": "当前研究\n我从地理坐标和密度坐标考察全球海洋机械能储库及其长期变化。在海洋表面，我也在探索如何用一致的界面能量交换定义衔接海洋与大气的收支。"
   },
   {
-    "objectID": "zh/exploration.html#saturn",
-    "href": "zh/exploration.html#saturn",
-    "title": "行星与卫星探测",
-    "section": "土星系统",
-    "text": "土星系统\n\n两颗卫星，两种液体环境\n土卫六上的甲烷在大气与地表之间循环。土卫二上的羽流则把冰下咸水海洋的物质带入太空。\n\n\n\nCassini–Huygens任务状态 · 已完成\n\n  航天机构NASA / ESA / ASI探测目标土星及其卫星，包括土卫六与土卫二任务类型土星轨道器与土卫六大气探测着陆器发射日期1997 年 10 月 15 日抵达日期／预计抵达2004 年 7 月 1 日（UTC）进入土星轨道。惠更斯号于 2005 年 1 月 14 日着陆土卫六。\n  科学目标卡西尼号探测土星、土星环及其卫星，测绘土卫六表面的液态烃湖泊，并穿越土卫二羽流取样。惠更斯号在下降途中测量了土卫六大气。与 PFEA 的关联土卫六的湖泊地图显示了液态烃在地表的汇集位置。在土卫二，羽流样品为冰下海洋与水汽、冰粒向太空的输送提供了联系。\n  官方资料 · NASA · NASA Science最近核实 2026-12-04\n\n\nDragonfly任务状态 · 研制中\n\n  航天机构NASA探测目标土星的天然卫星土卫六任务类型旋翼着陆探测器发射日期计划不早于 2028 年 7 月抵达日期／预计抵达预计 2034 年末抵达土卫六\n  科学目标在土卫六多个固体地表地点之间飞行，采集有机物质，研究前生命化学并观测当地天气。与 PFEA 的关联近地表温度与风的观测可为研究土卫六低层大气与陆面之间的热量和动量交换提供约束。\n  官方资料 · NASA · NASA Science最近核实 2026-12-04"
+    "objectID": "zh/pfea.html",
+    "href": "zh/pfea.html",
+    "title": "PFEA",
+    "section": "",
+    "text": "科学计算 × 行星物理\n    行星流体能量学分析\n    多少能量穿过流体边界，熵又在哪里产生？PFEA 从这两个问题出发，将热力学、观测和科学计算联系起来。\n    \n      Python 与 MATLAB\n      实验室规划\n    \n  \n  \n    \n    \n    \n      概念示意图\n      双层热交换示意\n      科学框架"
   },
   {
-    "objectID": "zh/exploration.html#timeline",
-    "href": "zh/exploration.html#timeline",
-    "title": "行星与卫星探测",
-    "section": "任务时间线",
-    "text": "任务时间线\n每项任务选取一个节点。点击任务名可查看发射、抵达及出处。未来节点按机构公布的计划列示。\n\n2016ExoMars Trace Gas Orbiter进入火星环绕轨道\n2016Juno进入环绕木星的极轨道。\n2017Cassini–Huygens卡西尼号进入土星大气，任务结束。\n2021Perseverance在杰泽罗陨石坑着陆\n2022SWOT发射升空，测量地球海洋与内陆水体的水面高度。\n2024PACE发射升空，开展海色、气溶胶和云的联合观测。\n2028Dragonfly计划最早于 7 月发射，前往土卫六。\n2028Rosalind Franklin Rover计划发射前往火星\n2030Europa Clipper预计进入木星轨道，随后多次近距离飞掠木卫二。\n2031DAVINCI工程方案以年末发射为目标\n2031EnVision计划于 11 月发射前往金星\n2031Juice预计抵达木星，开展冰卫星巡测。\n2031VERITAS计划发射年份的下限"
+    "objectID": "zh/pfea.html#scientific-foundations",
+    "href": "zh/pfea.html#scientific-foundations",
+    "title": "PFEA",
+    "section": "01 科学基础",
+    "text": "01 科学基础\n热力学势给出流体的平衡物性。描述流体系统的能量收支时，必须同时满足总能量守恒和熵平衡。\n质量、动量与总能量守恒。收支分析首先要界定控制体及其边界。质量与动量收支约束流动，总能量收支则将控制体内储能的变化与穿过边界的能量输运及给定的源项联系起来。\n熵与不可逆过程。熵可以进出控制体。熵平衡还须计入控制体内部由热传导、黏性耗散等过程产生的熵。内部熵产生必须非负。\n热力学势与本构关系。吉布斯函数等热力学势将比容、熵等平衡性质与流体状态联系起来。输运本构关系则描述通量如何响应温度梯度等条件。这两类关系都必须与能量守恒和熵平衡相容。\n可用能与参考态。要定义可供转换的能量，需要选定参考态，并说明流体可在怎样的约束条件下达到该状态。"
   },
   {
-    "objectID": "zh/exploration.html#energetics",
-    "href": "zh/exploration.html#energetics",
-    "title": "行星与卫星探测",
-    "section": "从探测观测到 PFEA",
-    "text": "从探测观测到 PFEA\n海面高度图可用来估算压力梯度。羽流样品能揭示从冰卫星内部逸出的物质。要进一步估算输运率，还需要界定边界、选取物性关系并描述流动过程。PFEA 的行星流体系统按天体列出了这些问题及相应的研究设想。"
+    "objectID": "zh/pfea.html#energy-diagnostics",
+    "href": "zh/pfea.html#energy-diagnostics",
+    "title": "PFEA",
+    "section": "02 能量诊断",
+    "text": "02 能量诊断\nPFEA 旨在追踪能量在给定控制体中的去向，并检验现有观测能够在多大程度上解释其能量收支。\n\n\n储存与输运\n\n在同一时段内，追踪控制体中的储能及穿过其边界的能量。\n\n转换与界面交换\n\n区分不同能量形式之间的转换和相邻流体之间的能量交换。在统一的符号约定下，同一界面通量应以相反的符号计入两侧的收支。\n\n熵产生与收支闭合\n\n区分随通量进出的熵和控制体内部产生的熵。将储量变化与已计入的各收支项进行比较，并保留残差。\n\n\n\n\n已验证的本地算例\n两层流体仅在彼此之间交换热量，与外界没有热量或功的交换。两层内能的变化相加为零，不可逆热传递则可使系统总熵增加。\nΔU1+ΔU2=0,ΔS1+ΔS2≥0.\n\\Delta U_1 + \\Delta U_2 = 0, \\qquad \\Delta S_1 + \\Delta S_2 \\geq 0.\n\n其中，UU 为内能，SS 为熵。本地 Python 原型将解析解与独立数值积分的结果相比较，并校核各层及整体的能量收支和熵收支。\n\n开放问题：能量路径的可识别性。不同的能量传递过程可能引起相同的储能净变化。哪些路径可以通过观测区分？即使收支闭合，哪些路径仍难以判别？"
   },
   {
-    "objectID": "zh/exploration.html#sources",
-    "href": "zh/exploration.html#sources",
-    "title": "行星与卫星探测",
-    "section": "官方资料",
-    "text": "官方资料\n每条任务记录均附用于核对状态和日期的官方出处。任务计划调整后，按这些来源更新记录与核实日期。项目动态可查阅 NASA 任务目录和 ESA 空间科学。"
+    "objectID": "zh/pfea.html#planetary-modules",
+    "href": "zh/pfea.html#planetary-modules",
+    "title": "PFEA",
+    "section": "03 行星流体系统",
+    "text": "03 行星流体系统\n能量储存在哪里，又穿过哪一道边界？地球海洋与大气接触，木卫二的海洋上方则覆盖着冰壳。两者都遵循能量守恒，但各自需要适用于当地介质的状态方程、边界条件和验证算例。探测观测为下列研究问题提供依据。现已通过本地验证的算例针对理想化的双层热交换。\n\n地球能量分析（EEA）\n地表的液态水海洋与大气交换热量、水分和动量。海气耦合收支可分别核算风对洋流所做的功、海洋内部的机械能转换，以及洋流在不同海区之间输运的热量。NASA 地球资料 · 地球观测任务\n规划模块\n\n\neea_o\n\n地球海洋能量学\n\neea_a\n\n地球大气能量学\n\neea_c\n\n地球海气耦合\n\n\n\n\n\n木星及其冰质卫星\n木星是气态巨行星，大气急流可延伸至云层深处。大气同时接收太阳辐射和来自行星内部的热量。规划中的木星能量分析（JEA）模块将研究对流如何向外输送内部热量，以及急流如何在大气中重新分配能量。NASA 木星资料 · 木星系统探测任务\n\n\njea_a\n\n木星大气能量学 · 规划中\n\n\n\n三颗天然卫星的研究设想\n\n\n木卫二（Europa）\n\n磁场测量为冰壳下的液态水海洋提供了有力证据。木卫二沿轨道运行时，木星引力使其发生周期性形变。潮汐能主要在哪里耗散？有多少热量从海洋传入冰壳？NASA 木卫二资料\n\n木卫三（Ganymede）\n\n极光观测支持冰下咸水海洋的推断。内部结构模型允许多层液态水由高压冰隔开。测量潮汐形变有助于推断冰与海洋的界面位置，进而研究内部热量如何穿过这些界面。NASA 木卫三资料 · ESA 木卫三内部结构\n\n木卫四（Callisto）\n\n伽利略号的测量结果与冰下可能存在海洋相符。研究木卫四的热演化，可以检验冰壳下需要保留多少热量，才能使液态水层长期存在。NASA 木卫四资料\n\n\n\n\n\n土星的天然卫星\n土卫六（Titan）· 研究设想。在富氮大气中，甲烷凝结成云、降为雨，再从地表蒸发。液态甲烷和乙烷在地表形成湖泊与海洋。要估算蒸发引起的热交换，需要采用适用于土卫六温压条件的烃类混合物状态方程和相变物性参数。NASA 土卫六资料\n以下三个候选模块按收支对象暂定名称。\n\n\ntea_a\n\n大气 · 研究设想\n\ntea_l\n\n地表液体 · 研究设想\n\ntea_c\n\n大气与地表液体耦合 · 研究设想\n\n\n\n土卫二（Enceladus）· 研究设想。冰壳下方存在咸水海洋。潮汐形变在卫星内部产生热量，水蒸气和冰颗粒从南极裂隙喷出。羽流带走多少质量和能量？又有多少热量从海洋传入冰壳？NASA 土卫二资料 · 土星系统探测任务\n\n\n火星\n研究设想。今天的火星大气稀薄，以 CO₂ 为主，风在大气中输送热量。古河道与湖相沉积记录了不同于今天的气候。北部低地是否曾有海洋，仍是开放问题。将现代大气能量输运与维持地表液态水所需的条件相比较，有助于解释这些地质记录。NASA 火星资料 · 火星探测任务\n\n\n金星\n研究设想。金星云顶附近的大气环绕行星一周所用的时间，远短于固体行星的自转周期，这种现象称为大气超旋转。浓密的 CO₂ 大气通过温室效应维持高温地表。太阳辐射的吸收、红外辐射冷却与大气超旋转引起的输运，如何影响金星的能量平衡和长期气候演化？NASA 金星资料 · 金星探测任务"
+  },
+  {
+    "objectID": "zh/pfea.html#scientific-software",
+    "href": "zh/pfea.html#scientific-software",
+    "title": "PFEA",
+    "section": "04 科学软件",
+    "text": "04 科学软件\n\n同一物理框架，两套科学计算库\n两套库计划采用同一组数学定义，统一物理单位、符号、通量正方向和控制体边界，并通过相同的解析解与验证基准核查两种语言的实现。\n\nPython 已有本地原型。双层热交换算例提供了第一个解析基准。\nMATLAB 等价实现列入后续计划。首项基准将以同一双层解析解为参照，核对各层能量、熵变化与收支残差。\n\n\n\nPFEA 交互实验室\n实验室计划首先接入双层热交换解析算例，让读者对照一层失去的能量、另一层获得的能量，以及整个系统的熵变化。\n\n\n规划中的软件文档\n文档按以下六个主题组织。\n\n\n入门指南\n\n介绍所需输入和计算约定，并说明如何复现第一个收支算例。\n\nAPI 参考\n\n接口发布后，说明调用约定、单位和输出。\n\n数学定义\n\n给出能量储库、通量符号、参考态与残差的定义。\n\n验证算例\n\n记录各算例的假设，并提供独立对照。\n\n使用文档\n\n说明如何选取控制体、解读诊断结果。\n\n源代码\n\n源码仓库及其许可证信息经核实后，在此列出。"
+  },
+  {
+    "objectID": "zh/pfea.html#research-development",
+    "href": "zh/pfea.html#research-development",
+    "title": "PFEA",
+    "section": "05 研究与开发",
+    "text": "05 研究与开发\nPFEA 的长期目标是建立统一、符合热力学原理且可验证的框架，用于诊断不同行星流体系统中的能量储存、输运、转换与不可逆性。研究工作围绕五个方向展开。\n\n统一守恒框架。为相互耦合的流体确定彼此相容的控制体、边界与通量约定。\n符合热力学原理的诊断。明确每项诊断所依据的收支关系、物性与参考态。\n能量与熵收支验证。扩充可独立核验的算例，并说明各项残差能够反映哪些问题。\n地球海洋与大气应用。探索如何在海洋与大气各自的收支中一致地计入同一界面交换过程。\n行星流体应用。考察哪些定义可以沿用于木星，哪些假设需要借助新的物理模型重新审视。"
+  },
+  {
+    "objectID": "zh/aeternum.html",
+    "href": "zh/aeternum.html",
+    "title": "永恒计划——地月能量循环系统",
+    "section": "",
+    "text": "01伟大构想\n  02地球能量系统\n  03地月循环\n  04模拟器\n  05独立研究\n  06未来文明"
+  },
+  {
+    "objectID": "zh/aeternum.html#vision",
+    "href": "zh/aeternum.html#vision",
+    "title": "永恒计划——地月能量循环系统",
+    "section": "伟大构想",
+    "text": "伟大构想\n\n如果今天从温暖的海水中取出一份热量，百年后，它能在月球上做多少功？永恒计划是我围绕这个问题开展的长期独立研究。我追踪这份能量如何跨过两道边界，先离开地球系统，再进入月面储能装置。\n在海洋里，冬天的风可以把几个月前储下的热重新带回大气。这个季节性的循环，给了我一个更长时间尺度上的问题。假如人类也能选择能量储存的地点和释放的年代，我们愿意把今天的多少热量留给未来？"
+  },
+  {
+    "objectID": "zh/aeternum.html#earth",
+    "href": "zh/aeternum.html#earth",
+    "title": "永恒计划——地月能量循环系统",
+    "section": "地球能量系统",
+    "text": "地球能量系统\n\n  \n  \n    海洋吸收的新增热量占比\n    ≈ 89%\n    1971 — 2020\n    全球平均能量失衡\n    1.12 W/m²\n    2013 — 2025\n  \n  \n    地月传输示意\n    \n      \n    \n  \n\n\n当地球吸收的太阳辐射多于向太空发出的热辐射时，地球就会积热。1971 至 2020 年间，地球系统新增热量的约 89% 储存在海洋中。2013 至 2025 年间，全球平均能量失衡估计为 1.12 W/m²。V2 将这一数值设为恒定的背景情景。\n把热量从海面移到深海，表层可以降温，热量却仍留在地球上。怎样判断有多少能量真正离开了地球？"
+  },
+  {
+    "objectID": "zh/aeternum.html#system",
+    "href": "zh/aeternum.html#system",
+    "title": "永恒计划——地月能量循环系统",
+    "section": "地月能量循环系统",
+    "text": "地月能量循环系统\n\n在 B1 思想实验中，热机利用表层暖水与深层冷水的温差做功。大部分热量会排回海洋。水泵消耗一部分功，发射装置把剩余能量中的一部分送往月球，接收装置再将它转成电能，用于储能。\n储存之后还要作出选择。可以在月面把能量转化为功，也可以把一部分送回地球。每一道转换都会改变最终可用的份额。\n\n\n  拖动切换观察尺度概念设想 · 非等比例\n  \n  \n  光子与海水海洋阵列轨道传输月面储能\n  一杯海水，一焦耳。B2.3 试图辨认光带走的能量中，有多少来自海水。赤道上空俯瞰环形集能阵列。图中的规模和形态属于未来工程设想。设想轨道中继把能量送往月面。下方 B1 示例采用直达链路。月面储库需要度过漫长的月夜。经过一百年，还能取出多少功？"
+  },
+  {
+    "objectID": "zh/aeternum.html#experiments",
+    "href": "zh/aeternum.html#experiments",
+    "title": "永恒计划——地月能量循环系统",
+    "section": "行星能量调节模拟器",
+    "text": "行星能量调节模拟器\n\n设一年内从海洋取热 1 ZJ（10²¹ 焦耳）。两路进水温度分别保持在 300 K 和 280 K。暖水降温 3 K，冷水升温 3 K，水泵净扬程为 3 m。采用直达链路，不引入外部供能或遮阳。整批能量进入月面热化学储库后，开始计时。\n\n\n  \n    B1 · 恒温单批实验\n    海洋取热 1 ZJ → 地球净外输 2.712 EJ → 月面入库 271.24 PJ\n  \n  \n    \n      月面静置时长\n      100 年\n      \n        \n        050100150200\n      \n    \n    \n      储库剩余能量222.08 PJ\n      月面可取功45.08 PJ\n      或回送至地球后吸收10.82 PJ\n    \n  \n  月面用功和向地球回送是两种选择，不能相加。1 ZJ = 1,000 EJ = 1,000,000 PJ。\n  \n    在完整模拟器中，旋转地球、改变水泵扬程，冻结一次实验作对照。可导出 CSV，也可用 JSON 保存并重新载入实验。\n    启动模拟器 V2.0\n    ⛶　全屏实验\n  \n\n\n  AETERNUM　/　地月能量循环退出实验　×\n\n\n地球向外输送能量，同时也可能多存热。 在另一组实验中，大气、上层海洋和深层海洋的温度都随时间变化。第一年，B1 主动净外输 0.002718 ZJ。取排水改变了海洋层结，在设定的辐射反馈下，设备组比无设备组多获得 0.042497 ZJ 的净辐射能。到年末，地球反而比对照组多存了 0.039779 ZJ。关闭辐射反馈后，差值变号。\n能量送往哪里，决定了将来能否利用它。 保持出口功率相同，在发生回送之前，送往月球与直接排向深空得到相同的地球储热轨迹。只有月面接收这一路径能把这份能量存下来。\n我已建立能量收支方程，比较了七条路径，模拟了充能、漏损与回送延迟，并用 MATLAB 交叉核对了八组算例。这些结果来自理想化数值实验。工程能否实现、真实气候如何响应，仍需验证。"
+  },
+  {
+    "objectID": "zh/aeternum.html#next",
+    "href": "zh/aeternum.html#next",
+    "title": "永恒计划——地月能量循环系统",
+    "section": "独立研究课题",
+    "text": "独立研究课题\n\n海水温差发电能否负担水泵自身的耗电？我计划用双水路台架与旁路对照来检验。随后将用分区海洋模型考察取排水位置的影响。月面储能研究则先从一个月夜的热损失与维护能耗入手。\n一项独立的理论研究从更小的尺度出发，追问光能否从海水中带走一焦耳可追溯的热量。\n\n\n\n  B1海洋温差取功数值实验\n  温差驱动的热机能否负担水泵？在模拟器里调节净扬程，比较泵耗和可外输的功。 # B1\n\n  B2红外辐射的去向模型对照\n  将原本就会离开地球的红外辐射改道，不会增加地球的净散热。模型把改道和新增辐射通道分开比较。 # B2\n\n  B2.3　/　理论研究ONE JOULE一杯海水，一焦耳\n  \n\n  B3后续研究预留\n  本版尚未给出 B3 的研究范围或模拟结果。 # B3"
+  },
+  {
+    "objectID": "zh/aeternum.html#future",
+    "href": "zh/aeternum.html#future",
+    "title": "永恒计划——地月能量循环系统",
+    "section": "未来文明与行星能源",
+    "text": "未来文明与行星能源\n\n  \n  月面储能设施　／　概念设想\n  百年之前，先过一个月夜。\n  想象一片月海边缘的储库。一个世纪前抵达的能量，正被取出，照亮一座还在长夜中的观测站。\n\n\n如果有一天，人类能够在行星之间调配能量，我们还要回答另一个问题。来自地球的每一份能量，在下一代接手之前，谁来支付储存、维护和回送的代价？\n\n科学方程 ↓数据与文献 ↓"
+  },
+  {
+    "objectID": "zh/aeternum.html#equations",
+    "href": "zh/aeternum.html#equations",
+    "title": "永恒计划——地月能量循环系统",
+    "section": "科学方程",
+    "text": "科学方程\n\n温差热机。 B1 中暖水与冷水的入口温度分别为 ThT_h 和 TcT_c，单位为 K。两路水温各改变 δ\\delta。当暖水出口温度仍高于冷水出口温度时，模型将毛效率设为这对出口温度所对应卡诺效率的 ff 倍。\nη=f(1−Tc+δTh−δ).\n\\eta=f\\left(1-\\frac{T_c+\\delta}{T_h-\\delta}\\right).\n\n示例取 f=0.45f=0.45，扣除泵耗前的毛效率为 2.12%。两路出口温差降至零或变负时，热机停机。\n地球储热收支。 记设备组的储热为 HH，同一时刻无设备对照组的储热为 HcH_c。在能量回送之前，两组的储热差满足\nHc(t)−H(t)=Eexport(t)−ΔErad(t).\nH_c(t)-H(t)=E_{\\mathrm{export}}(t)-\\Delta E_{\\mathrm{rad}}(t).\n\nEexportE_{\\mathrm{export}} 是扣除外供能量后的累计净外输，ΔErad\\Delta E_{\\mathrm{rad}} 是设备组相对对照组额外得到的净辐射能，以向内为正。各项单位均为 ZJ。海洋内部的层间输热在全球总和中抵消。\n月面单批储能。 设静置期间没有新的充放能，经过时间 τ\\tau 后，储库余能满足\nE(τ)=E0exp⁡(−ℓτ).\nE(\\tau)=E_0\\,\\exp(-\\ell\\tau).\n\nE0E_0 是充能完成时的库存，τ\\tau 以年计，示例假定年漏损系数 ℓ=0.002\\ell=0.002。能转化为功的份额取决于储能介质、冷源温度及转换损失。连续收发实验还计入充放能期间的漏损。"
+  },
+  {
+    "objectID": "zh/aeternum.html#sources",
+    "href": "zh/aeternum.html#sources",
+    "title": "永恒计划——地月能量循环系统",
+    "section": "数据与参考文献",
+    "text": "数据与参考文献\n\n年度储热清单以 1971 年为零点，使用截至 2020 年的气候系统分项数据。2021 至 2024 年按海洋占比 91% 的假设，由海洋增量估算总量变化。2025 年单独用 1978 年的储热与 1978 至 2025 年的平均能量失衡重建。默认参考期为 1991 至 2020 年。\n\nvon Schuckmann et al. (2023). Heat stored in the Earth system 1960–2020. Earth System Science Data, 15.\nForster et al. (2026). Indicators of Global Climate Change 2025. Earth System Science Data, 18, 第 6 节与表 4。\nSmith et al. (2026). IGCC v2026.06.02. 能量序列由 Matthew Palmer 与 Karina von Schuckmann 提供。 CC BY 4.0.\n\n\n海洋阵列与月面储能设施为本项目用 AI 生成的概念图。第二章地球动画采用 NASA Earth Observatory 的 Blue Marble 重新投影与打光，原图由 Reto Stöckli 制作、Robert Simmon 增强。月面与路径为示意。模拟器纹理来自 Solar System Scope，采用 CC BY 4.0 许可。"
+  },
+  {
+    "objectID": "zh/one-joule.html",
+    "href": "zh/one-joule.html",
+    "title": "B2.3 — ONE JOULE光子介导的海洋热量提取与传输",
+    "section": "",
+    "text": "假设一块受光照的晶体从海水中吸热并发出荧光。接收端得到的能量有多少来自海水，有多少来自外部光源？\nONE JOULE 是永恒计划中的独立理论课题。它研究能否从海水中取出一焦耳热量，通过光子传到一米外，并在一小时后仍能辨认出接收端留存的海水来源能量。一焦耳、一米和一小时是研究目标。本项目尚未完成实物实验验证。"
+  },
+  {
+    "objectID": "zh/one-joule.html#question",
+    "href": "zh/one-joule.html#question",
+    "title": "B2.3 — ONE JOULE光子介导的海洋热量提取与传输",
+    "section": "",
+    "text": "假设一块受光照的晶体从海水中吸热并发出荧光。接收端得到的能量有多少来自海水，有多少来自外部光源？\nONE JOULE 是永恒计划中的独立理论课题。它研究能否从海水中取出一焦耳热量，通过光子传到一米外，并在一小时后仍能辨认出接收端留存的海水来源能量。一焦耳、一米和一小时是研究目标。本项目尚未完成实物实验验证。"
+  },
+  {
+    "objectID": "zh/one-joule.html#evidence",
+    "href": "zh/one-joule.html#evidence",
+    "title": "B2.3 — ONE JOULE光子介导的海洋热量提取与传输",
+    "section": "什么证据能回答这个问题？",
+    "text": "什么证据能回答这个问题？\n\n需要分别估算三个量。海水的焓减少了多少？其中有多少由光子带走？扣除传输与储存损失后，接收端还留有多少来自海水的能量？\n对照需要保持相同的光学输入，分别核算光源加热、环境热交换和沿途损失。仅凭水温下降，无法判断接收端的一焦耳来自哪里。\n了解更大尺度的地月能量循环系统"
   }
 ]

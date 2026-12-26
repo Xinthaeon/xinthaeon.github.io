@@ -62,6 +62,11 @@
   .site-nav a { font-size: clamp(.77rem, 3.5vw, .96rem); }
   .site-nav a::after { bottom: 3px; }
 }
+/* Keep all six English labels visible on the narrowest phones. */
+@media (max-width: 375px) {
+  .site-nav:lang(en) a { font-size: max(12px, 3.5vw); letter-spacing: -.015em; }
+  .site-nav:lang(en) a:focus-visible { outline-offset: 1px; }
+}
 @media (max-width: 355px) {
   .site-header .site-brand { font-size: .79rem; }
   .language-nav svg { display: none; }

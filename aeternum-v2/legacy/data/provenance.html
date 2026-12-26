@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AETERNUM V1 · Annual climate heat inventory</title><link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;background:#070d16;color:#e6f1fc;font:16px/1.8 system-ui,sans-serif}
+body{max-width:54rem;margin:auto;padding:clamp(1rem,4vw,3rem);overflow-wrap:anywhere}
+a{color:#71e6ed}h1,h2{line-height:1.4}h2{color:#eac894;margin-top:2em}
+table,math[display=block]{display:block;overflow:auto;max-width:100%;margin-block:1rem}
+td,th{border-bottom:1px solid #304659;text-align:left;padding:.6em;min-width:7em}
+nav{display:flex;flex-wrap:wrap;gap:1rem}
+</style>
+<nav><a href="../index.html">← V1</a><a href="../equations.html">方程 · Equations</a>
+<a href="../sources.html">来源 · Sources</a><a href="../data/provenance.html">数据 · Inventory</a>
+<a href="../credits.html">纹理 · Credits</a></nav>
+<main><h1 id="annual-climate-heat-inventory">Annual climate heat inventory</h1>
+<p>The offline series describes the global climate system. Each value is an annual mean heat anomaly in zettajoules (1 ZJ = 10²¹ J), relative to its own 1971 value. The model starts from a reconstructed <strong>2025 annual mean</strong>. The archive supplies no instantaneous present-day state.</p>
+<h2 id="inputs-and-attribution">Inputs and attribution</h2>
+<p>The generator reads the local snapshot and pins both CSV inputs by SHA-256. The archive credits Matthew Palmer and Karina von Schuckmann for the energy series in <a href="https://doi.org/10.5281/zenodo.20499280">Smith et al., IGCC v2026.06.02</a>. Its second CSV transcribes the “This Study” column from <a href="https://doi.org/10.5194/essd-18-3889-2026">Forster et al. (2026), section 6 and Table 4</a>. Both sources are credited under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Rebasing, estimation and window comparisons are project transformations.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Years</th>
+<th>Source key for total heat</th>
+<th>Treatment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1971–2020</td>
+<td><code>inventory</code></td>
+<td>Subtract 1971 separately from each annual field. Use <code>timebound_lower</code> for the year and check the midpoint and upper bound.</td>
+</tr>
+<tr>
+<td>2021–2024</td>
+<td><code>proxy</code></td>
+<td>Estimate total heat as H₂₀₂₀ + (OHCᵧ − OHC₂₀₂₀) / 0.91. Retain dated ocean values. Air, ice and land are missing.</td>
+</tr>
+<tr>
+<td>2025</td>
+<td><code>reconstructed</code></td>
+<td>H₁₉₇₈ + 47 × 0.72 × K, using the 1978–2025 mean inward imbalance in W m⁻². This path adds no proxy increments. All components are missing. The undated final CSV row is excluded.</td>
+</tr>
+</tbody>
+</table>
+<p>The 0.91 fraction is an assumption. The deep ocean series also includes assumptions about its growth. The published flux uncertainty and precision limit the reconstruction. Displayed arithmetic precision gives no confidence interval for a selected target.</p>
+<h2 id="interface-and-units">Interface and units</h2>
+<p><code>inventory.js</code> exposes the same object as <code>globalThis.Inventory</code> and CommonJS <code>module.exports</code>. The field <code>years</code> holds consecutive annual records. Missing values are <code>null</code>.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Field</th>
+<th>Original CSV column</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>h</code></td>
+<td><code>total</code> through 2020, then the estimates above</td>
+</tr>
+<tr>
+<td><code>air</code>, <code>ice</code>, <code>land</code></td>
+<td><code>atmosphere</code>, <code>cryosphere</code>, <code>land</code></td>
+</tr>
+<tr>
+<td><code>upper</code>, <code>mid</code>, <code>deep</code></td>
+<td><code>ocean_0-700m</code>, <code>ocean_700-2000m</code>, <code>ocean_2000-6000m</code></td>
+</tr>
+<tr>
+<td><code>ocean</code></td>
+<td><code>ocean_full-depth</code>, already includes all three layers</td>
+</tr>
+</tbody>
+</table>
+<p><code>summary(from, to)</code> accepts inclusive integer years 1971–2025. It returns an equally weighted mean <code>target</code>, the 2025 <code>start</code>, <code>gap = start − target</code> and annual source <code>counts</code> for the selected window. For windows ending by 2020, <code>parts</code> gives the 2020 value minus the window mean for each component, and <code>unallocated</code> is the entire 2020–2025 increment. For later windows, <code>parts</code> is null and <code>unallocated</code> equals the entire gap. A single-year window is valid. The heat difference alone does not constrain regional climate or vertical distribution.</p>
+<p>With radius 6,371,000 m and a 365.25-day year, <code>K</code> converts 1 W m⁻² sustained globally for one year to 16.09641058 ZJ. <code>W</code> converts 1 W m⁻² globally to 510.06447191 TW. A positive gap requires net loss for the scalar target.</p>
+</main></html>

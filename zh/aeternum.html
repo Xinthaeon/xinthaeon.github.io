@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="从海洋取出的热量，百年后还有多少能在月球上做功？了解这项长期独立研究，并进入 V2.0 模拟器。">
+
+<title>永恒计划——地月能量循环系统 – Xinthaeon</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-3862f290bfa701ac2e4617782aa155d8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "没有结果",
+    "search-matching-documents-text": "匹配的文档",
+    "search-copy-link-title": "复制搜索链接",
+    "search-hide-matches-text": "隐藏其它匹配结果",
+    "search-more-match-text": "更多匹配结果",
+    "search-more-matches-text": "更多匹配结果",
+    "search-clear-button-title": "清除",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "提交",
+    "search-label": "搜索"
+  }
+}</script>
+<link rel="stylesheet" href="../_includes/aeternum.css">
+<script defer="" src="../aeternum-sky.js"></script>
+<script defer="" src="../aeternum-v2/legacy/data/inventory.js"></script>
+<script defer="" src="../aeternum-v2/events.js"></script>
+<script defer="" src="../aeternum-v2/storage.js"></script>
+<script defer="" src="../aeternum-v2/radiant.js"></script>
+<script defer="" src="../aeternum-v2/model.js"></script>
+<script defer="" src="../aeternum.js"></script>
+<script defer="" src="../aeternum-scale.js"></script>
+<link rel="alternate" hreflang="en" href="../aeternum.html">
+<link rel="alternate" hreflang="zh-CN" href="../zh/aeternum.html">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<script defer="" src="../language-switch.js"></script>
+
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../_includes/navigation.css">
+<link rel="stylesheet" href="../_includes/planet-visual.css">
+<link rel="stylesheet" href="../_includes/research-platform.css">
+<link rel="stylesheet" href="../_includes/exploration-about.css">
+<link rel="stylesheet" href="../_includes/currents.css">
+<link rel="stylesheet" href="../_includes/observatory.css">
+</head>
+
+<body class="aeternum-project ae-feature fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">跳至主要内容</a>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="./"><img src="../mark.svg" width="46" height="36" alt="">Xinthaeon</a>
+    <nav class="site-nav" aria-label="主导航"><a href="./">首页</a>
+      <a href="./research.html">研究</a>
+      <a href="./pfea.html">PFEA</a>
+      <a href="./aeternum.html" aria-current="page">永恒计划</a>
+      <a href="./exploration.html">行星探测</a>
+      <a href="./about.html">关于</a></nav>
+    <nav class="language-nav" aria-label="语言">
+      <svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><ellipse cx="12" cy="12" rx="4.2" ry="9.5"></ellipse><path d="M3 9h18M3 15h18"></path></svg>
+      <a lang="en" hreflang="en" aria-label="English" href="../aeternum.html">EN</a>
+      <span aria-hidden="true">/</span>
+      <a lang="zh-CN" hreflang="zh-CN" aria-label="简体中文" href="../zh/aeternum.html" aria-current="true">中文</a>
+    </nav>
+  </div>
+</header>
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+
+
+<header class="ae-hero quarto-title-block" id="title-block-header">
+  <img class="ae-ocean" src="../aeternum-ocean.jpg" alt="" width="1902" height="827" fetchpriority="high">
+  <div class="ae-copy">
+    <p class="ae-eyebrow">AETERNUM　·　长期独立研究</p>
+    <h1>永恒计划<span class="visually-hidden">——</span><span class="ae-sub">地月能量循环系统</span></h1>
+    <p class="ae-motto"><span>将一个时代的温暖，</span><span>留给另一个时代的寒冬。</span></p>
+    <div class="ae-actions"><a class="ae-launch" href="aeternum-lab.html">启动模拟器 <span>V2.0</span><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></a>
+      <a class="ae-more" href="#vision">探索构想 <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+  <p class="ae-plate-label"><i></i>赤道海洋能源阵列　／　概念设想</p>
+</header>
+<nav class="ae-index" aria-label="项目目录">
+  <a href="#vision"><span>01</span>伟大构想</a>
+  <a href="#earth"><span>02</span>地球能量系统</a>
+  <a href="#system"><span>03</span>地月循环</a>
+  <a href="#experiments"><span>04</span>模拟器</a>
+  <a href="#next"><span>05</span>独立研究</a>
+  <a href="#future"><span>06</span>未来文明</a>
+</nav>
+<section id="vision" class="level2 ae-section">
+<h2 class="ae-section anchored" data-anchor-id="vision">伟大构想</h2>
+<div class="ae-text">
+<p>如果今天从温暖的海水中取出一份热量，百年后，它能在月球上做多少功？永恒计划是我围绕这个问题开展的长期独立研究。我追踪这份能量如何跨过两道边界，先离开地球系统，再进入月面储能装置。</p>
+<p>在海洋里，冬天的风可以把几个月前储下的热重新带回大气。这个季节性的循环，给了我一个更长时间尺度上的问题。假如人类也能选择能量储存的地点和释放的年代，我们愿意把今天的多少热量留给未来？</p>
+</div>
+</section>
+<section id="earth" class="level2 ae-section">
+<h2 class="ae-section anchored" data-anchor-id="earth">地球能量系统</h2>
+<div class="ae-world">
+  <canvas class="ae-sky" aria-hidden="true"></canvas>
+  <div class="ae-observation">
+    <span>海洋吸收的新增热量占比</span>
+    <strong>≈ 89<em>%</em></strong>
+    <small>1971 — 2020</small>
+    <span>全球平均能量失衡</span>
+    <strong>1.12 <em>W/m²</em></strong>
+    <small>2013 — 2025</small>
+  </div>
+  <div class="ae-key">
+    <span>地月传输示意</span>
+    <button type="button" hidden="" data-pause="暂停动画" data-play="播放动画" aria-label="暂停动画">
+      <svg viewbox="0 0 16 16" aria-hidden="true"><path class="ae-stop" d="M3 2h3v12H3zm7 0h3v12h-3z"></path><path class="ae-play" d="M4 2l10 6-10 6z"></path></svg>
+    </button>
+  </div>
+</div>
+<div class="ae-text">
+<p>当地球吸收的太阳辐射多于向太空发出的热辐射时，地球就会积热。1971 至 2020 年间，<a href="https://doi.org/10.5194/essd-15-1675-2023">地球系统新增热量的约 89% 储存在海洋中</a>。2013 至 2025 年间，<a href="https://essd.copernicus.org/articles/18/3889/2026/">全球平均能量失衡</a>估计为 <strong>1.12 W/m²</strong>。V2 将这一数值设为恒定的背景情景。</p>
+<p>把热量从海面移到深海，表层可以降温，热量却仍留在地球上。怎样判断有多少能量真正离开了地球？</p>
+</div>
+</section>
+<section id="system" class="level2 ae-section">
+<h2 class="ae-section anchored" data-anchor-id="system">地月能量循环系统</h2>
+<div class="ae-text">
+<p>在 B1 思想实验中，热机利用表层暖水与深层冷水的温差做功。大部分热量会排回海洋。水泵消耗一部分功，发射装置把剩余能量中的一部分送往月球，接收装置再将它转成电能，用于储能。</p>
+<p>储存之后还要作出选择。可以在月面把能量转化为功，也可以把一部分送回地球。每一道转换都会改变最终可用的份额。</p>
+</div>
+<div class="ae-atlas">
+  <div class="ae-atlas-title"><label for="ae-zoom">拖动切换观察尺度</label><span>概念设想 · 非等比例</span></div>
+  <canvas id="ae-scale" aria-hidden="true"></canvas>
+  <input type="range" min="0" max="100" value="45" step="1" id="ae-zoom">
+  <div class="ae-stations"><button type="button" data-ae-zoom="0" aria-pressed="false">光子与海水</button><button type="button" data-ae-zoom="45" aria-pressed="true">海洋阵列</button><button type="button" data-ae-zoom="75" aria-pressed="false">轨道传输</button><button type="button" data-ae-zoom="100" aria-pressed="false">月面储能</button></div>
+  <div class="ae-captions" aria-live="polite"><p data-ae-scene="0" hidden="">一杯海水，一焦耳。B2.3 试图辨认光带走的能量中，有多少来自海水。</p><p data-ae-scene="45">赤道上空俯瞰环形集能阵列。图中的规模和形态属于未来工程设想。</p><p data-ae-scene="75" hidden="">设想轨道中继把能量送往月面。下方 B1 示例采用直达链路。</p><p data-ae-scene="100" hidden="">月面储库需要度过漫长的月夜。经过一百年，还能取出多少功？</p></div>
+</div>
+</section>
+<section id="experiments" class="level2 ae-section">
+<h2 class="ae-section anchored" data-anchor-id="experiments">行星能量调节模拟器</h2>
+<div class="ae-text">
+<p>设一年内从海洋取热 <strong>1 ZJ</strong>（10²¹ 焦耳）。两路进水温度分别保持在 300 K 和 280 K。暖水降温 3 K，冷水升温 3 K，水泵净扬程为 3 m。采用直达链路，不引入外部供能或遮阳。整批能量进入月面热化学储库后，开始计时。</p>
+</div>
+<div class="ae-experiment">
+  <div class="ae-setup">
+    <span class="ae-eyebrow">B1 · 恒温单批实验</span>
+    <span>海洋取热 1 ZJ <b>→</b> 地球净外输 2.712 EJ <b>→</b> 月面入库 271.24 PJ</span>
+  </div>
+  <div class="ae-clock">
+    <div>
+      <label for="hold-years">月面静置时长</label>
+      <strong><span id="ae-age">100</span> 年</strong>
+      <div id="ae-control" hidden="">
+        <input type="range" id="hold-years" min="0" max="200" value="100" step="1">
+        <div class="ae-ticks" aria-hidden="true"><span>0</span><span>50</span><span>100</span><span>150</span><span>200</span></div>
+      </div>
+    </div>
+    <dl>
+      <div><dt>储库剩余能量</dt><dd><span id="ae-left">222.08</span> PJ</dd></div>
+      <div><dt>月面可取功</dt><dd><span id="ae-work">45.08</span> PJ</dd></div>
+      <div><dt>或回送至地球后吸收</dt><dd><span id="ae-back">10.82</span> PJ</dd></div>
+    </dl>
+  </div>
+  <p>月面用功和向地球回送是两种选择，不能相加。1 ZJ = 1,000 EJ = 1,000,000 PJ。</p>
+  <div class="ae-open">
+    <p>在完整模拟器中，旋转地球、改变水泵扬程，冻结一次实验作对照。可导出 CSV，也可用 JSON 保存并重新载入实验。</p>
+    <div class="ae-lab-actions"><a class="ae-launch" href="aeternum-lab.html">启动模拟器 <span>V2.0</span><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></a>
+    <button id="ae-full" type="button" hidden="" aria-haspopup="dialog">⛶　全屏实验</button></div>
+  </div>
+</div>
+<dialog id="ae-dialog" aria-label="全屏实验">
+  <div><span>AETERNUM　/　地月能量循环</span><button id="ae-close" type="button">退出实验　×</button></div>
+</dialog>
+<div class="ae-text">
+<p><strong>地球向外输送能量，同时也可能多存热。</strong> 在另一组实验中，大气、上层海洋和深层海洋的温度都随时间变化。第一年，B1 主动净外输 0.002718 ZJ。取排水改变了海洋层结，在设定的辐射反馈下，设备组比无设备组多获得 0.042497 ZJ 的净辐射能。到年末，地球反而比对照组<strong>多存了 0.039779 ZJ</strong>。关闭辐射反馈后，差值变号。</p>
+<p><strong>能量送往哪里，决定了将来能否利用它。</strong> 保持出口功率相同，在发生回送之前，送往月球与直接排向深空得到相同的地球储热轨迹。只有月面接收这一路径能把这份能量存下来。</p>
+<p>我已建立能量收支方程，比较了七条路径，模拟了充能、漏损与回送延迟，并用 MATLAB 交叉核对了八组算例。这些结果来自理想化数值实验。工程能否实现、真实气候如何响应，仍需验证。</p>
+</div>
+</section>
+<section id="next" class="level2 ae-section">
+<h2 class="ae-section anchored" data-anchor-id="next">独立研究课题</h2>
+<div class="ae-text">
+<p>海水温差发电能否负担水泵自身的耗电？我计划用双水路台架与旁路对照来检验。随后将用分区海洋模型考察取排水位置的影响。月面储能研究则先从一个月夜的热损失与维护能耗入手。</p>
+<p>一项独立的理论研究从更小的尺度出发，追问光能否从海水中带走一焦耳可追溯的热量。</p>
+</div>
+<div class="ae-topics">
+<details id="b1" class="ae-topic">
+  <summary><span>B1</span><strong>海洋温差取功</strong><small>数值实验</small></summary>
+  <p>温差驱动的热机能否负担水泵？在模拟器里调节净扬程，比较泵耗和可外输的功。 <a href="#b1" aria-label="B1"># B1</a></p>
+</details><details id="b2" class="ae-topic">
+  <summary><span>B2</span><strong>红外辐射的去向</strong><small>模型对照</small></summary>
+  <p>将原本就会离开地球的红外辐射改道，不会增加地球的净散热。模型把改道和新增辐射通道分开比较。 <a href="#b2" aria-label="B2"># B2</a></p>
+</details><a class="ae-joule" href="one-joule.html">
+  <span><small>B2.3　/　理论研究</small><strong>ONE JOULE</strong>一杯海水，一焦耳</span>
+  <svg viewbox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg>
+</a><details id="b3" class="ae-topic">
+  <summary><span>B3</span><strong>后续研究</strong><small>预留</small></summary>
+  <p>本版尚未给出 B3 的研究范围或模拟结果。 <a href="#b3" aria-label="B3"># B3</a></p>
+</details>
+</div>
+</section>
+<section id="future" class="level2 ae-section">
+<h2 class="ae-section anchored" data-anchor-id="future">未来文明与行星能源</h2>
+<div class="ae-lunar">
+  <img src="../aeternum-moon.jpg" alt="" loading="lazy" decoding="async">
+  <div><small>月面储能设施　／　概念设想</small>
+  <strong>百年之前，先过一个月夜。</strong>
+  <p>想象一片月海边缘的储库。一个世纪前抵达的能量，正被取出，照亮一座还在长夜中的观测站。</p></div>
+</div>
+<div class="ae-text">
+<p>如果有一天，人类能够在行星之间调配能量，我们还要回答另一个问题。来自地球的每一份能量，在下一代接手之前，谁来支付储存、维护和回送的代价？</p>
+</div>
+<nav class="ae-notes" aria-label="研究资料"><a href="#equations">科学方程 ↓</a><a href="#sources">数据与文献 ↓</a></nav>
+</section>
+<section id="equations" class="level2 ae-section">
+<h2 class="ae-section anchored" data-anchor-id="equations">科学方程</h2>
+<div class="ae-text">
+<p><strong>温差热机。</strong> B1 中暖水与冷水的入口温度分别为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>h</mi></msub><annotation encoding="application/x-tex">T_h</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>c</mi></msub><annotation encoding="application/x-tex">T_c</annotation></semantics></math>，单位为 K。两路水温各改变 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math>。当暖水出口温度仍高于冷水出口温度时，模型将毛效率设为这对出口温度所对应卡诺效率的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> 倍。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mfrac><mrow><msub><mi>T</mi><mi>c</mi></msub><mo>+</mo><mi>δ</mi></mrow><mrow><msub><mi>T</mi><mi>h</mi></msub><mo>−</mo><mi>δ</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\eta=f\left(1-\frac{T_c+\delta}{T_h-\delta}\right).
+</annotation></semantics></math></p>
+<p>示例取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mn>0.45</mn></mrow><annotation encoding="application/x-tex">f=0.45</annotation></semantics></math>，扣除泵耗前的毛效率为 2.12%。两路出口温差降至零或变负时，热机停机。</p>
+<p><strong>地球储热收支。</strong> 记设备组的储热为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>，同一时刻无设备对照组的储热为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>c</mi></msub><annotation encoding="application/x-tex">H_c</annotation></semantics></math>。在能量回送之前，两组的储热差满足</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>c</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>E</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">t</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi mathvariant="normal">Δ</mi><msub><mi>E</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+H_c(t)-H(t)=E_{\mathrm{export}}(t)-\Delta E_{\mathrm{rad}}(t).
+</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">t</mi></mrow></msub><annotation encoding="application/x-tex">E_{\mathrm{export}}</annotation></semantics></math> 是扣除外供能量后的累计净外输，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>E</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Delta E_{\mathrm{rad}}</annotation></semantics></math> 是设备组相对对照组额外得到的净辐射能，以向内为正。各项单位均为 ZJ。海洋内部的层间输热在全球总和中抵消。</p>
+<p><strong>月面单批储能。</strong> 设静置期间没有新的充放能，经过时间 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math> 后，储库余能满足</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>τ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>E</mi><mn>0</mn></msub><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">exp</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>ℓ</mi><mi>τ</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+E(\tau)=E_0\,\exp(-\ell\tau).
+</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mn>0</mn></msub><annotation encoding="application/x-tex">E_0</annotation></semantics></math> 是充能完成时的库存，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math> 以年计，示例假定年漏损系数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo>=</mo><mn>0.002</mn></mrow><annotation encoding="application/x-tex">\ell=0.002</annotation></semantics></math>。能转化为功的份额取决于储能介质、冷源温度及转换损失。连续收发实验还计入充放能期间的漏损。</p>
+</div>
+</section>
+<section id="sources" class="level2 ae-section">
+<h2 class="ae-section anchored" data-anchor-id="sources">数据与参考文献</h2>
+<div class="ae-text">
+<p><a href="../aeternum-v2/legacy/data/provenance.html">年度储热清单</a>以 1971 年为零点，使用截至 2020 年的气候系统分项数据。2021 至 2024 年按海洋占比 91% 的假设，由海洋增量估算总量变化。2025 年单独用 1978 年的储热与 1978 至 2025 年的平均能量失衡重建。默认参考期为 1991 至 2020 年。</p>
+<ol type="1">
+<li>von Schuckmann et al.&nbsp;(2023). <a href="https://doi.org/10.5194/essd-15-1675-2023">Heat stored in the Earth system 1960–2020</a>. <em>Earth System Science Data</em>, 15.</li>
+<li>Forster et al.&nbsp;(2026). <a href="https://doi.org/10.5194/essd-18-3889-2026">Indicators of Global Climate Change 2025</a>. <em>Earth System Science Data</em>, 18, 第 6 节与表 4。</li>
+<li>Smith et al.&nbsp;(2026). <a href="https://doi.org/10.5281/zenodo.20499280">IGCC v2026.06.02</a>. 能量序列由 Matthew Palmer 与 Karina von Schuckmann 提供。 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+</ol>
+<div class="ae-credit">
+<p>海洋阵列与月面储能设施为本项目用 AI 生成的概念图。第二章地球动画采用 <a href="https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/">NASA Earth Observatory 的 Blue Marble</a> 重新投影与打光，原图由 Reto Stöckli 制作、Robert Simmon 增强。月面与路径为示意。<a href="../aeternum-v2/legacy/credits.html">模拟器纹理</a>来自 Solar System Scope，采用 CC BY 4.0 许可。</p>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "已复制");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "已复制");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"可滚动的代码","output":"可滚动的输出"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
